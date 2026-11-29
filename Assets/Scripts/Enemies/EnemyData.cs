@@ -15,6 +15,11 @@ using UnityEngine;
 public class EnemyData : ScriptableObject
 {
     public string name;
+    public int health; // represents maximum
+
     public bool swims;
     public float speed;
+    public Resource itemDrop;
+    public int itemDropCount;
+    public TowerPartData partDrop; // always only one probably
 }

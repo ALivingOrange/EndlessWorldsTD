@@ -10,6 +10,8 @@
 *         GridMap has its flow fields ready.
 *
 ****************************************************************/
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -43,9 +45,11 @@ public class EnemySpawner : MonoBehaviour
     {
         GameObject enemy = Instantiate(enemyPrefab, transform.position, Quaternion.identity, gridMap.transform.parent);
         EnemyMovement movement = enemy.GetComponent<EnemyMovement>();
+        EnemyHealth health = enemy.GetComponent<EnemyHealth>();
         if (movement != null)
         {
             movement.Initialize(gridMap, enemyData);
+            health.Initialize(enemyData);
         }
     }
 }

@@ -8,12 +8,20 @@
 *purpose: Keeps track of targetable enemies and their health.
 *
 ****************************************************************/
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public float health = 15;
+    // provides identity and position on death for any visual effects
+    public static event Action<EnemyData, Vector3> OnEnemyKilled;
+
+    [SerializeField] private float curHealth = 15;
+
+    private EnemyData enemyData;
+    private bool isDead;
+
 
     // Every enemy currently alive in the scene. Readonly public access
     private static readonly List<EnemyHealth> active = new List<EnemyHealth>();
@@ -21,11 +29,23 @@ public class EnemyHealth : MonoBehaviour
     // Note: This would need to be replaced with a list tied to the world if we
     // get around to the multi-world idea, but it's looking unlikely
 
+
+    // function: Initialize
+    // purpose: Used by the spawner to provide necessary data (EnemyData)
+    //          Should be called immediately on creation to avoid frames without data
+    public void Initialize(EnemyData enemyData)
+    {
+        this.enemyData = enemyData;
+        this.curHealth = enemyData.health;
+    }
+
+
     // function: OnEnable
     // Purpose: Runs when script is enabled. Adds this enemy to the registry of living enemies.
     void OnEnable()
     {
         active.Add(this);
+        isDead = false;
     }
 
     // function: OnDisable
@@ -41,9 +61,16 @@ public class EnemyHealth : MonoBehaviour
     //          Once it hits 0 or less, the enemy is destroyed.
     public void TakeDamage(float damage)
     {
-        health -= damage;
-        if (health <= 0)
+        if (isDead) return; // double-death chicanery prevention
+                            // (e.g. double drops if killed twice in one frame)
+
+        curHealth -= damage;
+        if (curHealth <= 0)
         {
+            isDead = true;
+            OnEnemyKilled?.Invoke(enemyData, transform.position);
+            // Might move loot drop functionality somewhere else later
+            GameManager.Instance.resInventory.addResource(enemyData.itemDrop, enemyData.itemDropCount);
             Destroy(gameObject);
         }
     }
