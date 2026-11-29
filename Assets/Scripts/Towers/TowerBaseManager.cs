@@ -3,7 +3,7 @@
 *author: G. Valdiviez
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 11/8/2026
+*date last modified: 11/28/2026
 *
 *purpose: Allows the Towers bases to function as intended by the development team
 *         Let's tower heads and cores be attached to the base, giving it a place to shoot from and a general type of damage.
@@ -92,14 +92,12 @@ public class TowerBaseManager : MonoBehaviour
             Target = null;
         }
 
-        GameObject[] closeEnemies = GameObject.FindGameObjectsWithTag(baseData.enemyTag);
-
         float shortestDistance = Mathf.Infinity;
-        GameObject nearestEnemy = null;
+        EnemyHealth nearestEnemy = null;
 
         Vector2 headForward = attachedHead.partToRotate.up;
 
-        foreach (GameObject enemy in closeEnemies)
+        foreach (EnemyHealth enemy in EnemyHealth.Active)
         {
             Vector2 directionToEnemy = enemy.transform.position - transform.position;
             float distanceToEnemy = directionToEnemy.magnitude;

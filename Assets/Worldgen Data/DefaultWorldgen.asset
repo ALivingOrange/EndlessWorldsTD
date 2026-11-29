@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f260b5f725b96d4cabfcf7363fdc43b, type: 3}
+  m_Name: DefaultWorldgen
+  m_EditorClassIdentifier: Assembly-CSharp::WorldGenerationSettings
+  worldWidth: 100
+  worldHeight: 100
+  tileSize: 1
+  seed: 1111111
+  randomSeed: 0
+  noiseScale: 0.07
+  waterGeneration: 0.3
+  roughGeneration: 0.58
+  cliffGeneration: 0.78
+  smoothing: 2
+  minBuildablePercent: 0.3
+  minWalkablePercent: 0.3
+  maxImpassablePercent: 0.1
+  maxGen: 10
+  resources: 10

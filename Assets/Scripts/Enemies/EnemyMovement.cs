@@ -3,7 +3,7 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 11/24/2026
+*date last modified: 11/28/2026
 *
 *purpose: Script responsible for moving enemies. Attached to each
 *         enemy. References the flow field for its cell for direction
@@ -19,6 +19,15 @@ public class EnemyMovement : MonoBehaviour
 
     private FlowField flowField;
     private Rigidbody2D rb;
+
+    // function: Initialize
+    // purpose: Called by the spawner right after Instantiate (before Start runs)
+    //   to hand this enemy its map and data.
+    public void Initialize(GridMap map, EnemyData data)
+    {
+        gridMap = map;
+        enemyData = data;
+    }
 
     // function: Awake
     // purpose: Called on the first frame that this script is active

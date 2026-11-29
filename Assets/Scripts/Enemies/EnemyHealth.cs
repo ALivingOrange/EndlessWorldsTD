@@ -1,20 +1,39 @@
 /***************************************************************
 *file: EnemyHealth.cs
-*author: G. Valdiviez
+*authors: G. Valdiviez, Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 11/7/2026
+*date last modified: 11/28/2026
 *
-*purpose: How the enemy health system works (most likely not gonna be in final product but who knows).
+*purpose: Keeps track of targetable enemies and their health.
 *
 ****************************************************************/
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-
-    [Header("Attributes")]
     public float health = 15;
+
+    // Every enemy currently alive in the scene. Readonly public access
+    private static readonly List<EnemyHealth> active = new List<EnemyHealth>();
+    public static IReadOnlyList<EnemyHealth> Active => active;
+    // Note: This would need to be replaced with a list tied to the world if we
+    // get around to the multi-world idea, but it's looking unlikely
+
+    // function: OnEnable
+    // Purpose: Runs when script is enabled. Adds this enemy to the registry of living enemies.
+    void OnEnable()
+    {
+        active.Add(this);
+    }
+
+    // function: OnDisable
+    // Purpose: Removes this enemy from the registry. Runs when the enemy is destroyed or disabled.
+    void OnDisable()
+    {
+        active.Remove(this);
+    }
 
     // function: TakeDamage()
     // Purpose: Called when a projectile collides with an enemy.
