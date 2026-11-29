@@ -301,15 +301,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2448139724291621415, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: orthographic size
-      value: 4.4609375
+      value: 6.3593745
       objectReference: {fileID: 0}
     - target: {fileID: 2448139724291621415, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_NormalizedViewPortRect.x
-      value: 0
+      value: 0.23509933
       objectReference: {fileID: 0}
     - target: {fileID: 2448139724291621415, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_NormalizedViewPortRect.width
-      value: 1
+      value: 0.5298013
       objectReference: {fileID: 0}
     - target: {fileID: 2448139724291621415, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_NormalizedViewPortRect.height
@@ -408,16 +408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96ebc4bfad6ed9447864d8b4e8849af9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGeneration
-  WorldBounds:
-    width: 500
-    height: 500
-  tileSize: 5
-  seed: 1111111
-  randomSeed: 0
-  waterGeneration: 0.3
-  roughGeneration: 0.58
-  cliffGeneration: 0.78
-  smoothing: 2
+  settings: {fileID: 0}
 --- !u!1 &1574983488
 GameObject:
   m_ObjectHideFlags: 0
