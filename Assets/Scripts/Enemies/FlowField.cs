@@ -23,6 +23,12 @@ public class FlowField {
     // C# clone of enum[] is a copy of values, shouldn't permit modifying original
     public AI.Direction[,] GetField() { return (AI.Direction[,])field.Clone();}
 
+    public AI.Direction DirectionAt(int x, int y)
+    {
+        if(x < width && y < height && x >= 0 && y >= 0) return field[x, y];
+        else return AI.Direction.None;
+    }
+
     public FlowField(int width, int height, bool swims = false)
     {
         this.width = width;
@@ -112,7 +118,8 @@ public class FlowField {
                 // Passable check: Walkable and must be able to swim if tile is water
                 if(neighbor.GetWalkable() && (!neighbor.GetIsWater() || this.swims))
                 {
-                    float cost = integration[curCoords.x, curCoords.y] + neighbor.GetDifficulty();
+                    // Ordinals (diagonal) cost sqrt2 (approx 1.414) times as much
+                    float cost = integration[curCoords.x, curCoords.y] + (neighbor.GetDifficulty() * 1.414f);
                     if(cost < integration[neighborCoords.x, neighborCoords.y]) {
                         integration[neighborCoords.x, neighborCoords.y] = cost;
                         open.Push(neighborCoords.x + (neighborCoords.y*width), cost);
@@ -143,14 +150,55 @@ public class FlowField {
                     continue;
                 }
 
+                // Best should always track cheapest tile to move from here to
                 (int x, int y) best = (i, j);
+                float bestCost = costs[i, j];
 
-                // Unsure if this or the one using more Direction stuff in Integrate is better
-                for(int x = -1; x <= 1; x++) {
-                    for(int y = -1; y <= 1; y++) {
-                        if(x == 0 && y == 0) continue;
-                        if(costs[i+x, j+y] < costs[best.x, best.y]) best = (i+x, j+y);
+                // Similar to integration, check Cardinals then valid Ordinals
+                bool[] passableCards = { false, false, false, false};
+                for(int c = 0; c < 4; c++ )
+                {
+                    AI.Direction dir = CARDINAL_DIRS[c];
+                    (int x, int y) offset = DirToInts(dir);
+
+                    (int x, int y) neighborCoords = (i + offset.x, j + offset.y);
+                    // skip if out of bounds
+                    if(neighborCoords.x >= width || neighborCoords.y >= height) continue;
+                    if(neighborCoords.x < 0 || neighborCoords.y < 0) continue;
+
+                    float curCost = costs[neighborCoords.x, neighborCoords.y];
+                    if(curCost == float.PositiveInfinity) continue;
+                    passableCards[c] = true;
+
+                    if(curCost < bestCost)
+                    {
+                        bestCost = curCost;
+                        best = (i+offset.x, j+offset.y);
                     }
+                }
+
+                for(int c = 0; c < 4; c++)
+                {
+                    AI.Direction dir = ORDINAL_DIRS[c];
+                    (int x, int y) offset = DirToInts(dir);
+
+                    (int x, int y) neighborCoords = (i + offset.x, j + offset.y);
+                    // skip if out of bounds
+                    if(neighborCoords.x >= width || neighborCoords.y >= height) continue;
+                    if(neighborCoords.x < 0 || neighborCoords.y < 0) continue;
+                    // skip if both adjacent cardinals impassable
+                    if(!passableCards[c] && !passableCards[(c+1) % 4]) continue;
+
+                    float curCost = costs[neighborCoords.x, neighborCoords.y];
+                    if(curCost == float.PositiveInfinity) continue;
+
+                    if(curCost < bestCost)
+                    {
+                        bestCost = curCost;
+                        best = (i+offset.x, j+offset.y);
+                    }
+
+
                 }
                 newField[i, j] = IntsToDir(best.x - i, best.y - j);
             }
