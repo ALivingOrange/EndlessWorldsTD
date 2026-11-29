@@ -16,6 +16,8 @@ using UnityEngine;
 
 public class WorldGeneration : MonoBehaviour
 {
+    public event System.Action Generated;
+
     [SerializeField] private WorldGenerationSettings settings;
 
     private List<WorldTiles> tiles = new List<WorldTiles>();
@@ -24,6 +26,9 @@ public class WorldGeneration : MonoBehaviour
     private int rows;
     public IReadOnlyList<WorldTiles> Tiles => tiles;
     public float tileSize => settings != null ? settings.tileSize : 0f;
+    public float TileSize => tileSize;
+    public int Columns => columns;
+    public int Rows => rows;
 
     //Game manager should be able to call this function hopefully
     public bool GenerateWorld(){
@@ -66,6 +71,7 @@ public class WorldGeneration : MonoBehaviour
                 Debug.Log("Total tiles generated: " + tiles.Count);
                 ResourcePoints();   //Places resource points on the map
 
+                Generated?.Invoke();
                 return true;
             }
             //The map sucked, so it will generate another map
@@ -82,13 +88,12 @@ public class WorldGeneration : MonoBehaviour
         columns = Mathf.CeilToInt(settings.worldWidth / settings.tileSize);
         rows = Mathf.CeilToInt(settings.worldHeight / settings.tileSize);
         tileGrid = new WorldTiles[columns, rows];
-        
-        Vector2 worldMin = new Vector2(-settings.worldWidth / 2f, -settings.worldHeight / 2f);
-        //Creates every tile in the world
+
+        //Creates every tile in the world (tile (0,0) has its bottom-left corner at the origin)
         for(int x = 0; x < columns; x++){
             for(int y = 0; y < rows; y++){
                 //Gets the center position of each tile
-                Vector2 position = new Vector2(worldMin.x + (x + 0.5f) * settings.tileSize, worldMin.y + (y + 0.5f) * settings.tileSize);
+                Vector2 position = new Vector2((x + 0.5f) * settings.tileSize, (y + 0.5f) * settings.tileSize);
                 WorldTiles newTile = new WorldTiles(position);  //Creates a new tile
                 tileGrid[x,y] = newTile;    //Stores the tile in the grid
                 tiles.Add(newTile);     //Adds the tile to the list of tiles in the world
@@ -309,10 +314,8 @@ public class WorldGeneration : MonoBehaviour
 
     //Used to find world tiles based on its position in the world
     public WorldTiles GetTileAt(Vector2 worldPosition){
-        Vector2 worldMin = new Vector2(-settings.worldWidth / 2f, -settings.worldHeight / 2f);
-
-        int x = Mathf.FloorToInt((worldPosition.x - worldMin.x) / settings.tileSize);
-        int y = Mathf.FloorToInt((worldPosition.y - worldMin.y) / settings.tileSize);
+        int x = Mathf.FloorToInt(worldPosition.x / settings.tileSize);
+        int y = Mathf.FloorToInt(worldPosition.y / settings.tileSize);
 
         return GetTile(x,y);
     }
