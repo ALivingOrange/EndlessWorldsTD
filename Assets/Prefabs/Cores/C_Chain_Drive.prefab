@@ -31,7 +31,7 @@ Transform:
   m_LocalScale: {x: 1.5, y: 1.75, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8444537775615661274}
+  - {fileID: 240482318677070087}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2545385046796372999
@@ -112,7 +112,7 @@ MonoBehaviour:
   currShotsPerBurst: 0
   currAOE: 0
   currDamageType: 0
---- !u!1 &6118405845657104447
+--- !u!1 &7235346333554657238
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -120,8 +120,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8444537775615661274}
-  - component: {fileID: 3748768396309467913}
+  - component: {fileID: 240482318677070087}
+  - component: {fileID: 2823463900796636081}
   m_Layer: 0
   m_Name: C_Chain_Drive_0
   m_TagString: Untagged
@@ -129,29 +129,29 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8444537775615661274
+--- !u!4 &240482318677070087
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6118405845657104447}
+  m_GameObject: {fileID: 7235346333554657238}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: -0.89}
+  m_LocalScale: {x: 0.6666667, y: 0.57142854, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3832779599677989037}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &3748768396309467913
+--- !u!212 &2823463900796636081
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6118405845657104447}
+  m_GameObject: {fileID: 7235346333554657238}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
