@@ -35,6 +35,7 @@ public class ResourceUI : MonoBehaviour
     // purpose: Subscribes to inventory changes.
     private void OnEnable()
     {
+        inventory = GameManager.Instance.resInventory;
         if (inventory != null)
         {
             inventory.onInventoryChanged += updateResourceDisplay;

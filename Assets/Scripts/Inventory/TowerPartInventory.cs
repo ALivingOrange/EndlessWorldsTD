@@ -33,6 +33,19 @@ public class TowerPartInventory : MonoBehaviour
         heads = new Dictionary<TowerHeadData, int>();
     }
 
+    // function: addPart
+    // purpose: Calls a more specific add part function automatically based on part type
+    public void addPart(TowerPartData part, int amount)
+    {
+        switch (part)
+        {
+            // 'base' is a reserved word in c# hence t prefix
+            case TowerBaseData tBase: addBase(tBase, amount); break;
+            case TowerCoreData tCore: addCore(tCore, amount); break;
+            case TowerHeadData tHead: addHead(tHead, amount); break;
+        }
+    }
+
     // function: addBase
     // purpose: Adds crafted tower bases to inventory.
     public void addBase(TowerBaseData baseData, int amount)

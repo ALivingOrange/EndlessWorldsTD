@@ -113,30 +113,30 @@ public class GameManagerTester : MonoBehaviour
             return;
         }
 
-        GameManager.Instance.ResourceGain(wood, 20);
-        GameManager.Instance.ResourceGain(ore, 15);
+        GameManager.Instance.resInventory.addResource(wood, 20);
+        GameManager.Instance.resInventory.addResource(ore, 15);
 
         Debug.Log("Wood after collecting: " +
-            GameManager.Instance.GetResourceAmount(wood));
+            GameManager.Instance.resInventory.getResource(wood));
 
         Debug.Log("Ore after collecting: " +
-            GameManager.Instance.GetResourceAmount(ore));
+            GameManager.Instance.resInventory.getResource(ore));
 
         bool firstSpend =
-            GameManager.Instance.ResourceSpend(wood, 5);
+            GameManager.Instance.resInventory.spendResource(wood, 5);
 
         Debug.Log("Wood spend successful: " + firstSpend);
 
         Debug.Log("Wood remaining: " +
-            GameManager.Instance.GetResourceAmount(wood));
+            GameManager.Instance.resInventory.getResource(wood));
 
         bool secondSpend =
-            GameManager.Instance.ResourceSpend(ore, 20);
+            GameManager.Instance.resInventory.spendResource(ore, 20);
 
         Debug.Log("Ore spend successful: " + secondSpend);
 
         Debug.Log("Ore remaining: " +
-            GameManager.Instance.GetResourceAmount(ore));
+            GameManager.Instance.resInventory.getResource(ore));
     }
 
 

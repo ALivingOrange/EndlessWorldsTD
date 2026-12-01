@@ -96,9 +96,8 @@ public class FlowField {
                 }
             }
 
-            // Now check ordinals, but they're skipped if both adjacent cardinals are impassable
-            // (because the enemy shouldn't take that path)
-            // This can be changed to either being impassable if enemies cut weird corners.
+            // Now check ordinals, but they're skipped if either adjacent cardinals is impassable
+            // (prevent corner cutting)
             for(int i = 0; i < 4; i++ )
             {
                 AI.Direction dir = ORDINAL_DIRS[i];
@@ -110,7 +109,7 @@ public class FlowField {
                 if(neighborCoords.x >= width || neighborCoords.y >= height) continue;
                 if(neighborCoords.x < 0 || neighborCoords.y < 0) continue;
                 // skip if prev (at i) and next (i + 1, % 4 for the wraparound) cardinals impassable
-                if(!passableCards[i] && !passableCards[(i+1) % 4]) continue;
+                if(!passableCards[i] || !passableCards[(i+1) % 4]) continue;
 
                 // writes to this tile affect copy, not original
                 AITile neighbor = tiles[neighborCoords.x, neighborCoords.y];
@@ -177,6 +176,8 @@ public class FlowField {
                     }
                 }
 
+                // Now check ordinals, but they're skipped if either adjacent cardinals is impassable
+                // (prevent corner cutting)
                 for(int c = 0; c < 4; c++)
                 {
                     AI.Direction dir = ORDINAL_DIRS[c];
@@ -187,7 +188,7 @@ public class FlowField {
                     if(neighborCoords.x >= width || neighborCoords.y >= height) continue;
                     if(neighborCoords.x < 0 || neighborCoords.y < 0) continue;
                     // skip if both adjacent cardinals impassable
-                    if(!passableCards[c] && !passableCards[(c+1) % 4]) continue;
+                    if(!passableCards[c] || !passableCards[(c+1) % 4]) continue;
 
                     float curCost = costs[neighborCoords.x, neighborCoords.y];
                     if(curCost == float.PositiveInfinity) continue;

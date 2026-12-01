@@ -3,7 +3,7 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 11/15/2026
+*date last modified: 11/28/2026
 *
 *purpose: This program defines how the map interacts with Unity
 *         engine stuff. [Needs a better description]
@@ -40,6 +40,7 @@ public class GridMap : MonoBehaviour
         grid = new AITileGrid(width, height);
 
         aiFields = new Dictionary<string, FlowField>();
+        world.GenerateWorld();
     }
 
     // function: CellToWorld
@@ -58,6 +59,9 @@ public class GridMap : MonoBehaviour
 
 
     public FlowField GetFlowField(string name) { return aiFields[name]; }
+
+    // True once the world has generated and flow fields exist.
+    public bool IsReady { get; private set; }
 
     public float DifficultyAt(int x, int y) {
 
@@ -90,6 +94,7 @@ public class GridMap : MonoBehaviour
             aiFields[enemy.name] = new FlowField(width, height, enemy.swims);
             aiFields[enemy.name].Compute(grid, goals);
         }
+        IsReady = true;
     }
 
     // function: OnDrawGizmos
