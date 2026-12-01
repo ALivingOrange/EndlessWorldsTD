@@ -114,8 +114,8 @@ public class WorldRenderer : MonoBehaviour
         for (int gx = 0; gx < width; gx++)
         for (int gy = 0; gy < height; gy++)
         {
-            float worldX = gx / (float)SUBDIVISIONS;
-            float worldY = gy / (float)SUBDIVISIONS;
+            float worldX = (gx + 0.5f) / (float)SUBDIVISIONS;
+            float worldY = (gy + 0.5f) / (float)SUBDIVISIONS;
             int centerX = Mathf.FloorToInt(worldX);
             int centerY = Mathf.FloorToInt(worldY);
 
