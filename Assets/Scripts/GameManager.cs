@@ -234,6 +234,18 @@ public class GameManager : MonoBehaviour
 
 
 
+    // function: HandleBaseHealthChanged
+    // purpose: Receives player's base health and triggers GameOver when depleted.
+    public void HandleBaseHealthChanged(float currentHealth)
+    {
+        if (CurrentState == GameState.Play && currentHealth <= 0f)
+        {
+            EndGame();
+        }
+    }
+
+
+
     // function: EndGame
     // purpose: Switches game to GameOver state.
     public void EndGame()
