@@ -20,11 +20,17 @@ public class TowerPlacement : MonoBehaviour
 {
     [SerializeField] private WorldGeneration worldGeneration;
     [SerializeField] private Camera mainCamera;
+    [SerializeField] private GameObject towerPlacementPanel;
     private HashSet<WorldTiles> occupiedTiles = new HashSet<WorldTiles>();
+    private WorldTiles selectedTileForPlacement;
     // function: Update
     // purpose: Detects mouse clicks and selects a world tile.
     private void Update()
     {
+        if (towerPlacementPanel != null && towerPlacementPanel.activeSelf)
+        {
+            return;
+        }
         if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
         {
             return;
@@ -61,14 +67,16 @@ public class TowerPlacement : MonoBehaviour
 
         if (!canPlaceTower(selectedTile))
         {
-        Debug.Log("Cannot place tower here. Terrain: " +
-                  selectedTile.terrainType);
-        return;
+            Debug.Log("Cannot place tower here. Terrain: " +
+                      selectedTile.terrainType);
+            return;
         }
 
         Debug.Log("Valid tower placement tile: " +
             selectedTile.position +
             " | Terrain: " + selectedTile.terrainType);
+        selectedTileForPlacement = selectedTile;
+        towerPlacementPanel.SetActive(true);
 
     }
 
@@ -93,5 +101,35 @@ public class TowerPlacement : MonoBehaviour
         }
 
         return true;
+    }
+    // function: getSelectedTile
+    // purpose: Returns the tile currently selected for tower placement.
+    public WorldTiles getSelectedTile()
+    {
+        return selectedTileForPlacement;
+    }
+    // function: isSelectedTileValid
+    // purpose: Verifies the selected tile still permits tower placement.
+    public bool isSelectedTileValid()
+    {
+        return canPlaceTower(selectedTileForPlacement);
+    }
+    // function: confirmPlacement
+    // purpose: Marks the selected tile as occupied after a tower is created.
+    public void confirmPlacement()
+    {
+        if (selectedTileForPlacement != null)
+        {
+            occupiedTiles.Add(selectedTileForPlacement);
+            selectedTileForPlacement = null;
+        }
+    }
+
+    // function: cancelPlacement
+    // purpose: Clears the selected tile without placing a tower.
+    public void cancelPlacement()
+    {
+        selectedTileForPlacement = null;
+        towerPlacementPanel.SetActive(false);
     }
 }
