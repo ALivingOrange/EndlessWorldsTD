@@ -129,15 +129,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2448139724291621415, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: orthographic size
-      value: 6.34375
+      value: 7.890625
       objectReference: {fileID: 0}
     - target: {fileID: 2448139724291621415, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_NormalizedViewPortRect.x
-      value: 0.23509933
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2448139724291621415, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_NormalizedViewPortRect.width
-      value: 0.5298013
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2448139724291621415, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_NormalizedViewPortRect.height
@@ -146,6 +146,14 @@ PrefabInstance:
     - target: {fileID: 4398803069465490105, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_Name
       value: DefaultCamera
+      objectReference: {fileID: 0}
+    - target: {fileID: 4849553610303549924, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4849553610303549924, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
+      propertyPath: m_AssetsPPU
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 7410582428836823332, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_LocalPosition.x
@@ -157,7 +165,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7410582428836823332, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -10
       objectReference: {fileID: 0}
     - target: {fileID: 7410582428836823332, guid: 2107febaedb6855c4ba9f7d29c5f1e12, type: 3}
       propertyPath: m_LocalRotation.w
@@ -202,6 +210,7 @@ GameObject:
   m_Component:
   - component: {fileID: 584565214}
   - component: {fileID: 584565215}
+  - component: {fileID: 584565216}
   m_Layer: 0
   m_Name: WorldGeneration
   m_TagString: Untagged
@@ -237,6 +246,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGeneration
   settings: {fileID: 11400000, guid: 7972befec199326b7a3aca858ca625ad, type: 2}
+--- !u!114 &584565216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584565213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d74a55c8b1da19468f40789ac83de71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldVisualizer
+  worldGeneration: {fileID: 584565215}
+  normalColor: {r: 0, g: 1, b: 0, a: 1}
+  roughColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  waterColor: {r: 0, g: 0, b: 1, a: 1}
+  cliffColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  tileHeight: 0.1
 --- !u!1001 &618044426
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -323,6 +350,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4890785112476982356, guid: 6d2ba37941b6f6756af86c56082156ac, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980693174102608578, guid: 6d2ba37941b6f6756af86c56082156ac, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980693174102608578, guid: 6d2ba37941b6f6756af86c56082156ac, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4980693174102608578, guid: 6d2ba37941b6f6756af86c56082156ac, type: 3}
+      propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7232243446442740509, guid: 6d2ba37941b6f6756af86c56082156ac, type: 3}

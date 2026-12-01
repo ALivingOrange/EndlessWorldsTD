@@ -92,10 +92,8 @@ public class TowerBaseManager : MonoBehaviour
             Target = null;
         }
 
-        GameObject[] closeEnemies = GameObject.FindGameObjectsWithTag(baseData.enemyTag);
-
         float shortestDistance = Mathf.Infinity;
-        GameObject nearestEnemy = null;
+        EnemyHealth nearestEnemy = null;
 
         Vector2 headForward = attachedHead.partToRotate.right;
 
@@ -110,7 +108,7 @@ public class TowerBaseManager : MonoBehaviour
         Debug.DrawRay(transform.position, rightBoundary * currentRange, Color.red, 0.1f);
         */
 
-        foreach (GameObject enemy in closeEnemies)
+        foreach (EnemyHealth enemy in EnemyHealth.Active)
         {
             Vector2 directionToEnemy = enemy.transform.position - transform.position;
             float distanceToEnemy = directionToEnemy.magnitude;
