@@ -255,15 +255,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 584565213}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1d74a55c8b1da19468f40789ac83de71, type: 3}
+  m_Script: {fileID: 11500000, guid: 52edd0e8e5dcc2240a4f347439e08cac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldVisualizer
+  m_EditorClassIdentifier: Assembly-CSharp::WorldRenderer
   worldGeneration: {fileID: 584565215}
-  normalColor: {r: 0, g: 1, b: 0, a: 1}
-  roughColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  waterColor: {r: 0, g: 0, b: 1, a: 1}
-  cliffColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  tileHeight: 0.1
+  normalColor: {r: 0.32941177, g: 0.49019608, b: 0.28627452, a: 1}
+  roughColor: {r: 0.6627451, g: 0.59607846, b: 0.34509805, a: 1}
+  waterColor: {r: 0.21568628, g: 0.4, b: 0.5176471, a: 1}
+  cliffColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
+  boundaryVariation: 0.12
+  edgeShadowStrength: 0.16
 --- !u!1001 &618044426
 PrefabInstance:
   m_ObjectHideFlags: 0

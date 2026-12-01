@@ -26,7 +26,7 @@ public class WorldRenderer : MonoBehaviour
     [SerializeField] private float edgeShadowStrength = 0.16f;
 
     private const int TERRAIN_COUNT = 4;
-    private const int SUBDIVISIONS = 8;
+    private const int SUBDIVISIONS = 16;
     private const int SMOOTH_RADIUS = 2;
     private const float SMOOTH_SIGMA = 0.65f;
 
@@ -82,8 +82,8 @@ public class WorldRenderer : MonoBehaviour
             for (int y = 0; y < rows; y++)
                 tileGrid[x, y] = worldGeneration.GetTile(x, y);
 
-        int width = columns * SUBDIVISIONS + 1;
-        int height = rows * SUBDIVISIONS + 1;
+        int width = columns * SUBDIVISIONS;
+        int height = rows * SUBDIVISIONS;
         float[,,] weights = new float[TERRAIN_COUNT, width, height];
         float[,,] fields = new float[TERRAIN_COUNT, width, height];
 
