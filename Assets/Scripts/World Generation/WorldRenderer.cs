@@ -30,9 +30,9 @@ public class WorldRenderer : MonoBehaviour
     private const int SMOOTH_RADIUS = 2;
     private const float SMOOTH_SIGMA = 0.65f;
 
-    private List<GameObject> terrainObjects;
-    private List<Mesh> terrainMeshes;
-    private List<Material> terrainMaterials;
+    private List<GameObject> terrainObjects = new List<GameObject>();
+    private List<Mesh> terrainMeshes = new List<Mesh>();
+    private List<Material> terrainMaterials = new List<Material>();
 
     // Stores a mesh vertex and its terrain value.
     private struct TerrainPoint
@@ -47,19 +47,15 @@ public class WorldRenderer : MonoBehaviour
         }
     }
 
-    // Initializes terrain storage lists.
-    private void Awake()
-    {
-        terrainObjects = new List<GameObject>();
-        terrainMeshes = new List<Mesh>();
-        terrainMaterials = new List<Material>();
-    }
-
     // Subscribes to world generation.
     private void OnEnable()
     {
-        if (worldGeneration != null)
-            worldGeneration.Generated += drawWorld;
+        if (worldGeneration == null)
+            return;
+
+        worldGeneration.Generated += drawWorld;
+        if (worldGeneration.Tiles.Count > 0 && terrainObjects.Count == 0)
+            drawWorld();
     }
 
     // Removes the world generation subscription.
