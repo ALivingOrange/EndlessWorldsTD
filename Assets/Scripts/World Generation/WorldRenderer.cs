@@ -18,10 +18,10 @@ public class WorldRenderer : MonoBehaviour
 {
     // Instance variables
     [SerializeField] private WorldGeneration worldGeneration;
-    [SerializeField] private Color normalColor = Color.green;
-    [SerializeField] private Color roughColor = Color.yellow;
-    [SerializeField] private Color waterColor = Color.blue;
-    [SerializeField] private Color cliffColor = Color.gray;
+    [SerializeField] private Color normalColor = new Color32(84, 125, 73, 255);
+    [SerializeField] private Color roughColor = new Color32(169, 152, 88, 255);
+    [SerializeField] private Color waterColor = new Color32(55, 102, 132, 255);
+    [SerializeField] private Color cliffColor = new Color32(128, 128, 128, 255);
     [SerializeField] private float boundaryVariation = 0.12f;
     [SerializeField] private float edgeShadowStrength = 0.16f;
 

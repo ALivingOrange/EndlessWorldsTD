@@ -194,7 +194,7 @@ MonoBehaviour:
   worldGeneration: {fileID: 341154825}
   normalColor: {r: 0.32941177, g: 0.49019608, b: 0.28627452, a: 1}
   roughColor: {r: 0.6627451, g: 0.59607846, b: 0.34509805, a: 1}
-  waterColor: {r: 0.30980393, g: 0.47058824, b: 0.57254905, a: 1}
+  waterColor: {r: 0.21537912, g: 0.4010961, b: 0.5188679, a: 1}
   cliffColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   boundaryVariation: 0.12
   edgeShadowStrength: 0.16
