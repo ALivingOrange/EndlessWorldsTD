@@ -6,7 +6,7 @@
 *date last modified: 11/21/2026
 *
 *purpose: Allows the Tower Cores to function as intended by the development team
-*         Determines the physics attributes of the tower, i.e. damage, fire rate, shots per burst.
+*         Modifies the physical stats of the TowerHead, i.e. damage, fire rate, shots per burst.
 *         A TowerCoreManager object can be attached to a TowerBase.
 *
 ****************************************************************/
