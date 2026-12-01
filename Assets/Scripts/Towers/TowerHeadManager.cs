@@ -3,10 +3,10 @@
 *author: G. Valdiviez
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 11/21/2026
+*date last modified: 12/1/2026
 *
 *purpose: Allows the Tower Heads to function as intended by the development team
-*         Determines the projectile that a full tower fires, alongside special characteristics depending on the head type.
+*         Determines the projectile that a full tower fires, alongside the physical tower stats (damage, fire rate, AOE).
 *         Calls BulletPhysics.cs to shoot at enemies nearby.
 *         A TowerHeadManager object can be attached to a TowerBase.
 *
@@ -75,8 +75,8 @@ public class TowerHeadManager : MonoBehaviour
 
         Vector2 dir = parentBase.Target.position - partToRotate.position;
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-        float offset = -90f;
-        Quaternion lookRotation = Quaternion.Euler(new Vector3(0, 0, angle + offset));
+        // float offset = -90f;
+        Quaternion lookRotation = Quaternion.Euler(new Vector3(0, 0, angle));
 
         partToRotate.rotation = Quaternion.RotateTowards(partToRotate.rotation, lookRotation, effectiveTurnSpeed * Time.deltaTime * 50f);
     }
@@ -91,7 +91,7 @@ public class TowerHeadManager : MonoBehaviour
         }
 
         Vector2 direction = parentBase.Target.position - partToRotate.position;
-        float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+        float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         Quaternion targetRotation = Quaternion.Euler(0f, 0f, targetAngle);
         float angleDifference = Quaternion.Angle(partToRotate.rotation, targetRotation);
 
@@ -121,7 +121,7 @@ public class TowerHeadManager : MonoBehaviour
             projectileCount = UnityEngine.Random.Range(headData.minProjectiles, headData.maxProjectiles + 1);
         }
 
-        Vector2 baseDirection = firePoint.up;
+        Vector2 baseDirection = firePoint.right;
         float startingAngle = -headData.spreadAngle / 2f;
 
         float angleStep = projectileCount > 1 ? headData.spreadAngle / (projectileCount - 1) : 0f;

@@ -5,7 +5,7 @@
 *assignment: Final Program
 *date last modified: 11/24/2026
 *
-*purpose: Contains the physics behind a majority of projectile prefabs.
+*purpose: Contains the physics behind single shot projectile prefabs.
 *         Gets the bullet to interact with enemies if they collide.
 *         Causes the bullet to despawn if the bullet hits an enemy or it flies for 5 seconds.
 *
