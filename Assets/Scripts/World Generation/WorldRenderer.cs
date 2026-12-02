@@ -26,7 +26,7 @@ public class WorldRenderer : MonoBehaviour
     [SerializeField] private float boundaryVariation = 0.19f;
     [SerializeField] private float boundaryNoiseScale = 0.12f;
 
-    private const int SAMPLES_PER_UNIT = 2;
+    private const int SAMPLES_PER_UNIT = 16;
     private GameObject terrainObject;
     private Texture2D terrainTexture;
     private Sprite terrainSprite;

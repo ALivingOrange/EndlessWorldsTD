@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: H_Buckshot_Data
   m_EditorClassIdentifier: Assembly-CSharp::TowerHeadData
   displayName: Buckshot Head
-  craftingCosts: []
+  craftingCosts:
+  - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
+    amount: 25
+  - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
+    amount: 4
   projectilePrefab: {fileID: 6287745687980472240, guid: 74ed33c3bfc776b4892d92e7fb665dc7, type: 3}
   numOfProjectiles: 3
   shotsPerBurst: 1

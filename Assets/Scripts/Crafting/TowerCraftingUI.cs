@@ -34,6 +34,8 @@ public class TowerCraftingUI : MonoBehaviour
     // purpose: Generates crafting cards when the game starts.
     private void Start()
     {
+
+        if (resourceInventory == null) resourceInventory = GameManager.Instance.resInventory;
         createTowerPartCards();
     }
 

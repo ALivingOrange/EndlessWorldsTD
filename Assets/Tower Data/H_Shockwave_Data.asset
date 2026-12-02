@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: H_Shockwave_Data
   m_EditorClassIdentifier: Assembly-CSharp::TowerHeadData
   displayName: Shockwave Head
-  craftingCosts: []
+  craftingCosts:
+  - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
+    amount: 50
+  - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
+    amount: 5
   projectilePrefab: {fileID: 4064172114677785068, guid: 97cf15a866af75343b8992edbd825e5f, type: 3}
   numOfProjectiles: 1
   shotsPerBurst: 1

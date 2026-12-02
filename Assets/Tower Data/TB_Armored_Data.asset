@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: TB_Armored_Data
   m_EditorClassIdentifier: Assembly-CSharp::TowerBaseData
   displayName: Armored Base
-  craftingCosts: []
+  craftingCosts:
+  - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
+    amount: 50
   health: 200
   attackRange: 7
   visionAngle: 50
   turnSpeedModifier: 0.33
-  enemyTag: Enemy
   basePrefab: {fileID: 1864809539530439524, guid: aa0f89c6e7985e74c8fc6a6621853708, type: 3}

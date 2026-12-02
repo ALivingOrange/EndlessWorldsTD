@@ -12,9 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11c39e6aed4307544937c503d1e43066, type: 3}
   m_Name: TB_All_Rounder
   m_EditorClassIdentifier: Assembly-CSharp::TowerBaseData
+  displayName: 
+  craftingCosts:
+  - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
+    amount: 20
+  - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
+    amount: 20
   health: 10
   attackRange: 10
   visionAngle: 360
   turnSpeedModifier: 1
-  enemyTag: Enemy
   basePrefab: {fileID: 2409416576629545258, guid: ee0aeae87ade8aa42ab1f255c4d628a8, type: 3}

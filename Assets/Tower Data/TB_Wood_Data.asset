@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: TB_Wood_Data
   m_EditorClassIdentifier: Assembly-CSharp::TowerBaseData
   displayName: Wood Base
-  craftingCosts: []
+  craftingCosts:
+  - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
+    amount: 25
   health: 50
   attackRange: 7
   visionAngle: 75
   turnSpeedModifier: 1
-  enemyTag: Enemy
   basePrefab: {fileID: 3270021075780497123, guid: 5eeccec5dfc951949a549a2b612eeb15, type: 3}

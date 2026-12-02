@@ -1956,7 +1956,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96ebc4bfad6ed9447864d8b4e8849af9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGeneration
-  settings: {fileID: 11400000, guid: f4e90a4cee05a1648b844b3fa84d29fc, type: 2}
+  settings: {fileID: 11400000, guid: 7972befec199326b7a3aca858ca625ad, type: 2}
 --- !u!1 &241432603
 GameObject:
   m_ObjectHideFlags: 0
@@ -7339,7 +7339,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: be9767e008551f742aaaf600d218e1be, type: 2}
   - {fileID: 11400000, guid: 8fc24f1c1ed142f4286a900a798663f0, type: 2}
   partDetailsUI: {fileID: 1129692327}
-  towerPartInventory: {fileID: 0}
+  towerPartInventory: {fileID: 2082994922}
   craftingRunner: {fileID: 11378766}
 --- !u!114 &1129692329
 MonoBehaviour:
@@ -9327,7 +9327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5712886a008e14fae80d72c7d328cd39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerPartInventoryUI
-  towerPartInventory: {fileID: 0}
+  towerPartInventory: {fileID: 2082994922}
   entryPrefab: {fileID: 7185204723408086790, guid: f94a74bbee8a0457ca40208e9e6fa93d, type: 3}
   content: {fileID: 935899627}
 --- !u!114 &1669654442
@@ -11288,7 +11288,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1702722589}
         m_TargetAssemblyTypeName: TowerPlacement, Assembly-CSharp
         m_MethodName: cancelPlacement
         m_Mode: 1
