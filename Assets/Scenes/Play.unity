@@ -2538,7 +2538,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 378656188}
-  - component: {fileID: 378656189}
   m_Layer: 0
   m_Name: Spawner (2)
   m_TagString: Untagged
@@ -2561,23 +2560,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 396467051}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &378656189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 378656187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dc8f02e29c4179f1bb55841e4376542, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefab: {fileID: 1346235678876538516, guid: e3b30b7e55c1acf3ab5056d67a41f0f3, type: 3}
-  enemyData: {fileID: 11400000, guid: 471ae9b1c559472da50b2af5893df668, type: 2}
-  gridMap: {fileID: 234357302}
-  spawnInterval: 2
-  maxAlive: 20
 --- !u!1 &380714167
 GameObject:
   m_ObjectHideFlags: 0
@@ -5426,10 +5408,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 1346235678876538516, guid: e3b30b7e55c1acf3ab5056d67a41f0f3, type: 3}
-  enemyData: {fileID: 11400000, guid: 236fc8df9b4e51f51bd94aec912bda62, type: 2}
   gridMap: {fileID: 234357302}
-  spawnInterval: 2
-  maxAlive: 20
+  spawnPoints:
+  - {fileID: 1460131661}
+  - {fileID: 378656188}
+  - {fileID: 1472874382}
+  enemies:
+  - data: {fileID: 11400000, guid: 236fc8df9b4e51f51bd94aec912bda62, type: 2}
+    weight: 5
+    unlockAt: 0
+  - data: {fileID: 11400000, guid: 4aa3b95e6dfa412f9cb2d96d16aae0ce, type: 2}
+    weight: 2
+    unlockAt: 5
+  - data: {fileID: 11400000, guid: 471ae9b1c559472da50b2af5893df668, type: 2}
+    weight: 3
+    unlockAt: 10
+  baseInterval: 2
+  rampRate: 0.02
+  baseMaxAlive: 10
+  capPerSecond: 0.1
+  bossData: {fileID: 11400000, guid: ae888181fcac47efae2e6d7d073b94f7, type: 2}
+  bossAt: 90
+  bossSlowdown: 3
 --- !u!1 &806214713
 GameObject:
   m_ObjectHideFlags: 0
@@ -8191,7 +8191,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1460131661}
-  - component: {fileID: 1460131662}
   m_Layer: 0
   m_Name: Spawner (3)
   m_TagString: Untagged
@@ -8214,23 +8213,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 396467051}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1460131662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1460131660}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dc8f02e29c4179f1bb55841e4376542, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefab: {fileID: 1346235678876538516, guid: e3b30b7e55c1acf3ab5056d67a41f0f3, type: 3}
-  enemyData: {fileID: 11400000, guid: ae888181fcac47efae2e6d7d073b94f7, type: 2}
-  gridMap: {fileID: 234357302}
-  spawnInterval: 2
-  maxAlive: 20
 --- !u!1 &1464879742
 GameObject:
   m_ObjectHideFlags: 0
@@ -8366,7 +8348,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1472874382}
-  - component: {fileID: 1472874383}
   m_Layer: 0
   m_Name: Spawner (1)
   m_TagString: Untagged
@@ -8389,23 +8370,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 396467051}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1472874383
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1472874381}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dc8f02e29c4179f1bb55841e4376542, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefab: {fileID: 1346235678876538516, guid: e3b30b7e55c1acf3ab5056d67a41f0f3, type: 3}
-  enemyData: {fileID: 11400000, guid: 4aa3b95e6dfa412f9cb2d96d16aae0ce, type: 2}
-  gridMap: {fileID: 234357302}
-  spawnInterval: 2
-  maxAlive: 20
 --- !u!1 &1545531795
 GameObject:
   m_ObjectHideFlags: 0
