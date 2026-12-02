@@ -3,7 +3,7 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 12/01/2026
+*date last modified: 12/02/2026
 *
 *purpose: This program defines how the map interacts with Unity
 *         engine stuff. [Needs a better description]
@@ -29,6 +29,19 @@ public class GridMap : MonoBehaviour
     // connections between this script and worldgen
     [SerializeField] private WorldGeneration world;
     [SerializeField] private PlayerBase playerBase; // moved to goal on build
+
+    [Header("Spawns")]
+    [SerializeField] private int startingSpawns = 5;
+    [SerializeField] private int maxSpawns = 20;
+
+    // Edge cells that any enemy could path to the base from
+    private List<Vector2Int> spawnCandidates = new List<Vector2Int>();
+    private List<Vector2Int> spawnCells = new List<Vector2Int>();
+
+    public IReadOnlyList<Vector2Int> SpawnCells => spawnCells;
+    public int Width => width;
+    public int Height => height;
+    public event System.Action SpawnsChanged;
 
     // AITileGrid has an indexer (allows [x, y]) but it's READ ONLY!
     private AITileGrid grid;
@@ -57,6 +70,11 @@ public class GridMap : MonoBehaviour
     public Vector3 CellToWorld(int x, int y) {
                     return new Vector3((x + 0.5f) * tileSize, (y + 0.5f) * tileSize, 0);}
     public Vector3 CellToWorld(Vector2Int coords) {return CellToWorld(coords.x, coords.y);}
+
+    // function: CellToScene
+    // purpose: Center of a cell in scene (absolute) coordinates
+    public Vector3 CellToScene(Vector2Int coords) {
+        return transform.parent.TransformPoint(CellToWorld(coords));}
 
     // function: WorldToCell
     // purpose: Finds the cell which the provided (local to world) coordinates lie within.
@@ -109,13 +127,83 @@ public class GridMap : MonoBehaviour
         goals = new (int x, int y)[1];
         goals[0] = goal;
         if (playerBase != null)
-            playerBase.transform.position = transform.parent.TransformPoint(CellToWorld(goal.x, goal.y));
+            playerBase.transform.position = CellToScene(new Vector2Int(goal.x, goal.y));
         aiFields.Clear(); // world may regenerate
         foreach(EnemyData enemy in enemyTypes)
         {
             GetFlowField(enemy);
         }
+
+        // Spawns only where walking all types of enemies could reach the base
+        FlowField walkField = new FlowField(width, height, false);
+        walkField.Compute(grid, goals);
+        FindSpawnCandidates(walkField);
+        spawnCells.Clear();
+        for (int i = 0; i < startingSpawns; i++) PickSpawn();
+
         IsReady = true;
+        SpawnsChanged?.Invoke();
+    }
+
+    // function: AddSpawn
+    // purpose: Opens one more spawn point (up to maxSpawns). Returns false if none were added.
+    public bool AddSpawn()
+    {
+        if (!PickSpawn()) return false;
+        SpawnsChanged?.Invoke();
+        return true;
+    }
+
+    // function: FindSpawnCandidates
+    // purpose: Collects edge cells that walking enemies can reach the base from.
+    //   Falls back to any reachable cell if the whole edge is cut off.
+    private void FindSpawnCandidates(FlowField walkField)
+    {
+        spawnCandidates.Clear();
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                bool edge = x == 0 || y == 0 || x == width - 1 || y == height - 1;
+                if (edge && walkField.DirectionAt(x, y) != AI.Direction.None)
+                    spawnCandidates.Add(new Vector2Int(x, y));
+            }
+        }
+        if (spawnCandidates.Count > 0) return;
+
+        Debug.LogWarning("No reachable edge cells, spawning from any reachable cell instead");
+        for (int x = 0; x < width; x++)
+            for (int y = 0; y < height; y++)
+                if (walkField.DirectionAt(x, y) != AI.Direction.None)
+                    spawnCandidates.Add(new Vector2Int(x, y));
+    }
+
+    // function: PickSpawn
+    // purpose: Adds the candidate farthest from every existing spawn (first one is random),
+    //   which keeps spawns spread around the map. Returns false if nothing could be added.
+    private bool PickSpawn()
+    {
+        if (spawnCells.Count >= maxSpawns) return false;
+
+        Vector2Int best = default;
+        float bestDist = -1f;
+        if (spawnCells.Count == 0 && spawnCandidates.Count > 0)
+        {
+            best = spawnCandidates[Random.Range(0, spawnCandidates.Count)];
+            bestDist = 1f;
+        }
+        else
+        {
+            foreach (Vector2Int c in spawnCandidates)
+            {
+                float nearest = float.PositiveInfinity;
+                foreach (Vector2Int s in spawnCells)
+                    nearest = Mathf.Min(nearest, (c - s).sqrMagnitude);
+                if (nearest > bestDist) { bestDist = nearest; best = c; }
+            }
+        }
+
+        if (bestDist <= 0f) return false; // no candidates, or all already taken
+        spawnCells.Add(best);
+        return true;
     }
 
     // function: OnDrawGizmos
