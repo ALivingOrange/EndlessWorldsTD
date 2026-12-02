@@ -41,6 +41,7 @@ public class GridMap : MonoBehaviour
     public IReadOnlyList<Vector2Int> SpawnCells => spawnCells;
     public int Width => width;
     public int Height => height;
+    public WorldGeneration World => world;
     public event System.Action SpawnsChanged;
 
     // AITileGrid has an indexer (allows [x, y]) but it's READ ONLY!
@@ -122,27 +123,62 @@ public class GridMap : MonoBehaviour
                 grid.SetDifficulty(x, y, tile.difficulty);
             }
         }
-        //TEMP: Goal at center
-        (int x, int y) goal = (width/2, height/2);
-        goals = new (int x, int y)[1];
-        goals[0] = goal;
-        if (playerBase != null)
-            playerBase.transform.position = CellToScene(new Vector2Int(goal.x, goal.y));
-        aiFields.Clear(); // world may regenerate
-        foreach(EnemyData enemy in enemyTypes)
-        {
-            GetFlowField(enemy);
-        }
+        // world may regenerate, so wipe anything that depended on the old base spot
+        goals = null;
+        aiFields.Clear();
+        spawnCells.Clear();
+        IsReady = false;
+        SpawnsChanged?.Invoke();
+
+        // Base stays hidden (and untargetable) until the player places it
+        if (playerBase != null) playerBase.gameObject.SetActive(false);
+        AwaitingBase = true;
+    }
+
+    // True between world build and the player choosing a base cell
+    public bool AwaitingBase { get; private set; }
+
+    // function: IsBaseTerrainOkay
+    // purpose: Cheap per-tile check (in bounds, dry, walkable). Doesn't check reachability.
+    public bool IsBaseTerrainOkay(Vector2Int cell)
+    {
+        if (cell.x < 0 || cell.y < 0 || cell.x >= width || cell.y >= height) return false;
+        return grid[cell.x, cell.y].GetWalkable() && !grid[cell.x, cell.y].GetIsWater();
+    }
+
+    // function: PlaceBase
+    // purpose: Puts the base on a cell, then builds flow fields and spawn points around it.
+    //   Returns false (and changes nothing) if the cell is bad or walkers can't reach it from the edge.
+    public bool PlaceBase(Vector2Int cell)
+    {
+        if (!AwaitingBase || !IsBaseTerrainOkay(cell)) return false;
+
+        (int x, int y)[] newGoals = { (cell.x, cell.y) };
 
         // Spawns only where walking all types of enemies could reach the base
         FlowField walkField = new FlowField(width, height, false);
-        walkField.Compute(grid, goals);
-        FindSpawnCandidates(walkField);
+        walkField.Compute(grid, newGoals);
+        if (!FindSpawnCandidates(walkField)) return false;
+
+        goals = newGoals;
+        AwaitingBase = false;
+
+        if (playerBase != null)
+        {
+            playerBase.transform.position = CellToScene(cell);
+            playerBase.gameObject.SetActive(true);
+        }
+
+        aiFields.Clear();
+        foreach (EnemyData enemy in enemyTypes)
+            GetFlowField(enemy);
+
         spawnCells.Clear();
         for (int i = 0; i < startingSpawns; i++) PickSpawn();
 
         IsReady = true;
         SpawnsChanged?.Invoke();
+        return true;
     }
 
     // function: AddSpawn
@@ -156,8 +192,8 @@ public class GridMap : MonoBehaviour
 
     // function: FindSpawnCandidates
     // purpose: Collects edge cells that walking enemies can reach the base from.
-    //   Falls back to any reachable cell if the whole edge is cut off.
-    private void FindSpawnCandidates(FlowField walkField)
+    //   Returns false if the whole edge is cut off (base is walled in) to prevent cheesy spots.
+    private bool FindSpawnCandidates(FlowField walkField)
     {
         spawnCandidates.Clear();
         for (int x = 0; x < width; x++) {
@@ -167,13 +203,7 @@ public class GridMap : MonoBehaviour
                     spawnCandidates.Add(new Vector2Int(x, y));
             }
         }
-        if (spawnCandidates.Count > 0) return;
-
-        Debug.LogWarning("No reachable edge cells, spawning from any reachable cell instead");
-        for (int x = 0; x < width; x++)
-            for (int y = 0; y < height; y++)
-                if (walkField.DirectionAt(x, y) != AI.Direction.None)
-                    spawnCandidates.Add(new Vector2Int(x, y));
+        return spawnCandidates.Count > 0;
     }
 
     // function: PickSpawn

@@ -27,6 +27,11 @@ public class TowerPlacement : MonoBehaviour
     // purpose: Detects mouse clicks and selects a world tile.
     private void Update()
     {
+        // No towers until the base is down
+        if (BasePlacement.BlocksInput)
+        {
+            return;
+        }
         if (towerPlacementPanel != null && towerPlacementPanel.activeSelf)
         {
             return;
@@ -122,6 +127,16 @@ public class TowerPlacement : MonoBehaviour
         {
             occupiedTiles.Add(selectedTileForPlacement);
             selectedTileForPlacement = null;
+        }
+    }
+
+    // function: markOccupied
+    // purpose: Blocks towers on a tile used by something else (e.g. the player's base).
+    public void markOccupied(WorldTiles tile)
+    {
+        if (tile != null)
+        {
+            occupiedTiles.Add(tile);
         }
     }
 
