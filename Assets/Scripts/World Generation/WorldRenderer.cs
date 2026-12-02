@@ -35,8 +35,12 @@ public class WorldRenderer : MonoBehaviour
     //purpose: Subscribe to the world generation event.
     private void OnEnable()
     {
-        if (worldGeneration != null)
-            worldGeneration.Generated += drawWorld;
+        if (worldGeneration == null)
+            return;
+
+        worldGeneration.Generated += drawWorld;
+        if (worldGeneration.Tiles.Count > 0 && terrainObjects.Count == 0)
+            drawWorld();
     }
 
     //function: OnDisable

@@ -40,6 +40,12 @@ public class GridMap : MonoBehaviour
         grid = new AITileGrid(width, height);
 
         aiFields = new Dictionary<string, FlowField>();
+    }
+
+    // function: Start
+    // purpose: Generates the world after all listeners have subscribed.
+    void Start()
+    {
         world.GenerateWorld();
     }
 
