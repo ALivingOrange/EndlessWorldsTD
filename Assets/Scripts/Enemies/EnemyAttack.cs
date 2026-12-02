@@ -51,7 +51,23 @@ public class EnemyAttack : MonoBehaviour
         if (!HasTarget || cooldown > 0f) return;
         cooldown = enemyData.attackCooldown;
         if (enemyData.projectile == null) target.TakeDamage(enemyData.attackDamage);
-        // else FireProjectile(); once projectiles exist
+        else FireProjectile();
+    }
+
+    // function: FireProjectile
+    // purpose: Spawns this enemy's projectile prefab and sends it at the current target
+    void FireProjectile()
+    {
+        GameObject obj = Instantiate(enemyData.projectile, transform.position, Quaternion.identity);
+        EnemyProjectile projectile = obj.GetComponent<EnemyProjectile>();
+        if (projectile == null)
+        {
+            Debug.LogWarning($"{enemyData.projectile.name} is missing EnemyProjectile; hitting instantly instead");
+            Destroy(obj);
+            target.TakeDamage(enemyData.attackDamage);
+            return;
+        }
+        projectile.Seek(target, enemyData.attackDamage);
     }
 
     // function: InRange

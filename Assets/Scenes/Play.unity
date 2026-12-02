@@ -5533,7 +5533,7 @@ MonoBehaviour:
   - data: {fileID: 11400000, guid: 471ae9b1c559472da50b2af5893df668, type: 2}
     weight: 3
     unlockAt: 10
-  baseInterval: 2
+  baseInterval: 10
   rampRate: 0.02
   baseMaxAlive: 10
   capPerSecond: 0.1
@@ -8951,7 +8951,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6.1770835
+  orthographic size: 18.53125
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -11170,9 +11170,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerPartInventoryTest
   towerPartInventory: {fileID: 2082994922}
-  testBase: {fileID: 11400000, guid: 82dcb725d070876489cc41a4b88262f3, type: 2}
+  testBase: {fileID: 11400000, guid: 42514f0c7e89d4f40ad8723e419e0de5, type: 2}
   testCore: {fileID: 11400000, guid: a68e54e9d324f6147acb4e2e40edea3b, type: 2}
-  testHead: {fileID: 11400000, guid: a3846fdeaa526324ca2581f2e7c43167, type: 2}
+  testHead: {fileID: 11400000, guid: be9767e008551f742aaaf600d218e1be, type: 2}
 --- !u!114 &2082994922
 MonoBehaviour:
   m_ObjectHideFlags: 0
