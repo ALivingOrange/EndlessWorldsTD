@@ -16,7 +16,7 @@ MonoBehaviour:
   health: 500
   swims: 0
   speed: 2
-  itemDrop: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
+  itemDrop: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
   itemDropCount: 100
   partDrop: {fileID: 0}
   sprite: {fileID: 21300000, guid: 9b0655cee546bd5c1b2c95ae2d61b6e2, type: 3}
