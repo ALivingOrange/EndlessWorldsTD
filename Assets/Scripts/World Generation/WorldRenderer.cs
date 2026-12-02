@@ -39,7 +39,7 @@ public class WorldRenderer : MonoBehaviour
             return;
 
         worldGeneration.Generated += drawWorld;
-        if (worldGeneration.Tiles.Count > 0 && terrainObjects.Count == 0)
+        if (worldGeneration.Columns > 0 && worldGeneration.Rows > 0 && terrainObject == null)
             drawWorld();
     }
 
