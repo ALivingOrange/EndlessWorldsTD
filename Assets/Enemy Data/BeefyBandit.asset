@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d52e39c831c1cf69aac1c26871d2ae5f, type: 3}
+  m_Name: BeefyBandit
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  name: Beefy Bandit
+  health: 60
+  swims: 0
+  speed: 3
+  itemDrop: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
+  itemDropCount: 6
+  partDrop: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 1dea3a153d62190a78b25f687578cc0a, type: 3}
+  attackRange: 2
+  attackDamage: 6
+  attackCooldown: 2.5
+  projectile: {fileID: 0}

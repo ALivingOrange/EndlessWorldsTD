@@ -3,7 +3,7 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 11/28/2026
+*date last modified: 12/01/2026
 *
 *purpose: This program defines how the map interacts with Unity
 *         engine stuff. [Needs a better description]
@@ -23,10 +23,12 @@ public class GridMap : MonoBehaviour
     // This being serialized is TEMPorary, should be made on world creation
     [SerializeField] private EnemyData[] enemyTypes;
     private Dictionary<string, FlowField> aiFields;
+    private (int x, int y)[] goals;
 
     // Another TEMPorary serialization, the GameManager should prob handle
     // connections between this script and worldgen
     [SerializeField] private WorldGeneration world;
+    [SerializeField] private PlayerBase playerBase; // moved to goal on build
 
     // AITileGrid has an indexer (allows [x, y]) but it's READ ONLY!
     private AITileGrid grid;
@@ -64,7 +66,18 @@ public class GridMap : MonoBehaviour
         return new Vector2Int(Mathf.FloorToInt(coords.x / tileSize), Mathf.FloorToInt(coords.y / tileSize));}
 
 
-    public FlowField GetFlowField(string name) { return aiFields[name]; }
+    // function: GetFlowField
+    // purpose: Gets enemy's flow field, computing it if missing
+    public FlowField GetFlowField(EnemyData enemy)
+    {
+        if (!aiFields.TryGetValue(enemy.name, out FlowField field))
+        {
+            field = new FlowField(width, height, enemy.swims);
+            field.Compute(grid, goals);
+            aiFields[enemy.name] = field;
+        }
+        return field;
+    }
 
     // True once the world has generated and flow fields exist.
     public bool IsReady { get; private set; }
@@ -93,12 +106,14 @@ public class GridMap : MonoBehaviour
         }
         //TEMP: Goal at center
         (int x, int y) goal = (width/2, height/2);
-        (int x, int y)[] goals = new (int x, int y)[1];
+        goals = new (int x, int y)[1];
         goals[0] = goal;
+        if (playerBase != null)
+            playerBase.transform.position = transform.parent.TransformPoint(CellToWorld(goal.x, goal.y));
+        aiFields.Clear(); // world may regenerate
         foreach(EnemyData enemy in enemyTypes)
         {
-            aiFields[enemy.name] = new FlowField(width, height, enemy.swims);
-            aiFields[enemy.name].Compute(grid, goals);
+            GetFlowField(enemy);
         }
         IsReady = true;
     }
