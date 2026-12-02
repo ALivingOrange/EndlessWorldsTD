@@ -5533,12 +5533,12 @@ MonoBehaviour:
   - data: {fileID: 11400000, guid: 471ae9b1c559472da50b2af5893df668, type: 2}
     weight: 3
     unlockAt: 10
-  baseInterval: 10
+  baseInterval: 5
   rampRate: 0.02
   baseMaxAlive: 10
   capPerSecond: 0.1
   bossData: {fileID: 11400000, guid: ae888181fcac47efae2e6d7d073b94f7, type: 2}
-  bossAt: 30
+  bossAt: 60
   bossSlowdown: 3
 --- !u!1 &806214713
 GameObject:
@@ -6161,6 +6161,7 @@ GameObject:
   - component: {fileID: 912152228}
   - component: {fileID: 912152229}
   - component: {fileID: 912152230}
+  - component: {fileID: 912152231}
   m_Layer: 0
   m_Name: PlayerBase
   m_TagString: Untagged
@@ -6256,6 +6257,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &912152231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912152227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3558bdfc2ed94f3d8b1a9f9ca72398fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BaseHealthBar
+  width: 2
+  height: 0.25
+  gapAboveBase: 0.2
+  sortingOrder: 20
+  backgroundColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.85}
+  fullColor: {r: 0.2, g: 0.85, b: 0.25, a: 1}
+  emptyColor: {r: 0.9, g: 0.15, b: 0.15, a: 1}
 --- !u!1 &935899626
 GameObject:
   m_ObjectHideFlags: 0
@@ -8951,7 +8971,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 18.53125
+  orthographic size: 9.520833
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
