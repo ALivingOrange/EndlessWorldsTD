@@ -196,8 +196,9 @@ MonoBehaviour:
   roughColor: {r: 0.6627451, g: 0.59607846, b: 0.34509805, a: 1}
   waterColor: {r: 0.21537912, g: 0.4010961, b: 0.5188679, a: 1}
   cliffColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  boundaryVariation: 0.12
-  edgeShadowStrength: 0.16
+  pixelsPerUnit: 16
+  boundaryVariation: 0.18
+  boundaryNoiseScale: 0.12
 --- !u!1 &1662257807
 GameObject:
   m_ObjectHideFlags: 0
@@ -260,7 +261,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 55
+  orthographic size: 50
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

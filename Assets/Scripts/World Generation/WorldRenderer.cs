@@ -3,332 +3,413 @@
 *author: Andrew Fincher
 *class: CS 4700 - Game Development
 *assignment: Program 3
-*date last modified: 11/30/2026
+*date last modified: 12/02/2026
 *
-*purpose: Displays generated terrain using smooth terrain regions,
-*         rounded boundaries, color variation, and directional
-*         lighting for a 2.5D appearance.
+*purpose: This program displays the generated world as a pixel-art
+*terrain sprite. It selects terrain from nearby generated tiles and
+*adds separate visual details for grass, rough terrain, water, and cliffs.
 ****************************************************************/
 
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
-
 public class WorldRenderer : MonoBehaviour
 {
-    // Instance variables
     [SerializeField] private WorldGeneration worldGeneration;
-    [SerializeField] private Color normalColor = new Color32(84, 125, 73, 255);
-    [SerializeField] private Color roughColor = new Color32(169, 152, 88, 255);
-    [SerializeField] private Color waterColor = new Color32(55, 102, 132, 255);
-    [SerializeField] private Color cliffColor = new Color32(128, 128, 128, 255);
-    [SerializeField] private float boundaryVariation = 0.12f;
-    [SerializeField] private float edgeShadowStrength = 0.16f;
+    [Header("Terrain Colors")]
+    [SerializeField] private Color normalColor = new Color(0.33f, 0.48f, 0.28f);
+    [SerializeField] private Color roughColor = new Color(0.58f, 0.49f, 0.32f);
+    [SerializeField] private Color waterColor = new Color(0.20f, 0.38f, 0.52f);
+    [SerializeField] private Color cliffColor = new Color(0.43f, 0.43f, 0.43f);
 
-    private const int TERRAIN_COUNT = 4;
-    private const int SUBDIVISIONS = 16;
-    private const int SMOOTH_RADIUS = 2;
-    private const float SMOOTH_SIGMA = 0.65f;
+    [Header("Pixel Art Settings")]
+    [SerializeField] private int pixelsPerUnit = 16;
+    [Header("Terrain Boundaries")]
+    [SerializeField] private float boundaryVariation = 0.19f;
+    [SerializeField] private float boundaryNoiseScale = 0.12f;
 
-    private List<GameObject> terrainObjects;
-    private List<Mesh> terrainMeshes;
-    private List<Material> terrainMaterials;
+    private const int SAMPLES_PER_UNIT = 2;
+    private GameObject terrainObject;
+    private Texture2D terrainTexture;
+    private Sprite terrainSprite;
 
-    // Stores a mesh vertex and its terrain value.
-    private struct TerrainPoint
-    {
-        public Vector3 position;
-        public float value;
-
-        public TerrainPoint(Vector3 position, float value)
-        {
-            this.position = position;
-            this.value = value;
-        }
-    }
-
-    // Initializes terrain storage lists.
-    private void Awake()
-    {
-        terrainObjects = new List<GameObject>();
-        terrainMeshes = new List<Mesh>();
-        terrainMaterials = new List<Material>();
-    }
-
-    // Subscribes to world generation.
+    //function: OnEnable
+    //purpose: Subscribe to the world generation event.
     private void OnEnable()
     {
         if (worldGeneration != null)
             worldGeneration.Generated += drawWorld;
     }
 
-    // Removes the world generation subscription.
+    //function: OnDisable
+    //purpose: Unsubscribe from the world generation event.
     private void OnDisable()
     {
         if (worldGeneration != null)
             worldGeneration.Generated -= drawWorld;
     }
 
-    // Builds smooth terrain regions from the generated tile map.
+    //function: drawWorld
+    //purpose: Build the terrain texture and create its sprite.
     private void drawWorld()
     {
         clearWorld();
-
-        int columns = worldGeneration.Columns;
-        int rows = worldGeneration.Rows;
-        WorldTiles[,] tileGrid = new WorldTiles[columns, rows];
-
-        for (int x = 0; x < columns; x++)
-            for (int y = 0; y < rows; y++)
-                tileGrid[x, y] = worldGeneration.GetTile(x, y);
-
-        int width = columns * SUBDIVISIONS;
-        int height = rows * SUBDIVISIONS;
-        float[,,] weights = new float[TERRAIN_COUNT, width, height];
-        float[,,] fields = new float[TERRAIN_COUNT, width, height];
-
-        calculateTerrainWeights(tileGrid, weights, width, height);
-        calculateTerrainFields(weights, fields, width, height);
-
-        for (int terrain = 0; terrain < TERRAIN_COUNT; terrain++)
+        if (worldGeneration == null || pixelsPerUnit != 16)
         {
-            List<Vector3> vertices = new List<Vector3>();
-            List<Color> colors = new List<Color>();
-            List<int> triangles = new List<int>();
-
-            buildTerrainMesh(terrain, fields, vertices, colors, triangles, width, height);
-            if (vertices.Count > 0)
-                createTerrainMesh((TerrainType)terrain, vertices, colors, triangles);
+            Debug.LogWarning("WorldRenderer requires 16 PPU.");
+            return;
         }
-
-        Debug.Log("World Renderer created " + terrainObjects.Count + " smooth terrain region meshes.");
-    }
-
-    // Blends nearby terrain tiles to create rounded regions.
-    private void calculateTerrainWeights(WorldTiles[,] tileGrid, float[,,] weights, int width, int height)
-    {
         int columns = worldGeneration.Columns;
         int rows = worldGeneration.Rows;
-        float denominator = 2f * SMOOTH_SIGMA * SMOOTH_SIGMA;
-
-        for (int gx = 0; gx < width; gx++)
-        for (int gy = 0; gy < height; gy++)
+        float tileSize = worldGeneration.TileSize;
+        if (columns <= 0 || rows <= 0 || tileSize <= 0f)
+            return;
+        WorldTiles[,] tiles = new WorldTiles[columns, rows];
+        for (int x = 0; x < columns; x++)
+            for (int y = 0; y < rows; y++) tiles[x, y] = worldGeneration.GetTile(x, y);
+        int mapWidth = Mathf.CeilToInt(columns * tileSize);
+        int mapHeight = Mathf.CeilToInt(rows * tileSize);
+        int sampleWidth = mapWidth * SAMPLES_PER_UNIT;
+        int sampleHeight = mapHeight * SAMPLES_PER_UNIT;
+        int blockSize = pixelsPerUnit / SAMPLES_PER_UNIT;
+        int width = sampleWidth * blockSize;
+        int height = sampleHeight * blockSize;
+        Color32[] pixels = new Color32[width * height];
+        for (int y = 0; y < sampleHeight; y++)
         {
-            float worldX = (gx + 0.5f) / (float)SUBDIVISIONS;
-            float worldY = (gy + 0.5f) / (float)SUBDIVISIONS;
-            int centerX = Mathf.FloorToInt(worldX);
-            int centerY = Mathf.FloorToInt(worldY);
-
-            for (int x = centerX - SMOOTH_RADIUS; x <= centerX + SMOOTH_RADIUS; x++)
-            for (int y = centerY - SMOOTH_RADIUS; y <= centerY + SMOOTH_RADIUS; y++)
+            for (int x = 0; x < sampleWidth; x++)
+            {
+                float worldX =
+                    (x + 0.5f) / (SAMPLES_PER_UNIT * tileSize);
+                float worldY =
+                    (y + 0.5f) / (SAMPLES_PER_UNIT * tileSize);
+                int terrain = getPixelTerrain(
+                    tiles, worldX, worldY, columns, rows);
+                Color32 color = getTerrainTextureColor(
+                    getTerrainColor((TerrainType)terrain),
+                    terrain, x, y);
+                for (int py = 0; py < blockSize; py++)
+                {
+                    for (int px = 0; px < blockSize; px++)
+                    {
+                        int index = (y * blockSize + py) * width + x * blockSize + px;
+                        pixels[index] = color;
+                    }
+                }
+            }
+        }
+        createTerrainSprite(pixels, width, height);
+    }
+    
+    //function: getPixelTerrain
+    //purpose: Select the strongest nearby terrain type at a sample position.
+    private int getPixelTerrain(
+        WorldTiles[,] tiles,
+        float worldX,
+        float worldY,
+        int columns,
+        int rows)
+    {
+        float normal = 0f;
+        float rough = 0f;
+        float water = 0f;
+        float cliff = 0f;
+        int centerX = Mathf.FloorToInt(worldX);
+        int centerY = Mathf.FloorToInt(worldY);
+        float noiseX = Mathf.PerlinNoise(
+            worldX * boundaryNoiseScale,
+            worldY * boundaryNoiseScale);
+        float noiseY = Mathf.PerlinNoise(
+            worldX * boundaryNoiseScale + 31.7f,
+            worldY * boundaryNoiseScale + 19.3f);
+        float warpedX =
+            worldX + (noiseX - 0.5f) * boundaryVariation;
+        float warpedY =
+            worldY + (noiseY - 0.5f) * boundaryVariation;
+        for (int x = centerX - 2; x <= centerX + 2; x++)
+        {
+            for (int y = centerY - 2; y <= centerY + 2; y++)
             {
                 if (x < 0 || x >= columns || y < 0 || y >= rows)
                     continue;
-
-                WorldTiles tile = tileGrid[x, y];
+                WorldTiles tile = tiles[x, y];
                 if (tile == null)
                     continue;
-
-                int terrain = (int)tile.terrainType;
-                if (terrain < 0 || terrain >= TERRAIN_COUNT)
-                    continue;
-
-                float dx = worldX - (x + 0.5f);
-                float dy = worldY - (y + 0.5f);
-                float weight = Mathf.Exp(-(dx * dx + dy * dy) / denominator);
-                weight *= Mathf.Max(0.01f, 1f + getSmoothNoise(worldX, worldY, terrain + 5) * boundaryVariation);
-                weights[terrain, gx, gy] += weight;
+                float dx = warpedX - (x + 0.5f);
+                float dy = warpedY - (y + 0.5f);
+                float weight = 1f / (dx * dx + dy * dy + 0.05f);
+                switch (tile.terrainType)
+                {
+                    case TerrainType.Normal: normal += weight; break;
+                    case TerrainType.Rough: rough += weight; break;
+                    case TerrainType.Water: water += weight; break;
+                    case TerrainType.Cliff: cliff += weight; break;
+                }
             }
         }
-    }
+        float strongest = normal;
+        int selectedTerrain = (int)TerrainType.Normal;
 
-    // Determines which terrain type owns each sampled position.
-    private void calculateTerrainFields(float[,,] weights, float[,,] fields, int width, int height)
-    {
-        for (int x = 0; x < width; x++)
-        for (int y = 0; y < height; y++)
-        for (int terrain = 0; terrain < TERRAIN_COUNT; terrain++)
+        if (rough > strongest)
         {
-            float otherWeight = 0f;
-            for (int other = 0; other < TERRAIN_COUNT; other++)
-                if (other != terrain)
-                    otherWeight = Mathf.Max(otherWeight, weights[other, x, y]);
-
-            fields[terrain, x, y] = weights[terrain, x, y] - otherWeight;
+            strongest = rough;
+            selectedTerrain = (int)TerrainType.Rough;
         }
-    }
-
-    // Creates smooth terrain meshes with directional shading.
-    private void buildTerrainMesh(int terrain, float[,,] fields, List<Vector3> vertices,
-        List<Color> colors, List<int> triangles, int width, int height)
-    {
-        float step = worldGeneration.TileSize / SUBDIVISIONS;
-
-        for (int x = 0; x < width - 1; x++)
-        for (int y = 0; y < height - 1; y++)
+        if (water > strongest)
         {
-            TerrainPoint bl = new TerrainPoint(new Vector3(x * step, y * step), fields[terrain, x, y]);
-            TerrainPoint br = new TerrainPoint(new Vector3((x + 1) * step, y * step), fields[terrain, x + 1, y]);
-            TerrainPoint tr = new TerrainPoint(new Vector3((x + 1) * step, (y + 1) * step), fields[terrain, x + 1, y + 1]);
-            TerrainPoint tl = new TerrainPoint(new Vector3(x * step, (y + 1) * step), fields[terrain, x, y + 1]);
-
-            addClippedTriangle(bl, br, tr, terrain, fields, vertices, colors, triangles);
-            addClippedTriangle(bl, tr, tl, terrain, fields, vertices, colors, triangles);
+            strongest = water;
+            selectedTerrain = (int)TerrainType.Water;
         }
-    }
-
-    // Clips a triangle to its terrain boundary and adds its mesh data.
-    private void addClippedTriangle(TerrainPoint a, TerrainPoint b, TerrainPoint c, int terrain,
-        float[,,] fields, List<Vector3> vertices, List<Color> colors, List<int> indices)
-    {
-        TerrainPoint[] triangle = { a, b, c };
-        List<TerrainPoint> polygon = new List<TerrainPoint>();
-
-        for (int i = 0; i < triangle.Length; i++)
+        if (cliff > strongest)
         {
-            TerrainPoint current = triangle[i];
-            TerrainPoint next = triangle[(i + 1) % triangle.Length];
-            bool currentInside = current.value >= 0f;
-            bool nextInside = next.value >= 0f;
-
-            if (currentInside && nextInside)
-                polygon.Add(next);
-            else if (currentInside)
-                polygon.Add(interpolatePoint(current, next));
-            else if (nextInside)
-            {
-                polygon.Add(interpolatePoint(current, next));
-                polygon.Add(next);
-            }
+            selectedTerrain = (int)TerrainType.Cliff;
         }
 
-        if (polygon.Count < 3)
-            return;
-
-        int start = vertices.Count;
-        foreach (TerrainPoint point in polygon)
-        {
-            vertices.Add(point.position);
-            colors.Add(getTerrainLighting(point, terrain, fields));
-        }
-
-        for (int i = 1; i < polygon.Count - 1; i++)
-        {
-            indices.Add(start);
-            indices.Add(start + i + 1);
-            indices.Add(start + i);
-        }
+        return selectedTerrain;
     }
 
-    // Combines rounded shade variation with directional edge lighting.
-    private Color getTerrainLighting(TerrainPoint point, int terrain, float[,,] fields)
+    //function: createTerrainSprite
+    //purpose: Create the pixel-art texture, sprite, and renderer object.
+    private void createTerrainSprite(
+        Color32[] pixels, int width, int height)
     {
-        float size = worldGeneration.TileSize;
-        int x = Mathf.RoundToInt(point.position.x / size * SUBDIVISIONS);
-        int y = Mathf.RoundToInt(point.position.y / size * SUBDIVISIONS);
-        int width = fields.GetLength(1);
-        int height = fields.GetLength(2);
-
-        int left = Mathf.Max(0, x - 1), right = Mathf.Min(width - 1, x + 1);
-        int down = Mathf.Max(0, y - 1), up = Mathf.Min(height - 1, y + 1);
-        Vector2 gradient = new Vector2(
-            fields[terrain, right, y] - fields[terrain, left, y],
-            fields[terrain, x, up] - fields[terrain, x, down]).normalized;
-
-        float light = Mathf.Max(0f, Vector2.Dot(gradient, new Vector2(-0.6f, 0.8f).normalized));
-        float edge = Mathf.Clamp01(point.value / 0.18f);
-        edge *= edge * (3f - 2f * edge);
-        float edgeShade = Mathf.Lerp(1f - edgeShadowStrength, 1f, edge);
-        float directionalLight = Mathf.Lerp(0.94f, 1f, light);
-
-        float worldX = point.position.x / size;
-        float worldY = point.position.y / size;
-        float broadNoise = Mathf.PerlinNoise(worldX * 0.22f + terrain * 19.7f,
-            worldY * 0.22f + terrain * 11.3f);
-        float detailNoise = Mathf.PerlinNoise(worldX * 0.42f + terrain * 7.1f,
-            worldY * 0.42f + terrain * 13.9f);
-        float shade = Mathf.Lerp(0.94f, 1.06f, broadNoise * 0.75f + detailNoise * 0.25f);
-        float brightness = edgeShade * directionalLight * shade;
-
-        return new Color(brightness, brightness, brightness, 1f);
-    }
-
-    // Finds where a triangle edge crosses a terrain boundary.
-    private TerrainPoint interpolatePoint(TerrainPoint start, TerrainPoint end)
-    {
-        float difference = start.value - end.value;
-        float t = Mathf.Abs(difference) > 0.00001f ? start.value / difference : 0.5f;
-        return new TerrainPoint(Vector3.Lerp(start.position, end.position, Mathf.Clamp01(t)), 0f);
-    }
-
-    // Generates gradual noise for natural terrain boundaries.
-    private float getSmoothNoise(float x, float y, int seed)
-    {
-        return Mathf.PerlinNoise(x * 0.8f + seed * 17.3f, y * 0.8f + seed * 8.9f) * 2f - 1f;
-    }
-
-    // Creates one smoothly shaded mesh for each terrain type.
-    private void createTerrainMesh(TerrainType terrainType, List<Vector3> vertices,
-        List<Color> colors, List<int> triangles)
-    {
-        Shader shader = Shader.Find("Sprites/Default");
-        if (shader == null)
-            shader = Shader.Find("Universal Render Pipeline/Unlit");
-        if (shader == null)
-        {
-            Debug.LogError("Terrain rendering shader not found!");
-            return;
-        }
-
-        GameObject terrainObject = new GameObject(terrainType + " Terrain");
+        terrainTexture = new Texture2D(
+            width, height, TextureFormat.RGBA32, false);
+        terrainTexture.name = "Pixel Art Terrain";
+        terrainTexture.filterMode = FilterMode.Point;
+        terrainTexture.wrapMode = TextureWrapMode.Clamp;
+        terrainTexture.SetPixels32(pixels);
+        terrainTexture.Apply(false, false);
+        terrainSprite = Sprite.Create(
+            terrainTexture,
+            new Rect(0, 0, width, height),
+            Vector2.zero,
+            pixelsPerUnit);
+        terrainSprite.name = "Pixel Art Terrain Sprite";
+        terrainObject = new GameObject("World Terrain");
         terrainObject.transform.SetParent(transform);
         terrainObject.transform.localPosition = Vector3.zero;
+        terrainObject.transform.localRotation = Quaternion.identity;
+        terrainObject.transform.localScale = Vector3.one;
+        SpriteRenderer renderer =
+            terrainObject.AddComponent<SpriteRenderer>();
+        renderer.sprite = terrainSprite;
+        renderer.color = Color.white;
+        Debug.Log("World Renderer created 16 PPU pixel-art terrain.");
+    }
+    //function: getTerrainTextureColor
+    //purpose: Add varied pixel-art details to each terrain type.
+    private Color32 getTerrainTextureColor(
+        Color32 baseColor, int terrain, int x, int y)
+    {
+        Color result = baseColor;
 
-        Mesh mesh = new Mesh { indexFormat = IndexFormat.UInt32 };
-        mesh.SetVertices(vertices);
-        mesh.SetColors(colors);
-        mesh.SetTriangles(triangles, 0);
-        mesh.RecalculateNormals();
-        mesh.RecalculateBounds();
-        terrainObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+        // Each terrain uses a different-sized area for placing details.
+        int cellSize = 16;
+        if ((TerrainType)terrain == TerrainType.Rough)
+            cellSize = 19;
+        else if ((TerrainType)terrain == TerrainType.Water)
+            cellSize = 20;
+        else if ((TerrainType)terrain == TerrainType.Cliff)
+            cellSize = 20;
 
-        Material material = new Material(shader) { color = getTerrainColor(terrainType) };
-        terrainObject.AddComponent<MeshRenderer>().sharedMaterial = material;
+        int cellX = x / cellSize;
+        int cellY = y / cellSize;
 
-        terrainObjects.Add(terrainObject);
-        terrainMeshes.Add(mesh);
-        terrainMaterials.Add(material);
+        // Check nearby cells so details can sit naturally across cell edges.
+        for (int offsetY = -1; offsetY <= 1; offsetY++)
+        {
+            for (int offsetX = -1; offsetX <= 1; offsetX++)
+            {
+                int gridX = cellX + offsetX;
+                int gridY = cellY + offsetY;
+                float chance = hash01(gridX, gridY, terrain + 100);
+
+                int detailX = gridX * cellSize + 3 +
+                    Mathf.FloorToInt(hash01(gridX, gridY, terrain + 200) * 12f);
+                int detailY = gridY * cellSize + 3 +
+                    Mathf.FloorToInt(hash01(gridX, gridY, terrain + 300) * 10f);
+
+                int dx = x - detailX;
+                int dy = y - detailY;
+                int variant = Mathf.FloorToInt(
+                    hash01(gridX, gridY, terrain + 400) * 3f);
+
+                if ((TerrainType)terrain == TerrainType.Normal && chance > 0.48f)
+                {
+                    // Grass tufts have a dark base, middle blades and light tips.
+                    Color darkGreen = new Color(0.24f, 0.38f, 0.22f);
+                    Color midGreen = new Color(0.37f, 0.54f, 0.30f);
+                    Color lightGreen = new Color(0.45f, 0.62f, 0.36f);
+
+                    bool dark = dx >= -1 && dx <= 1 && dy == 1;
+                    bool middle = (dx == -2 && dy == 0) ||
+                                  (dx == -1 && dy == -1) ||
+                                  (dx == 0 && dy == 0) ||
+                                  (dx == 1 && dy == -1) ||
+                                  (dx == 2 && dy == 0);
+                    bool light = (dx == -1 && dy == -2) ||
+                                 (dx == 1 && dy == -2);
+
+                    if (variant == 1)
+                    {
+                        middle = (dx >= -2 && dx <= 2 && dy == 0) ||
+                                 (dx == 0 && dy == -1);
+                        light = dx == 0 && dy == -2;
+                    }
+                    else if (variant == 2)
+                    {
+                        dark = dx >= -1 && dx <= 1 && dy == 0;
+                        middle = (dx == -2 && dy == -1) ||
+                                 (dx == 1 && dy == -1) ||
+                                 (dx == 2 && dy == -2);
+                        light = dx == 0 && dy == -3;
+                    }
+
+                    if (dark)
+                        result = Color.Lerp(result, darkGreen, 0.82f);
+                    else if (light)
+                        result = Color.Lerp(result, lightGreen, 0.90f);
+                    else if (middle)
+                        result = Color.Lerp(result, midGreen, 0.85f);
+                }
+                else if ((TerrainType)terrain == TerrainType.Rough && chance > 0.42f)
+                {
+                    // Dirt has wider stepped stones with a bright edge and shade.
+                    Color dirtLight = new Color(0.79f, 0.69f, 0.42f);
+                    Color dirtMiddle = new Color(0.68f, 0.58f, 0.35f);
+                    Color dirtDark = new Color(0.48f, 0.41f, 0.25f);
+
+                    bool top = dx >= -2 && dx <= 1 && dy == -2;
+                    bool body = dx >= -3 && dx <= 2 && dy >= -1 && dy <= 0;
+                    bool bottom = dx >= -1 && dx <= 2 && dy == 1;
+
+                    if (variant == 1)
+                    {
+                        top = dx >= -1 && dx <= 2 && dy == -2;
+                        body = (dx >= -2 && dx <= 3 && dy == -1) ||
+                               (dx >= -3 && dx <= 2 && dy == 0);
+                        bottom = dx >= -2 && dx <= 0 && dy == 1;
+                    }
+                    else if (variant == 2)
+                    {
+                        top = dx >= -2 && dx <= 2 && dy == -2;
+                        body = dx >= -3 && dx <= 3 && dy == -1;
+                        bottom = dx >= -2 && dx <= 2 && dy == 1;
+                    }
+
+                    if (top)
+                        result = Color.Lerp(result, dirtLight, 0.92f);
+                    else if (body)
+                        result = Color.Lerp(result, dirtMiddle, 0.82f);
+                    else if (bottom)
+                        result = Color.Lerp(result, dirtDark, 0.88f);
+                }
+                else if ((TerrainType)terrain == TerrainType.Water && chance > 0.35f)
+                {
+                    // Water uses reflections,  middle tones and ripples.
+                    Color waterLight = new Color(0.34f, 0.58f, 0.69f);
+                    Color waterMiddle = new Color(0.27f, 0.49f, 0.61f);
+                    Color waterDark = new Color(0.12f, 0.29f, 0.40f);
+
+                    int lineLength = 2 +
+                        Mathf.FloorToInt(hash01(gridX, gridY, 500) * 6f);
+
+                    bool reflection = dy == 0 && dx >= 0 && dx < lineLength;
+                    bool middle = dy == -1 && dx >= 1 && dx <= 3;
+                    bool ripple = dy == 2 && dx >= 1 && dx <= 3;
+
+                    if (variant == 1)
+                    {
+                        middle = dy == 1 && dx >= 1 && dx <= 3;
+                        ripple = dy == -2 && dx >= 1 && dx <= 3;
+                    }
+                    else if (variant == 2)
+                    {
+                        reflection = dy == 0 && dx >= 0 && dx < 3;
+                        middle = dy == -1 && dx >= 1 && dx <= 4;
+                        ripple = dy == 1 && dx >= 1 && dx <= 2;
+                    }
+
+                    if (reflection)
+                        result = Color.Lerp(result, waterLight, 0.92f);
+                    else if (middle)
+                        result = Color.Lerp(result, waterMiddle, 0.82f);
+                    else if (ripple && chance > 0.62f)
+                        result = Color.Lerp(result, waterDark, 0.86f);
+                }
+                else if ((TerrainType)terrain == TerrainType.Cliff && chance > 0.68f)
+                {
+                    // Cliffs use broad stone faces, highlights and dark lower edges.
+                    Color stoneLight = new Color(0.62f, 0.62f, 0.60f);
+                    Color stoneMiddle = new Color(0.50f, 0.50f, 0.49f);
+                    Color stoneDark = new Color(0.30f, 0.30f, 0.30f);
+
+                    bool top = dx >= -2 && dx <= 2 && dy == -2;
+                    bool face = dx >= -3 && dx <= 3 && dy >= -1 && dy <= 0;
+                    bool shadow = dx >= -1 && dx <= 2 && dy == 1;
+
+                    if (variant == 1)
+                    {
+                        top = dx >= -3 && dx <= 1 && dy == -2;
+                        face = (dx >= -3 && dx <= 2 && dy == -1) ||
+                               (dx >= -2 && dx <= 3 && dy == 0);
+                        shadow = dx >= 0 && dx <= 3 && dy == 1;
+                    }
+                    else if (variant == 2)
+                    {
+                        top = dx >= -1 && dx <= 2 && dy == -2;
+                        face = dx >= -3 && dx <= 3 && dy == -1;
+                        shadow = dx >= -2 && dx <= 1 && dy == 1;
+                    }
+
+                    if (top)
+                        result = Color.Lerp(result, stoneLight, 0.78f);
+                    else if (face)
+                        result = Color.Lerp(result, stoneMiddle, 0.45f);
+                    else if (shadow)
+                        result = Color.Lerp(result, stoneDark, 0.82f);
+                }
+            }
+        }
+
+        return (Color32)result;
     }
 
-    // Returns the base color for each terrain type.
-    private Color getTerrainColor(TerrainType terrainType)
+    //function: hash01
+    //purpose: Return a repeatable pseudo-random value for detail placement.
+    private float hash01(int x, int y, int seed)
     {
-        switch (terrainType)
+        float value = Mathf.Sin(x * 127.1f + y * 311.7f + seed * 74.7f) * 43758.5453f;
+        return value - Mathf.Floor(value);
+    }
+    //function: getTerrainColor
+    //purpose: Return the base color for the requested terrain type.
+    private Color32 getTerrainColor(TerrainType type)
+    {
+        switch (type)
         {
             case TerrainType.Normal: return normalColor;
             case TerrainType.Rough: return roughColor;
             case TerrainType.Water: return waterColor;
             case TerrainType.Cliff: return cliffColor;
-            default: return Color.white;
+            default: return Color.magenta;
         }
     }
-
-    // Removes previously generated terrain objects and resources.
+    //function: clearWorld
+    //purpose: Destroy the previous terrain object, sprite, and texture.
     private void clearWorld()
     {
-        foreach (GameObject terrainObject in terrainObjects)
+        if (terrainObject != null)
             Destroy(terrainObject);
-        foreach (Mesh mesh in terrainMeshes)
-            Destroy(mesh);
-        foreach (Material material in terrainMaterials)
-            Destroy(material);
-
-        terrainObjects.Clear();
-        terrainMeshes.Clear();
-        terrainMaterials.Clear();
+        if (terrainSprite != null)
+            Destroy(terrainSprite);
+        if (terrainTexture != null)
+            Destroy(terrainTexture);
+        terrainObject = null;
+        terrainSprite = null;
+        terrainTexture = null;
     }
-
-    // Releases generated terrain resources.
+    //function: OnDestroy
+    //purpose: Clean up generated terrain resources when this object is destroyed.
     private void OnDestroy()
     {
         clearWorld();
