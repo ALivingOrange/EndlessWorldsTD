@@ -3,7 +3,7 @@
 *authors: G. Valdiviez, Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 11/28/2026
+*date last modified: 12/01/2026
 *
 *purpose: Keeps track of targetable enemies and their health.
 *
@@ -37,6 +37,25 @@ public class EnemyHealth : MonoBehaviour
     {
         this.enemyData = enemyData;
         this.curHealth = enemyData.health;
+        ApplySprite();
+    }
+
+    // function: ApplySprite
+    // purpose: Sets sprite from data and fits collider to it
+    private void ApplySprite()
+    {
+        if (enemyData.sprite == null) return;
+
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer == null) return;
+        spriteRenderer.sprite = enemyData.sprite;
+
+        CircleCollider2D circle = GetComponent<CircleCollider2D>();
+        if (circle != null)
+        {
+            Vector3 extents = enemyData.sprite.bounds.extents;
+            circle.radius = Mathf.Min(extents.x, extents.y);
+        }
     }
 
 

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: BasicBandit
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   name: Basic Bandit
-  health: 0
+  health: 15
   swims: 0
   speed: 5
   itemDrop: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
   itemDropCount: 5
   partDrop: {fileID: 0}
+  sprite: {fileID: -1669070668, guid: 73b7d7aa779f806bd93bed3dd2bc6401, type: 3}

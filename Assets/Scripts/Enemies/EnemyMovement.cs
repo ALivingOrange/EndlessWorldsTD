@@ -3,7 +3,7 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 11/28/2026
+*date last modified: 12/01/2026
 *
 *purpose: Script responsible for moving enemies. Attached to each
 *         enemy. References the flow field for its cell for direction
@@ -13,9 +13,9 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
-    // These being serialized is TEMPorary, the spawner should give them
-    [SerializeField] private GridMap gridMap;
-    [SerializeField] private EnemyData enemyData;
+    // Spawner provides these two
+    private GridMap gridMap;
+    private EnemyData enemyData;
 
     private FlowField flowField;
     private Rigidbody2D rb;
@@ -34,7 +34,7 @@ public class EnemyMovement : MonoBehaviour
     //   Gets flow field from the gridMap and the rigidbody to move
     void Start()
     {
-        flowField = gridMap.GetFlowField(enemyData.name);
+        flowField = gridMap.GetFlowField(enemyData);
         rb = GetComponent<Rigidbody2D>();
     }
 

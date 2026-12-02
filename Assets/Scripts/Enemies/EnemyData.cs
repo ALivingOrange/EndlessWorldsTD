@@ -22,4 +22,5 @@ public class EnemyData : ScriptableObject
     public Resource itemDrop;
     public int itemDropCount;
     public TowerPartData partDrop; // always only one probably
+    public Sprite sprite;
 }
