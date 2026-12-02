@@ -1940,8 +1940,9 @@ MonoBehaviour:
   roughColor: {r: 0.6627451, g: 0.59607846, b: 0.34509805, a: 1}
   waterColor: {r: 0.21568628, g: 0.4, b: 0.5176471, a: 1}
   cliffColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
+  pixelsPerUnit: 16
   boundaryVariation: 0.12
-  edgeShadowStrength: 0.16
+  boundaryNoiseScale: 0.12
 --- !u!114 &234357304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1954,7 +1955,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96ebc4bfad6ed9447864d8b4e8849af9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGeneration
-  settings: {fileID: 11400000, guid: 7972befec199326b7a3aca858ca625ad, type: 2}
+  settings: {fileID: 11400000, guid: f4e90a4cee05a1648b844b3fa84d29fc, type: 2}
 --- !u!1 &241432603
 GameObject:
   m_ObjectHideFlags: 0
@@ -3297,6 +3298,7 @@ GameObject:
   - component: {fileID: 453997683}
   - component: {fileID: 453997682}
   - component: {fileID: 453997684}
+  - component: {fileID: 453997685}
   m_Layer: 5
   m_Name: TowerPlacementPanel
   m_TagString: Untagged
@@ -3389,6 +3391,108 @@ MonoBehaviour:
   baseSelectButton: {fileID: 1377795571}
   coreSelectButton: {fileID: 615684230}
   headSelectButton: {fileID: 1369635935}
+  constructionAudio: {fileID: 453997685}
+  hammerSound: {fileID: 8300000, guid: 9f8494c0e77e6e1478b80aa93030c1f0, type: 3}
+  screwGunSound1: {fileID: 8300000, guid: 965c55ba79df80d4e85b56b177069382, type: 3}
+  screwGunSound2: {fileID: 8300000, guid: 0def1c95de8136442961d117b2b76714, type: 3}
+  completionSound: {fileID: 8300000, guid: 4c4ad0331dd8920468091a4561a0fca9, type: 3}
+--- !u!82 &453997685
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453997680}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.472
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &460488402
 GameObject:
   m_ObjectHideFlags: 0
@@ -8538,7 +8642,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 250
+  orthographic size: 55
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

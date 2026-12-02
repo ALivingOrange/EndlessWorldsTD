@@ -30,6 +30,13 @@ public class TowerPlacementUI : MonoBehaviour
     [SerializeField] private Button coreSelectButton;
     [SerializeField] private Button headSelectButton;
 
+    [Header("Construction Audio")]
+    [SerializeField] private AudioSource constructionAudio;
+    [SerializeField] private AudioClip hammerSound;
+    [SerializeField] private AudioClip screwGunSound1;
+    [SerializeField] private AudioClip screwGunSound2;
+    [SerializeField] private AudioClip completionSound;
+
     private TowerBaseData selectedBase;
     private TowerCoreData selectedCore;
     private TowerHeadData selectedHead;
@@ -121,16 +128,23 @@ public class TowerPlacementUI : MonoBehaviour
         {
             selectedBase = baseData;
             Debug.Log("Selected Base: " + baseData.getDisplayName());
+            constructionAudio.PlayOneShot(hammerSound);
         }
         else if (part is TowerCoreData coreData)
         {
             selectedCore = coreData;
             Debug.Log("Selected Core: " + coreData.getDisplayName());
+            AudioClip screwSound = Random.value < 0.5f
+                ? screwGunSound1
+                : screwGunSound2;
+
+            constructionAudio.PlayOneShot(screwSound);
         }
         else if (part is TowerHeadData headData)
         {
             selectedHead = headData;
             Debug.Log("Selected Head: " + headData.getDisplayName());
+            constructionAudio.PlayOneShot(completionSound);
         }
 
         partSelectionPanel.SetActive(false);

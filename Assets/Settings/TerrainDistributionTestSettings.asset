@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldGenerationSettings
   worldWidth: 100
   worldHeight: 100
-  tileSize: 5
+  tileSize: 3
   seed: 1111111
   randomSeed: 1
   noiseScale: 0.18
