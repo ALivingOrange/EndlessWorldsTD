@@ -133,7 +133,7 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 1f;
         ChangeState(GameState.MainMenu);
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("MainMenuScene");
     }
 
 
@@ -146,7 +146,7 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 1f;
         ChangeState(GameState.Loading);
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("Play");
 
         // Temporary until proper loading is implemented.
         ChangeState(GameState.Play);
@@ -163,7 +163,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         ChangeState(GameState.Loading);
 
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("Play");
 
         // Temporary until proper loading is implemented.
         ChangeState(GameState.Play);

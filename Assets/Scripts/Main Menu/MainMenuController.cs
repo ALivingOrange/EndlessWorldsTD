@@ -15,13 +15,12 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
 {
-    [SerializeField] private string gameSceneName = "PlacementTestScene";
 
     // function: playGame
     // purpose: Loads the selected gameplay scene.
     public void playGame()
     {
-        SceneManager.LoadScene(gameSceneName);
+        GameManager.Instance.StartGame();
     }
 
     // function: quitGame
