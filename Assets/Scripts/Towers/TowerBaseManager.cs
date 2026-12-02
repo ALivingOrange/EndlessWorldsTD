@@ -21,7 +21,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
-public class TowerBaseManager : MonoBehaviour
+public class TowerBaseManager : MonoBehaviour, IEnemyTarget
 {
     [Header("Tower Base Data")]
     public TowerBaseData baseData;
@@ -146,6 +146,15 @@ public class TowerBaseManager : MonoBehaviour
             TakeDamage(10f);
         }
     }
+
+    // IEnemyTarget: damage is a no-op for now.
+    // To enable: forward to TakeDamage(damage).
+    public Vector3 Position => transform.position;
+    public bool IsAlive => currentHP > 0f;
+    void IEnemyTarget.TakeDamage(float damage) { }
+
+    void OnEnable() { EnemyTargets.Register(this); }
+    void OnDisable() { EnemyTargets.Unregister(this); }
 
     // function: TakeDamage
     // Purpose: If an enemy collides with the tower, it will decrease its health by the variable damage.

@@ -28,6 +28,7 @@ public class GridMap : MonoBehaviour
     // Another TEMPorary serialization, the GameManager should prob handle
     // connections between this script and worldgen
     [SerializeField] private WorldGeneration world;
+    [SerializeField] private PlayerBase playerBase; // moved to goal on build
 
     // AITileGrid has an indexer (allows [x, y]) but it's READ ONLY!
     private AITileGrid grid;
@@ -107,6 +108,8 @@ public class GridMap : MonoBehaviour
         (int x, int y) goal = (width/2, height/2);
         goals = new (int x, int y)[1];
         goals[0] = goal;
+        if (playerBase != null)
+            playerBase.transform.position = transform.parent.TransformPoint(CellToWorld(goal.x, goal.y));
         aiFields.Clear(); // world may regenerate
         foreach(EnemyData enemy in enemyTypes)
         {

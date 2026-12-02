@@ -20,3 +20,7 @@ MonoBehaviour:
   itemDropCount: 6
   partDrop: {fileID: 0}
   sprite: {fileID: 21300000, guid: 1dea3a153d62190a78b25f687578cc0a, type: 3}
+  attackRange: 2
+  attackDamage: 6
+  attackCooldown: 2.5
+  projectile: {fileID: 0}
