@@ -106,8 +106,14 @@ public class EnemySpawner : MonoBehaviour
             : transform.position;
 
         GameObject enemy = Instantiate(enemyPrefab, pos, Quaternion.identity, gridMap.transform.parent);
-        EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+
+
+
         enemy.GetComponent<EnemyMovement>().Initialize(gridMap, data);
+        enemy.GetComponent<EnemyAttack>().Initialize(data);
+
+        // EnemyHealth needs to be returned for Boss HP tracking so it's put in a variable
+        EnemyHealth health = enemy.GetComponent<EnemyHealth>();
         health.Initialize(data);
         return health;
     }

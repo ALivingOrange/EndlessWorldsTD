@@ -19,6 +19,7 @@ public class EnemyMovement : MonoBehaviour
 
     private FlowField flowField;
     private Rigidbody2D rb;
+    private EnemyAttack attack;
 
     // function: Initialize
     // purpose: Called by the spawner right after Instantiate (before Start runs)
@@ -36,6 +37,7 @@ public class EnemyMovement : MonoBehaviour
     {
         flowField = gridMap.GetFlowField(enemyData);
         rb = GetComponent<Rigidbody2D>();
+        attack = GetComponent<EnemyAttack>();
     }
 
 
@@ -44,6 +46,12 @@ public class EnemyMovement : MonoBehaviour
     //    When able to move, checks the flowField for where it should go
     void FixedUpdate()
     {
+        // don't move while attacking
+        if(attack.HasTarget)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
         Vector2Int coords = gridMap.WorldToCell(this.transform.position);
         (int x, int y) dirI = AI.DirectionHelp.DirToInts(flowField.DirectionAt(coords[0], coords[1]));
         Vector2 direction = new Vector2(0.0f + (float)dirI.x, 0.0f + (float)dirI.y);

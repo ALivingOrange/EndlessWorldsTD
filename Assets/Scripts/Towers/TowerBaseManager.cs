@@ -136,22 +136,10 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
 
     }
 
-    // function: Update
-    // Purpose: Called every frame while the script is active.
-    //          Right Now, it has a damage key in it, since as of 11/8/2026, I haven't tested towers against enemy AI yet.
-    void Update()
-    {
-        if (Keyboard.current.kKey.wasPressedThisFrame)
-        {
-            TakeDamage(10f);
-        }
-    }
-
-    // IEnemyTarget: damage is a no-op for now.
-    // To enable: forward to TakeDamage(damage).
     public Vector3 Position => transform.position;
     public bool IsAlive => currentHP > 0f;
-    void IEnemyTarget.TakeDamage(float damage) { }
+
+    void IEnemyTarget.TakeDamage(float damage) { TakeDamage(damage); }
 
     void OnEnable() { EnemyTargets.Register(this); }
     void OnDisable() { EnemyTargets.Unregister(this); }
