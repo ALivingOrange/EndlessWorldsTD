@@ -17,6 +17,7 @@ using UnityEngine.InputSystem;
 public class TowerPlacementUI : MonoBehaviour
 {
     [SerializeField] private TowerPartInventory towerPartInventory;
+    [SerializeField] private TextMeshProUGUI selectionTitle;
     [SerializeField] private Image placementBackground;
     [SerializeField] private TowerPlacement towerPlacement;
     [SerializeField] private TowerFactory towerFactory;
@@ -45,8 +46,10 @@ public class TowerPlacementUI : MonoBehaviour
     private TowerBaseManager orientingTower;
     private bool isChoosingOrientation = false;
 
+
     // function: OnEnable
-    // purpose: Restores the placement menu when opened.
+    // purpose: Restores the placement menu and automatically
+    //          displays available bases when the menu opens.
     private void OnEnable()
     {
         if (placementMenuContent != null)
@@ -57,6 +60,20 @@ public class TowerPlacementUI : MonoBehaviour
         if (placementBackground != null)
         {
             placementBackground.enabled = true;
+        }
+
+        // Clear selections from any previous placement.
+        selectedBase = null;
+        selectedCore = null;
+        selectedHead = null;
+
+        // Automatically open the Base selection list.
+        if (towerPartInventory != null &&
+            partSelectionPanel != null &&
+            selectionContent != null &&
+            selectionEntryPrefab != null)
+        {
+            showBases();
         }
     }
     private enum PartCategory
@@ -81,6 +98,10 @@ public class TowerPlacementUI : MonoBehaviour
     // purpose: Displays all owned tower bases.
     private void showBases()
     {
+        if (selectionTitle != null)
+        {
+            selectionTitle.text = "Choose a Base";
+        }
         clearEntries();
 
         foreach (var entry in towerPartInventory.getAllBases())
@@ -98,6 +119,10 @@ public class TowerPlacementUI : MonoBehaviour
     // purpose: Displays all owned tower cores.
     private void showCores()
     {
+        if (selectionTitle != null)
+        {
+            selectionTitle.text = "Choose a Core";
+        }
         clearEntries();
 
         foreach (var entry in towerPartInventory.getAllCores())
@@ -115,6 +140,10 @@ public class TowerPlacementUI : MonoBehaviour
     // purpose: Displays all owned tower heads.
     private void showHeads()
     {
+        if (selectionTitle != null)
+        {
+            selectionTitle.text = "Choose a Head";
+        }
         clearEntries();
 
         foreach (var entry in towerPartInventory.getAllHeads())
