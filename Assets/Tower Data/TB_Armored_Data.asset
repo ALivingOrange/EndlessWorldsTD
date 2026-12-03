@@ -16,6 +16,7 @@ MonoBehaviour:
   craftingCosts:
   - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
     amount: 50
+  partIcon: {fileID: 4943953483151347325, guid: 7f8333b4529615d4f9a3587415c6f628, type: 3}
   health: 200
   attackRange: 7
   visionAngle: 50
