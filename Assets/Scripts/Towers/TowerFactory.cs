@@ -20,6 +20,8 @@ public class TowerFactory : MonoBehaviour
     public TowerHeadData towerHead;
     [Header("Testing Options")]
     [SerializeField] private bool spawnTestTower = false;
+
+
     // function: CreateTower
     // Purpose: This is the function that'll actually make the tower units.
     //          We make the TowerBaseManager GameObject which takes the TowerBaseData parameter.
@@ -45,11 +47,54 @@ public class TowerFactory : MonoBehaviour
         return baseManager;
     }
 
+    // Function: BeginTowerOrientation
+    // Purpose:  Disables automatic tower behavior while player chooses the head's orientation
+    public void BeginTowerOrientation(TowerBaseManager tower)
+    {
+        if (tower == null)
+        {
+            return;
+        }
+
+        tower.BeginPlacement();
+    }
+
+    // Function: RotateTower
+    // Purpose:  Rotates the tower head toward a specified world position and updates its default orientation
+    //           Falls in line with what direction the player wants it to be in.
+    public void RotateTower(TowerBaseManager tower, Vector3 cursorPosition)
+    {
+        if (tower == null || tower.attachedHead == null || tower.attachedHead.partToRotate == null || !tower.IsPlacing)
+        {
+            return;
+        }
+
+        Vector2 direction = cursorPosition - tower.attachedHead.partToRotate.position;
+
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            return;
+        }
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        tower.attachedHead.SetOrientation(angle);
+    }
+
+    // Function: ConfirmTowerOrientation
+    // Purpose:  Finalizes the tower's orientation and enables normal tower behavior
+    public void ConfirmTowerOrientation(TowerBaseManager tower)
+    {
+        if (tower == null || !tower.IsTowerComplete())
+        {
+            return;
+        }
+
+        tower.ConfirmPlacement();
+    }
+
     // function: Start
-    // Purpose: Called on the frame when this script is enabled.
-    //          As of 11/14/2026, acts as a test for TowerCreate.
-// function: Start
-// purpose: Spawns a test tower only when testing is enabled.
+    // purpose: Spawns a test tower only when testing is enabled.
     void Start()
     {
         if (spawnTestTower)

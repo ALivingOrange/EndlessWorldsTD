@@ -3,7 +3,7 @@
 *author: G. Valdiviez
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 12/1/2026
+*date last modified: 12/2/2026
 *
 *purpose: Allows the Towers bases to function as intended by the development team
 *         Let's tower heads and cores be attached to the base, giving it a place to shoot from and a general type of damage.
@@ -37,12 +37,67 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
     public TowerCoreManager attachedCore;
     public TowerHeadManager attachedHead;
     public Transform Target { get; private set; }
+    public bool IsPlacing { get; private set; } = false;
 
     // function: IsTowerComplete
     // Purpose: Determines whether a base has an accompanying core and head (requirements for a functional tower)
     public bool IsTowerComplete()
     {
         return (attachedCore != null && attachedHead != null);
+    }
+
+    // Function: BeginPlacement
+    // Purpose:  Prevents normal tower behavior while the player is choosing an orientation
+    public void BeginPlacement()
+    { 
+        IsPlacing = true;
+        Target = null;
+    }
+
+    // Function: ConfirmPlacement
+    // Purpose:  Allows the tower to function after the player confirms its orientation.
+    public void ConfirmPlacement()
+    {
+        IsPlacing = false;
+    }
+
+    // Function: GetVisionDirection
+    // Purpose:  Returns the current forward direction of the tower.
+    //           Useful for targeting and placement previews.
+    public Vector2 GetVisionDirection()
+    {
+        if (attachedHead == null || attachedHead.partToRotate == null)
+        {
+            return transform.right;
+        }
+
+        return attachedHead.partToRotate.right;
+    }
+
+    // Function: GetPreviewRange
+    // Purpose:  Return the appropriate radius for the tower's placement preview.
+    public float GetPreviewRange()
+    {
+        if (attachedHead != null && attachedCore != null)
+        {
+            if (!attachedHead.RequiresTarget)
+            {
+                return attachedCore.currAOE;
+            }
+        }
+
+        return currentRange > 0f ? currentRange : baseData.attackRange;
+    }
+
+    // Function: GetPreviewAngle
+    // Purpose:  Returns the appropriate vision angle for the tower's placement preview.
+    public float GetPreviewAngle()
+    {
+        if (attachedHead != null && !attachedHead.RequiresTarget)
+        {
+            return 360f;
+        }
+        return baseData.visionAngle;
     }
 
     // function: Start
@@ -74,7 +129,7 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
     //          If the tower already has a target, it won't switch targets until it or the tower is destroyed.
     void UpdateTarget()
     {
-        if (!IsTowerComplete())
+        if (!IsTowerComplete() || IsPlacing)
         {
             Target = null;
             return;
@@ -95,7 +150,7 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
         float shortestDistance = Mathf.Infinity;
         EnemyHealth nearestEnemy = null;
 
-        Vector2 headForward = attachedHead.partToRotate.right;
+        Vector2 headForward = GetVisionDirection();
 
         /*
          * Debug Code (Just In Case)

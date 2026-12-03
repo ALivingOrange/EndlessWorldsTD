@@ -3,7 +3,7 @@
 *author: G. Valdiviez
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 12/1/2026
+*date last modified: 12/2/2026
 *
 *purpose: Allows the Tower Heads to function as intended by the development team
 *         Determines the projectile that a full tower fires, alongside the physical tower stats (damage, fire rate, AOE).
@@ -43,6 +43,19 @@ public class TowerHeadManager : MonoBehaviour
         defaultRotation = partToRotate.rotation;
     }
 
+    // Function: SetOrientation
+    // Purpose:  When placing a tower, allows player to set the tower's defaultRotation
+    public void SetOrientation(float angle)
+    {
+        if (partToRotate == null)
+        {
+            return;
+        }
+
+        defaultRotation = Quaternion.Euler(0f, 0f, angle);
+        partToRotate.rotation = defaultRotation;
+    }
+
     // function: Update
     // Purpose: Called every frame while the script is active.
     //          Every frame this function does a multitude of things:
@@ -51,7 +64,7 @@ public class TowerHeadManager : MonoBehaviour
     //               - Finds the angle where the Target can be located
     void Update()
     {
-        if (parentBase == null || !parentBase.IsTowerComplete())
+        if (parentBase == null || !parentBase.IsTowerComplete() || parentBase.IsPlacing)
         {
             return;
         }

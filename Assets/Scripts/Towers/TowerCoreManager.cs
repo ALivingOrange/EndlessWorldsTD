@@ -3,7 +3,7 @@
 *author: G. Valdiviez
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 11/21/2026
+*date last modified: 12/2/2026
 *
 *purpose: Allows the Tower Cores to function as intended by the development team
 *         Modifies the physical stats of the TowerHead, i.e. damage, fire rate, shots per burst.
@@ -69,7 +69,7 @@ public class TowerCoreManager : MonoBehaviour
     //               - If it is, then it calls FireBurst() and restarts the fireCountdown.
     void Update()
     {
-        if (parentBase == null || !parentBase.IsTowerComplete())
+        if (parentBase == null || !parentBase.IsTowerComplete() || parentBase.IsPlacing)
         {
             return;
         }
@@ -114,7 +114,7 @@ public class TowerCoreManager : MonoBehaviour
         {
             
 
-            if (parentBase == null || !parentBase.IsTowerComplete())
+            if (parentBase == null || !parentBase.IsTowerComplete() || parentBase.IsPlacing)
             {
                 yield break;
             }
