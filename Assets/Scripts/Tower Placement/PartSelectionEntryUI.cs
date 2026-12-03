@@ -4,10 +4,10 @@
 * author: Dylan Diaz
 * class: CS 4700 - Game Development
 * assignment: Endless Worlds TD
-* date last modified: 11/28/2026
+* date last modified: 12/02/2026
 *
-* purpose: Displays a crafted tower component in the tower
-*          placement selection list and handles selection.
+* purpose: Displays a crafted tower component with its
+*          sprite in the tower placement selection list.
 ****************************************************************/
 
 using System;
@@ -19,27 +19,41 @@ public class PartSelectionEntryUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI partText;
     [SerializeField] private Button selectButton;
+    [SerializeField] private Image partIcon;
 
     private TowerPartData towerPart;
     private Action<TowerPartData> onPartSelected;
 
     // function: setPart
-    // purpose: Sets the component's name, quantity, and selection action.
+    // purpose: Sets the component's name, quantity, sprite, and selection action.
     public void setPart(TowerPartData part, int quantity,
                         Action<TowerPartData> selectionCallback)
     {
         towerPart = part;
         onPartSelected = selectionCallback;
 
-        partText.text = part.getDisplayName() +
-                        " (Owned: " + quantity + ")";
+        if (partText != null)
+        {
+            partText.text = part.getDisplayName() +
+                            " (Owned: " + quantity + ")";
+        }
+
+        if (partIcon != null)
+        {
+            Sprite icon = part.getPartIcon();
+            partIcon.sprite = icon;
+            partIcon.enabled = icon != null;
+        }
     }
 
     // function: Awake
     // purpose: Registers the button click listener.
     private void Awake()
     {
-        selectButton.onClick.AddListener(selectPart);
+        if (selectButton != null)
+        {
+            selectButton.onClick.AddListener(selectPart);
+        }
     }
 
     // function: selectPart
