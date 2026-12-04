@@ -2738,7 +2738,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -8.499983, y: 0}
-  m_SizeDelta: {x: 300, y: 300}
+  m_SizeDelta: {x: 400, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &347002174
 MonoBehaviour:
@@ -2792,7 +2792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 227a048991b51418c99739954e97323e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerWheelLayout
-  radius: 95
+  radius: 160
   entryWidth: 65
   entryHeight: 65
 --- !u!114 &347002177

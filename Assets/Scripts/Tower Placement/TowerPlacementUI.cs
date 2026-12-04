@@ -240,24 +240,96 @@ public class TowerPlacementUI : MonoBehaviour
     //          and Head selection before starting orientation.
     private void selectPart(TowerPartData part)
     {
-        if (part is TowerBaseData baseData)
+
+    if (part is TowerBaseData baseData)
+    {
+        // Verify the player owns this Base.
+        if (towerPartInventory == null ||
+            towerPartInventory.getBaseCount(baseData) < 1)
         {
-            selectedBase = baseData;
-            selectedCore = null;
-            selectedHead = null;
-
-            Debug.Log(
-                "Selected Base: " + baseData.getDisplayName()
-            );
-
-            playConstructionSound(hammerSound);
-
-            showCores();
+            Debug.LogWarning("You do not own this tower Base.");
+            return;
         }
+
+        // Verify the selected tile is available.
+        if (towerPlacement == null ||
+            !towerPlacement.isSelectedTileValid())
+        {
+            Debug.LogWarning("Invalid tower placement tile.");
+            return;
+        }
+
+        // Prevent creating another Base during construction.
+        if (orientingTower != null)
+        {
+            Debug.LogWarning("A tower is already being constructed.");
+            return;
+        }
+
+        WorldTiles tile = towerPlacement.getSelectedTile();
+
+        Vector3 spawnPosition = new Vector3(
+            tile.position.x,
+            tile.position.y,
+            0f
+        );
+
+        // Create the Base without a Core or Head.
+        TowerBaseManager newBase =
+            towerFactory.CreateTowerBase(baseData, spawnPosition);
+
+        if (newBase == null)
+        {
+            Debug.LogError("Failed to create tower Base.");
+            return;
+        }
+
+        orientingTower = newBase;
+
+        // Recenter the wheel over the newly placed Base.
+        positionWheelAtSelectedTile();
+
+        selectedBase = baseData;
+        selectedCore = null;
+        selectedHead = null;
+
+        Debug.Log(
+            "Placed Base: " + baseData.getDisplayName()
+        );
+
+        playConstructionSound(hammerSound);
+
+        // Automatically display available Cores.
+        showCores();
+    }
+
+
         else if (part is TowerCoreData coreData)
         {
-            if (selectedBase == null)
+            // Verify that a Base has already been created.
+            if (orientingTower == null || selectedBase == null)
             {
+                Debug.LogWarning("Select a tower Base first.");
+                return;
+            }
+
+            // Verify the player owns the selected Core.
+            if (towerPartInventory == null ||
+                towerPartInventory.getCoreCount(coreData) < 1)
+            {
+                Debug.LogWarning("You do not own this tower Core.");
+                return;
+            }
+
+            // Attach the Core to the existing Base.
+            bool attached = towerFactory.AttachTowerCore(
+                orientingTower,
+                coreData
+            );
+
+            if (!attached)
+            {
+                Debug.LogError("Failed to attach tower Core.");
                 return;
             }
 
@@ -265,7 +337,7 @@ public class TowerPlacementUI : MonoBehaviour
             selectedHead = null;
 
             Debug.Log(
-                "Selected Core: " + coreData.getDisplayName()
+                "Attached Core: " + coreData.getDisplayName()
             );
 
             AudioClip screwSound = Random.value < 0.5f
@@ -274,26 +346,55 @@ public class TowerPlacementUI : MonoBehaviour
 
             playConstructionSound(screwSound);
 
+            // Automatically display available Heads.
             showHeads();
         }
+
         else if (part is TowerHeadData headData)
         {
-            if (selectedBase == null ||
-                selectedCore == null)
+            // Verify that the Base and Core are already attached.
+            if (orientingTower == null ||
+                selectedBase == null ||
+                selectedCore == null ||
+                orientingTower.attachedCore == null)
             {
+                Debug.LogWarning(
+                    "A Base and Core must be attached first."
+                );
+                return;
+            }
+
+            // Verify the player owns the selected Head.
+            if (towerPartInventory == null ||
+                towerPartInventory.getHeadCount(headData) < 1)
+            {
+                Debug.LogWarning(
+                    "You do not own this tower Head."
+                );
+                return;
+            }
+
+            // Attach the Head to the existing tower.
+            bool attached = towerFactory.AttachTowerHead(
+                orientingTower,
+                headData
+            );
+
+            if (!attached)
+            {
+                Debug.LogError("Failed to attach tower Head.");
                 return;
             }
 
             selectedHead = headData;
 
             Debug.Log(
-                "Selected Head: " + headData.getDisplayName()
+                "Attached Head: " + headData.getDisplayName()
             );
 
             hidePartTooltip();
 
-            // The final part has been selected.
-            // Automatically create the tower and begin aiming.
+            // Begin orientation using the completed tower.
             placeTower();
         }
     }
@@ -308,9 +409,10 @@ public class TowerPlacementUI : MonoBehaviour
         }
     }
 
+
     // function: placeTower
-    // purpose: Validates owned parts and the selected tile,
-    //          creates the tower, and begins orientation.
+    // purpose: Begins orientation after all three tower
+    //          components have been physically attached.
     private void placeTower()
     {
         if (isChoosingOrientation)
@@ -320,14 +422,16 @@ public class TowerPlacementUI : MonoBehaviour
 
         if (towerPartInventory == null ||
             towerPlacement == null ||
-            towerFactory == null)
+            towerFactory == null ||
+            orientingTower == null)
         {
             Debug.LogWarning(
-                "Tower placement references are missing."
+                "Tower construction is not ready."
             );
             return;
         }
 
+        // Make sure all components have been selected.
         if (selectedBase == null ||
             selectedCore == null ||
             selectedHead == null)
@@ -338,6 +442,16 @@ public class TowerPlacementUI : MonoBehaviour
             return;
         }
 
+        // Verify that the physical tower is complete.
+        if (!orientingTower.IsTowerComplete())
+        {
+            Debug.LogWarning(
+                "The tower is missing a Core or Head."
+            );
+            return;
+        }
+
+        // Verify ownership before finishing construction.
         if (towerPartInventory.getBaseCount(selectedBase) < 1 ||
             towerPartInventory.getCoreCount(selectedCore) < 1 ||
             towerPartInventory.getHeadCount(selectedHead) < 1)
@@ -348,6 +462,7 @@ public class TowerPlacementUI : MonoBehaviour
             return;
         }
 
+        // Verify the selected tile is still available.
         if (!towerPlacement.isSelectedTileValid())
         {
             Debug.LogWarning(
@@ -356,68 +471,22 @@ public class TowerPlacementUI : MonoBehaviour
             return;
         }
 
-        if (selectedBase.basePrefab == null ||
-            selectedCore.corePrefab == null ||
-            selectedHead.headPrefab == null)
-        {
-            Debug.LogWarning(
-                "One or more tower part prefabs are missing."
-            );
-            return;
-        }
-
-        if (selectedBase.basePrefab.GetComponent<TowerBaseManager>() == null ||
-            selectedCore.corePrefab.GetComponent<TowerCoreManager>() == null ||
-            selectedHead.headPrefab.GetComponent<TowerHeadManager>() == null)
-        {
-            Debug.LogWarning(
-                "One or more tower manager components are missing."
-            );
-            return;
-        }
-
-        WorldTiles tile = towerPlacement.getSelectedTile();
-
-        if (tile == null)
-        {
-            Debug.LogWarning("No tile selected.");
-            return;
-        }
-
-        Vector3 spawnPosition = new Vector3(
-            tile.position.x,
-            tile.position.y,
-            0f
-        );
-
-        TowerBaseManager tower = towerFactory.CreateTower(
-            selectedBase,
-            selectedCore,
-            selectedHead,
-            spawnPosition
-        );
-
-        if (tower == null)
-        {
-            Debug.LogError("Tower construction failed.");
-            return;
-        }
-
-        orientingTower = tower;
-
+        // Keep the tower inactive while choosing direction.
         towerFactory.BeginTowerOrientation(orientingTower);
 
         isChoosingOrientation = true;
 
-        // Prevent the Head selection click from also
-        // confirming the tower orientation immediately.
+        // Prevent the Head-selection click from also
+        // confirming orientation in the same frame.
         orientationStartFrame = Time.frameCount;
 
+        // Display the tower's attack range.
         if (towerRangePreview != null)
         {
             towerRangePreview.showPreview(orientingTower);
         }
 
+        // Hide the selection wheel during orientation.
         if (placementMenuContent != null)
         {
             placementMenuContent.SetActive(false);
@@ -430,13 +499,15 @@ public class TowerPlacementUI : MonoBehaviour
 
         hidePartTooltip();
 
+        // Prevent another tile from being selected.
         towerPlacement.enabled = false;
 
         Debug.Log(
-            "Move the mouse to rotate the tower. " +
-            "Left-click to confirm orientation."
+            "Tower complete. Move your mouse to aim, " +
+            "then left-click to confirm orientation."
         );
     }
+
 
     // function: Update
     // purpose: Rotates the tower head toward the cursor
@@ -591,8 +662,35 @@ public class TowerPlacementUI : MonoBehaviour
             ? null
             : canvas.worldCamera;
 
+        // Center the wheel over the physical tower Base.
+        // Before a Base exists, use the selected tile's center.
+        Vector3 targetPosition;
+
+        if (orientingTower != null)
+        {
+            targetPosition = orientingTower.transform.position;
+        }
+        else
+        {
+            WorldTiles tile = towerPlacement.getSelectedTile();
+
+            if (tile == null)
+            {
+                return;
+            }
+
+            targetPosition = new Vector3(
+                tile.position.x,
+                tile.position.y,
+                0f
+            );
+        }
+
         Vector2 mousePosition =
-            Mouse.current.position.ReadValue();
+            RectTransformUtility.WorldToScreenPoint(
+                Camera.main,
+                targetPosition
+            );
 
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
             canvasRect,
@@ -657,7 +755,7 @@ public class TowerPlacementUI : MonoBehaviour
                 tooltipRect.position = wheelCenter +
                     new Vector3(
                         0f,
-                        170f * canvas.scaleFactor,
+                        240f * canvas.scaleFactor,
                         0f
                     );
             }
