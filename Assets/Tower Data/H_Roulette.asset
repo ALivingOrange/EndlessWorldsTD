@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerHeadData
   displayName: Roulette Head
   craftingCosts: []
+  partIcon: {fileID: 5614281130398718454, guid: 7d9a9d3c3617c9a47ad32954f10cdf83, type: 3}
   projectilePrefab: {fileID: 8740157660836404584, guid: e8c036a1a890261458946fb602ba51db, type: 3}
   numOfProjectiles: 0
   shotsPerBurst: 1

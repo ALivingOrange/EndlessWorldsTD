@@ -16,6 +16,7 @@ MonoBehaviour:
   craftingCosts:
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
     amount: 100
+  partIcon: {fileID: 4783699141247642730, guid: 00bd4cd60af3d804d9ddff15f35053bf, type: 3}
   projectilePrefab: {fileID: 506943071201249549, guid: 73e2829a1cc399645b58040b2d9a0eed, type: 3}
   numOfProjectiles: 11
   shotsPerBurst: 3

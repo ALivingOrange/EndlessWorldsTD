@@ -16,6 +16,7 @@ MonoBehaviour:
   craftingCosts:
   - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
     amount: 30
+  partIcon: {fileID: -2488180497182310421, guid: aadafce2907a4d34e874f32b74a1fecb, type: 3}
   damageModifier: 0.5
   fireIntervalModifier: 1.2
   areaOfEffectModifier: 1.5

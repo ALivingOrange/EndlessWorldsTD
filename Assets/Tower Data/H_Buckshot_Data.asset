@@ -18,6 +18,7 @@ MonoBehaviour:
     amount: 25
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
     amount: 4
+  partIcon: {fileID: 4005199714196740133, guid: c0297261cdafb9b40be13b9f591ca4b6, type: 3}
   projectilePrefab: {fileID: 6287745687980472240, guid: 74ed33c3bfc776b4892d92e7fb665dc7, type: 3}
   numOfProjectiles: 3
   shotsPerBurst: 1
