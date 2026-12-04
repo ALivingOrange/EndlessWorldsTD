@@ -16,8 +16,9 @@ MonoBehaviour:
   craftingCosts:
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
     amount: 25
+  partIcon: {fileID: 7638203719346370370, guid: b17b7f2f09700724e85eece4091c8773, type: 3}
   health: 50
-  attackRange: 7
-  visionAngle: 75
+  attackRange: 26
+  visionAngle: 90
   turnSpeedModifier: 1
   basePrefab: {fileID: 3270021075780497123, guid: 5eeccec5dfc951949a549a2b612eeb15, type: 3}
