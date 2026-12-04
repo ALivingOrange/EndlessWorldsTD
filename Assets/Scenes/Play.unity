@@ -11048,7 +11048,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerPartInventoryTest
   towerPartInventory: {fileID: 2082994922}
   testBase: {fileID: 11400000, guid: 42514f0c7e89d4f40ad8723e419e0de5, type: 2}
-  testCore: {fileID: 11400000, guid: 362cd7348720b2d4b981a0cf2e7f16fa, type: 2}
+  testCore: {fileID: 11400000, guid: a68e54e9d324f6147acb4e2e40edea3b, type: 2}
   testHead: {fileID: 11400000, guid: be9767e008551f742aaaf600d218e1be, type: 2}
 --- !u!114 &2082994922
 MonoBehaviour:
