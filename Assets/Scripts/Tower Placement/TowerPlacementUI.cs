@@ -4,52 +4,102 @@
 * author: Dylan Diaz
 * class: CS 4700 - Game Development
 * assignment: Endless Worlds TD
-* date last modified: 12/02/2026
+* date last modified: 12/03/2026
 *
-* purpose: Displays owned tower components and allows the
-*          player to select a Base, Core, and Head for placement.
+* purpose: Displays owned tower parts in a circular selection
+*          wheel. Allows players to select a Base, Core, and
+*          Head, then automatically begin tower orientation.
+*          Handles construction sounds, hover tooltips,
+*          placement validation, and range preview.
+*
 ****************************************************************/
 
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+
 public class TowerPlacementUI : MonoBehaviour
 {
+    [Header("Tower References")]
     [SerializeField] private TowerPartInventory towerPartInventory;
-    [SerializeField] private TextMeshProUGUI selectionTitle;
-    [SerializeField] private Image placementBackground;
     [SerializeField] private TowerPlacement towerPlacement;
     [SerializeField] private TowerFactory towerFactory;
-    [SerializeField] private Button placeTowerButton;
+
     [Header("Selection UI")]
-    [SerializeField] private GameObject placementMenuContent;
     [SerializeField] private GameObject partSelectionPanel;
+    [SerializeField] private RectTransform wheelContent;
     [SerializeField] private Transform selectionContent;
     [SerializeField] private PartSelectionEntryUI selectionEntryPrefab;
+    [SerializeField] private TextMeshProUGUI selectionTitle;
+
+    [Header("Placement Menu")]
+    [SerializeField] private GameObject placementMenuContent;
+    [SerializeField] private Image placementBackground;
+    [SerializeField] private Button placeTowerButton;
+
     [Header("Selection Buttons")]
     [SerializeField] private Button baseSelectButton;
     [SerializeField] private Button coreSelectButton;
     [SerializeField] private Button headSelectButton;
+
     [Header("Construction Audio")]
-    [Header("Tower Range Preview")]
-    [SerializeField] private TowerRangePreview towerRangePreview;
     [SerializeField] private AudioSource constructionAudio;
     [SerializeField] private AudioClip hammerSound;
     [SerializeField] private AudioClip screwGunSound1;
     [SerializeField] private AudioClip screwGunSound2;
     [SerializeField] private AudioClip completionSound;
 
+    [Header("Tower Range Preview")]
+    [SerializeField] private TowerRangePreview towerRangePreview;
+
+    [Header("Tower Part Tooltip")]
+    [SerializeField] private GameObject towerPartTooltip;
+    [SerializeField] private TextMeshProUGUI tooltipText;
+
     private TowerBaseData selectedBase;
     private TowerCoreData selectedCore;
     private TowerHeadData selectedHead;
+
     private TowerBaseManager orientingTower;
     private bool isChoosingOrientation = false;
+    private int orientationStartFrame = -1;
 
+    // function: Awake
+    // purpose: Connects selection buttons and hover callbacks.
+    private void Awake()
+    {
+        if (baseSelectButton != null)
+        {
+            baseSelectButton.onClick.AddListener(showBases);
+        }
+
+        if (coreSelectButton != null)
+        {
+            coreSelectButton.onClick.AddListener(showCores);
+        }
+
+        if (headSelectButton != null)
+        {
+            headSelectButton.onClick.AddListener(showHeads);
+        }
+
+        if (placeTowerButton != null)
+        {
+            placeTowerButton.onClick.AddListener(placeTower);
+        }
+
+        PartSelectionEntryUI.setHoverCallbacks(
+            showPartTooltip,
+            hidePartTooltip
+        );
+
+        hidePartTooltip();
+    }
 
     // function: OnEnable
     // purpose: Restores the placement menu and automatically
-    //          displays available bases when the menu opens.
+    //          displays owned bases when a tile is selected.
     private void OnEnable()
     {
         if (placementMenuContent != null)
@@ -57,110 +107,128 @@ public class TowerPlacementUI : MonoBehaviour
             placementMenuContent.SetActive(true);
         }
 
-        if (placementBackground != null)
-        {
-            placementBackground.enabled = true;
-        }
-
-        // Clear selections from any previous placement.
         selectedBase = null;
         selectedCore = null;
         selectedHead = null;
 
-        // Automatically open the Base selection list.
+        isChoosingOrientation = false;
+        orientingTower = null;
+
+        hidePartTooltip();
+
         if (towerPartInventory != null &&
             partSelectionPanel != null &&
             selectionContent != null &&
             selectionEntryPrefab != null)
         {
             showBases();
+            positionWheelAtSelectedTile();
         }
-    }
-    private enum PartCategory
-    {
-        Base,
-        Core,
-        Head
-    }
-
-    // function: Awake
-    // purpose: Connects the selection buttons and hides the list.
-    private void Awake()
-    {
-        baseSelectButton.onClick.AddListener(showBases);
-        coreSelectButton.onClick.AddListener(showCores);
-        headSelectButton.onClick.AddListener(showHeads);
-        placeTowerButton.onClick.AddListener(placeTower);
-        partSelectionPanel.SetActive(false);
     }
 
     // function: showBases
-    // purpose: Displays all owned tower bases.
+    // purpose: Displays all owned tower bases in the wheel.
     private void showBases()
     {
+        hidePartTooltip();
+        clearEntries();
+
         if (selectionTitle != null)
         {
             selectionTitle.text = "Choose a Base";
         }
-        clearEntries();
+
+        if (towerPartInventory == null)
+        {
+            return;
+        }
 
         foreach (var entry in towerPartInventory.getAllBases())
         {
-            if (entry.Value > 0)
+            if (entry.Key != null && entry.Value > 0)
             {
                 createEntry(entry.Key, entry.Value);
             }
         }
 
-        partSelectionPanel.SetActive(true);
+        if (partSelectionPanel != null)
+        {
+            partSelectionPanel.SetActive(true);
+        }
     }
 
     // function: showCores
-    // purpose: Displays all owned tower cores.
+    // purpose: Displays all owned tower cores in the wheel.
     private void showCores()
     {
+        hidePartTooltip();
+        clearEntries();
+
         if (selectionTitle != null)
         {
             selectionTitle.text = "Choose a Core";
         }
-        clearEntries();
+
+        if (towerPartInventory == null)
+        {
+            return;
+        }
 
         foreach (var entry in towerPartInventory.getAllCores())
         {
-            if (entry.Value > 0)
+            if (entry.Key != null && entry.Value > 0)
             {
                 createEntry(entry.Key, entry.Value);
             }
         }
 
-        partSelectionPanel.SetActive(true);
+        if (partSelectionPanel != null)
+        {
+            partSelectionPanel.SetActive(true);
+        }
     }
 
     // function: showHeads
-    // purpose: Displays all owned tower heads.
+    // purpose: Displays all owned tower heads in the wheel.
     private void showHeads()
     {
+        hidePartTooltip();
+        clearEntries();
+
         if (selectionTitle != null)
         {
             selectionTitle.text = "Choose a Head";
         }
-        clearEntries();
+
+        if (towerPartInventory == null)
+        {
+            return;
+        }
 
         foreach (var entry in towerPartInventory.getAllHeads())
         {
-            if (entry.Value > 0)
+            if (entry.Key != null && entry.Value > 0)
             {
                 createEntry(entry.Key, entry.Value);
             }
         }
 
-        partSelectionPanel.SetActive(true);
+        if (partSelectionPanel != null)
+        {
+            partSelectionPanel.SetActive(true);
+        }
     }
 
     // function: createEntry
-    // purpose: Creates one selection button for a crafted part.
+    // purpose: Creates a selectable tower part icon.
     private void createEntry(TowerPartData part, int quantity)
     {
+        if (selectionEntryPrefab == null ||
+            selectionContent == null)
+        {
+            return;
+        }
+
         PartSelectionEntryUI entry =
             Instantiate(selectionEntryPrefab, selectionContent);
 
@@ -168,10 +236,8 @@ public class TowerPlacementUI : MonoBehaviour
     }
 
     // function: selectPart
-    // purpose: Stores the selected tower component.
-
-    // function: selectPart
-    // purpose: Selects tower parts in Base, Core, Head order.
+    // purpose: Automatically advances through Base, Core,
+    //          and Head selection before starting orientation.
     private void selectPart(TowerPartData part)
     {
         if (part is TowerBaseData baseData)
@@ -180,129 +246,123 @@ public class TowerPlacementUI : MonoBehaviour
             selectedCore = null;
             selectedHead = null;
 
-            Debug.Log("Selected Base: " +
-                      baseData.getDisplayName());
+            Debug.Log(
+                "Selected Base: " + baseData.getDisplayName()
+            );
 
-            if (constructionAudio != null && hammerSound != null)
-            {
-                constructionAudio.PlayOneShot(hammerSound);
-            }
+            playConstructionSound(hammerSound);
 
-            // Automatically display available cores.
             showCores();
         }
         else if (part is TowerCoreData coreData)
         {
+            if (selectedBase == null)
+            {
+                return;
+            }
+
             selectedCore = coreData;
             selectedHead = null;
 
-            Debug.Log("Selected Core: " +
-                      coreData.getDisplayName());
+            Debug.Log(
+                "Selected Core: " + coreData.getDisplayName()
+            );
 
             AudioClip screwSound = Random.value < 0.5f
                 ? screwGunSound1
                 : screwGunSound2;
 
-            if (constructionAudio != null && screwSound != null)
-            {
-                constructionAudio.PlayOneShot(screwSound);
-            }
+            playConstructionSound(screwSound);
 
-            // Automatically display available heads.
             showHeads();
         }
         else if (part is TowerHeadData headData)
         {
-            selectedHead = headData;
-
-            Debug.Log("Selected Head: " +
-                      headData.getDisplayName());
-
-            if (constructionAudio != null && completionSound != null)
-            {
-                constructionAudio.PlayOneShot(completionSound);
-            }
-
-            // All three components have been selected.
-            partSelectionPanel.SetActive(false);
-        }
-    }
-
-    // function: placeTower
-    // purpose: Creates a tower, allows the player to choose
-    //          its orientation, and confirms placement.
-    private void placeTower()
-    {
-        // Second click: confirm tower orientation.
-        if (isChoosingOrientation)
-        {
-            if (isChoosingOrientation)
+            if (selectedBase == null ||
+                selectedCore == null)
             {
                 return;
             }
 
-            towerFactory.ConfirmTowerOrientation(orientingTower);
+            selectedHead = headData;
 
-            // Deduct the three components.
-            towerPartInventory.spendBase(selectedBase, 1);
-            towerPartInventory.spendCore(selectedCore, 1);
-            towerPartInventory.spendHead(selectedHead, 1);
+            Debug.Log(
+                "Selected Head: " + headData.getDisplayName()
+            );
 
-            // Mark the tile as occupied.
-            towerPlacement.confirmPlacement();
+            hidePartTooltip();
 
-            Debug.Log("Tower orientation confirmed.");
+            // The final part has been selected.
+            // Automatically create the tower and begin aiming.
+            placeTower();
+        }
+    }
 
-            orientingTower = null;
-            isChoosingOrientation = false;
+    // function: playConstructionSound
+    // purpose: Plays a construction sound when available.
+    private void playConstructionSound(AudioClip clip)
+    {
+        if (constructionAudio != null && clip != null)
+        {
+            constructionAudio.PlayOneShot(clip);
+        }
+    }
 
-            selectedBase = null;
-            selectedCore = null;
-            selectedHead = null;
-
-            partSelectionPanel.SetActive(false);
-
-            towerPlacement.enabled = true;
-
-            // Close the placement menu.
-            gameObject.SetActive(false);
+    // function: placeTower
+    // purpose: Validates owned parts and the selected tile,
+    //          creates the tower, and begins orientation.
+    private void placeTower()
+    {
+        if (isChoosingOrientation)
+        {
             return;
         }
 
-        // First click: validate the selected parts.
+        if (towerPartInventory == null ||
+            towerPlacement == null ||
+            towerFactory == null)
+        {
+            Debug.LogWarning(
+                "Tower placement references are missing."
+            );
+            return;
+        }
+
         if (selectedBase == null ||
             selectedCore == null ||
             selectedHead == null)
         {
             Debug.LogWarning(
-                "Select a Base, Core, and Head first.");
+                "Select a Base, Core, and Head first."
+            );
             return;
         }
 
-        // Verify the player owns the components.
         if (towerPartInventory.getBaseCount(selectedBase) < 1 ||
             towerPartInventory.getCoreCount(selectedCore) < 1 ||
             towerPartInventory.getHeadCount(selectedHead) < 1)
         {
             Debug.LogWarning(
-                "You do not own all selected tower parts.");
+                "You do not own all selected tower parts."
+            );
             return;
         }
 
-        // Validate the selected tile.
         if (!towerPlacement.isSelectedTileValid())
         {
             Debug.LogWarning(
-                "The selected tile is no longer available.");
+                "The selected tile is no longer available."
+            );
             return;
         }
 
-        // Verify prefabs and managers.
         if (selectedBase.basePrefab == null ||
             selectedCore.corePrefab == null ||
             selectedHead.headPrefab == null)
         {
-            Debug.LogWarning("Missing tower part prefab.");
+            Debug.LogWarning(
+                "One or more tower part prefabs are missing."
+            );
             return;
         }
 
@@ -310,11 +370,19 @@ public class TowerPlacementUI : MonoBehaviour
             selectedCore.corePrefab.GetComponent<TowerCoreManager>() == null ||
             selectedHead.headPrefab.GetComponent<TowerHeadManager>() == null)
         {
-            Debug.LogWarning("Missing tower manager component.");
+            Debug.LogWarning(
+                "One or more tower manager components are missing."
+            );
             return;
         }
 
         WorldTiles tile = towerPlacement.getSelectedTile();
+
+        if (tile == null)
+        {
+            Debug.LogWarning("No tile selected.");
+            return;
+        }
 
         Vector3 spawnPosition = new Vector3(
             tile.position.x,
@@ -322,7 +390,6 @@ public class TowerPlacementUI : MonoBehaviour
             0f
         );
 
-        // Create the complete tower.
         TowerBaseManager tower = towerFactory.CreateTower(
             selectedBase,
             selectedCore,
@@ -336,94 +403,57 @@ public class TowerPlacementUI : MonoBehaviour
             return;
         }
 
-        // Begin orientation before enabling normal behavior.
         orientingTower = tower;
+
         towerFactory.BeginTowerOrientation(orientingTower);
 
         isChoosingOrientation = true;
-        
-        // Display the attack range while choosing orientation.
+
+        // Prevent the Head selection click from also
+        // confirming the tower orientation immediately.
+        orientationStartFrame = Time.frameCount;
+
         if (towerRangePreview != null)
         {
             towerRangePreview.showPreview(orientingTower);
         }
+
         if (placementMenuContent != null)
         {
             placementMenuContent.SetActive(false);
         }
+
         if (placementBackground != null)
         {
             placementBackground.enabled = false;
         }
-        // Prevent selecting another map tile while rotating.
+
+        hidePartTooltip();
+
         towerPlacement.enabled = false;
 
         Debug.Log(
-            "Move your mouse to rotate the tower. " +
-            "Click Place Tower again to confirm."
+            "Move the mouse to rotate the tower. " +
+            "Left-click to confirm orientation."
         );
-    }
-    
-    // function: clearEntries
-    // purpose: Removes previously generated selection buttons.
-    private void clearEntries()
-    {
-        foreach (Transform child in selectionContent)
-        {
-            Destroy(child.gameObject);
-        }
-    }
-
-    // function: confirmOrientation
-    // purpose: Finalizes the tower's direction and placement.
-    private void confirmOrientation()
-    {
-        if (!isChoosingOrientation || orientingTower == null)
-        {
-            return;
-        }
-
-        towerFactory.ConfirmTowerOrientation(orientingTower);
-        // Remove the range preview after confirming placement.
-        if (towerRangePreview != null)
-        {
-            towerRangePreview.hidePreview();
-        }
-        towerPartInventory.spendBase(selectedBase, 1);
-        towerPartInventory.spendCore(selectedCore, 1);
-        towerPartInventory.spendHead(selectedHead, 1);
-
-        towerPlacement.confirmPlacement();
-
-        Debug.Log("Tower orientation confirmed.");
-
-        orientingTower = null;
-        isChoosingOrientation = false;
-
-        selectedBase = null;
-        selectedCore = null;
-        selectedHead = null;
-
-        partSelectionPanel.SetActive(false);
-        towerPlacement.enabled = true;
-
-        gameObject.SetActive(false);
     }
 
     // function: Update
-    // purpose: Aims the tower head at the cursor and
-    //          confirms orientation with a left-click.
+    // purpose: Rotates the tower head toward the cursor
+    //          and confirms orientation with a left-click.
     private void Update()
     {
         if (!isChoosingOrientation ||
             orientingTower == null ||
             Mouse.current == null ||
-            Camera.main == null)
+            Camera.main == null ||
+            towerFactory == null)
         {
             return;
         }
 
-        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Vector2 mousePosition =
+            Mouse.current.position.ReadValue();
 
         Vector3 cursorPosition =
             Camera.main.ScreenToWorldPoint(
@@ -441,29 +471,246 @@ public class TowerPlacementUI : MonoBehaviour
             cursorPosition
         );
 
-        // Confirm using a left-click instead of the UI button.
+        if (Time.frameCount <= orientationStartFrame)
+        {
+            return;
+        }
+
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             confirmOrientation();
         }
     }
 
+    // function: confirmOrientation
+    // purpose: Finalizes tower direction, deducts components,
+    //          and marks the selected tile as occupied.
+    private void confirmOrientation()
+    {
+        if (!isChoosingOrientation ||
+            orientingTower == null)
+        {
+            return;
+        }
+
+        towerFactory.ConfirmTowerOrientation(orientingTower);
+
+        if (towerRangePreview != null)
+        {
+            towerRangePreview.hidePreview();
+        }
+
+        towerPartInventory.spendBase(selectedBase, 1);
+        towerPartInventory.spendCore(selectedCore, 1);
+        towerPartInventory.spendHead(selectedHead, 1);
+
+        towerPlacement.confirmPlacement();
+
+        playConstructionSound(completionSound);
+
+        Debug.Log("Tower orientation confirmed.");
+
+        orientingTower = null;
+        isChoosingOrientation = false;
+        orientationStartFrame = -1;
+
+        selectedBase = null;
+        selectedCore = null;
+        selectedHead = null;
+
+        hidePartTooltip();
+
+        if (partSelectionPanel != null)
+        {
+            partSelectionPanel.SetActive(false);
+        }
+
+        towerPlacement.enabled = true;
+
+        gameObject.SetActive(false);
+    }
+
+    // function: showPartTooltip
+    // purpose: Displays the hovered tower part's name.
+    private void showPartTooltip(TowerPartData part)
+    {
+        if (part == null ||
+            towerPartTooltip == null ||
+            tooltipText == null)
+        {
+            return;
+        }
+
+        tooltipText.text = part.getDisplayName();
+
+        towerPartTooltip.SetActive(true);
+    }
+
+    // function: hidePartTooltip
+    // purpose: Hides the tooltip when the pointer
+    //          leaves a tower part icon.
+    private void hidePartTooltip()
+    {
+        if (towerPartTooltip != null)
+        {
+            towerPartTooltip.SetActive(false);
+        }
+    }
+
+    // function: positionWheelAtSelectedTile
+    // purpose: Positions the selection wheel near the
+    //          mouse cursor while keeping it on screen.
+    private void positionWheelAtSelectedTile()
+    {
+        if (wheelContent == null || Mouse.current == null)
+        {
+            return;
+        }
+
+        Canvas canvas =
+            wheelContent.GetComponentInParent<Canvas>();
+
+        if (canvas == null)
+        {
+            return;
+        }
+
+        RectTransform canvasRect =
+            canvas.transform as RectTransform;
+
+        RectTransform parent =
+            wheelContent.parent as RectTransform;
+
+        if (canvasRect == null || parent == null)
+        {
+            return;
+        }
+
+        Camera uiCamera =
+            canvas.renderMode == RenderMode.ScreenSpaceOverlay
+            ? null
+            : canvas.worldCamera;
+
+        Vector2 mousePosition =
+            Mouse.current.position.ReadValue();
+
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            canvasRect,
+            mousePosition,
+            uiCamera,
+            out Vector2 canvasPosition))
+        {
+            return;
+        }
+
+        TowerWheelLayout layout =
+            wheelContent.GetComponent<TowerWheelLayout>();
+
+        float wheelRadius = layout != null
+            ? layout.GetRequiredRadius()
+            : 140f;
+
+        float margin = wheelRadius + 10f;
+
+        float minX = canvasRect.rect.xMin + margin;
+        float maxX = canvasRect.rect.xMax - margin;
+        float minY = canvasRect.rect.yMin + margin;
+        float maxY = canvasRect.rect.yMax - margin;
+
+        canvasPosition.x = minX <= maxX
+            ? Mathf.Clamp(canvasPosition.x, minX, maxX)
+            : canvasRect.rect.center.x;
+
+        canvasPosition.y = minY <= maxY
+            ? Mathf.Clamp(canvasPosition.y, minY, maxY)
+            : canvasRect.rect.center.y;
+
+        Vector3 worldPosition =
+            canvasRect.TransformPoint(canvasPosition);
+
+        Vector3 parentPosition =
+            parent.InverseTransformPoint(worldPosition);
+
+        wheelContent.anchorMin = new Vector2(0.5f, 0.5f);
+        wheelContent.anchorMax = new Vector2(0.5f, 0.5f);
+        wheelContent.pivot = new Vector2(0.5f, 0.5f);
+
+        wheelContent.anchoredPosition =
+            new Vector2(
+                parentPosition.x,
+                parentPosition.y
+            ) - parent.rect.center;
+
+        // Keep the tooltip above the wheel.
+        if (towerPartTooltip != null)
+        {
+            RectTransform tooltipRect =
+                towerPartTooltip.GetComponent<RectTransform>();
+
+            if (tooltipRect != null)
+            {
+                Vector3 wheelCenter =
+                    wheelContent.TransformPoint(
+                        wheelContent.rect.center
+                    );
+
+                tooltipRect.position = wheelCenter +
+                    new Vector3(
+                        0f,
+                        170f * canvas.scaleFactor,
+                        0f
+                    );
+            }
+        }
+    }
+
+
+    // function: clearEntries
+    // purpose: Removes old tower part icons while preserving
+    //          the wheel's center title and other UI objects.
+    private void clearEntries()
+    {
+        if (selectionContent == null)
+        {
+            return;
+        }
+
+        foreach (Transform child in selectionContent)
+        {
+            if (child.GetComponent<PartSelectionEntryUI>() == null)
+            {
+                continue;
+            }
+
+            child.gameObject.SetActive(false);
+            Destroy(child.gameObject);
+        }
+    }
 
     // function: OnDestroy
-    // purpose: Removes button listeners during cleanup.
+    // purpose: Removes button listeners and hover callbacks.
     private void OnDestroy()
     {
         if (baseSelectButton != null)
+        {
             baseSelectButton.onClick.RemoveListener(showBases);
+        }
 
         if (coreSelectButton != null)
+        {
             coreSelectButton.onClick.RemoveListener(showCores);
+        }
 
         if (headSelectButton != null)
+        {
             headSelectButton.onClick.RemoveListener(showHeads);
+        }
+
         if (placeTowerButton != null)
         {
             placeTowerButton.onClick.RemoveListener(placeTower);
         }
+
+        PartSelectionEntryUI.setHoverCallbacks(null, null);
     }
 }
