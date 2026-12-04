@@ -88,10 +88,12 @@ public class EnemyMovement : MonoBehaviour
             Vector2Int coords = gridMap.WorldToCell(this.transform.position);
             (int x, int y) dirI = AI.DirectionHelp.DirToInts(flowField.DirectionAt(coords[0], coords[1]));
             Vector2 direction = new Vector2(0.0f + (float)dirI.x, 0.0f + (float)dirI.y).normalized;
+            transform.right = direction; // face direction of movement
 
             float speedMod = 1/gridMap.DifficultyAt(coords.x, coords.y);
             float speed = speedMod * enemyData.speed;
             vel = direction * speed + Separation();
+
         }
 
         rb.MovePosition(rb.position + vel * Time.fixedDeltaTime);
