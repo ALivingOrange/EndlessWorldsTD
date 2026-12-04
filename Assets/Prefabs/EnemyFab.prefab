@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2265973784288445203}
   - component: {fileID: 8995552330491382453}
   - component: {fileID: -1333706869774622914}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: EnemyFab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1346235678876538516}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0

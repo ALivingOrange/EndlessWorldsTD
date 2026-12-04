@@ -49,15 +49,12 @@ public class EnemyMovement : MonoBehaviour
     void FixedUpdate()
     {
         // Don't Move conditions
-        if(attack.HasTarget || effects.IsFrozen)
-        {
-            rb.linearVelocity = Vector2.zero;
-            return;
-        }
+        if(attack.HasTarget || effects.IsFrozen) return;
         Vector2Int coords = gridMap.WorldToCell(this.transform.position);
         (int x, int y) dirI = AI.DirectionHelp.DirToInts(flowField.DirectionAt(coords[0], coords[1]));
         Vector2 direction = new Vector2(0.0f + (float)dirI.x, 0.0f + (float)dirI.y).normalized;
         float speedMod = 1/gridMap.DifficultyAt(coords.x, coords.y);
-        rb.linearVelocity = direction * enemyData.speed *speedMod;
+        rb.MovePosition(rb.position + (direction * Time.fixedDeltaTime) *
+                                      (speedMod *  enemyData.speed));
     }
 }
