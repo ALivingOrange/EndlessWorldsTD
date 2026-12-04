@@ -34,6 +34,13 @@ public class PauseMenuUI : MonoBehaviour
     // variable: mainMenuButton
     // purpose: References the Main Menu button.
     [SerializeField] private Button mainMenuButton;
+    // variable: inventoryPanel
+    // purpose: Tracks whether the inventory menu is open.
+    [SerializeField] private GameObject inventoryPanel;
+
+    // variable: craftingPanel
+    // purpose: Tracks whether the crafting menu is open.
+    [SerializeField] private GameObject craftingPanel;
 
     // variable: pauseAction
     // purpose: Allows the pause key to be assigned in the Inspector.
@@ -90,10 +97,26 @@ public class PauseMenuUI : MonoBehaviour
     #endif
     // function: Update
     // purpose: Detects the assigned pause input and toggles the menu.
+
+    // function: Update
+    // purpose: Handles pause input without interfering with inventory.
     private void Update()
     {
         if (!pauseAction.WasPressedThisFrame() ||
             GameManager.Instance == null)
+        {
+            return;
+        }
+
+        // Do not allow Escape to resume gameplay while
+        // Inventory or Crafting is controlling the pause.
+        bool inventoryOpen =
+            inventoryPanel != null && inventoryPanel.activeSelf;
+
+        bool craftingOpen =
+            craftingPanel != null && craftingPanel.activeSelf;
+
+        if (inventoryOpen || craftingOpen)
         {
             return;
         }
@@ -111,10 +134,13 @@ public class PauseMenuUI : MonoBehaviour
         }
         else if (state == GameState.Paused)
         {
-            ResumeGame();
+            // Only resume if the actual Pause Menu is open.
+            if (pausePanel != null && pausePanel.activeSelf)
+            {
+                ResumeGame();
+            }
         }
     }
-
 
     // function: ResumeGame
     // purpose: Resumes gameplay and hides the pause panel.
