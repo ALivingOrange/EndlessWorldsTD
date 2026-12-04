@@ -15,6 +15,7 @@ public class EnemyAttack : MonoBehaviour
     private EnemyData enemyData;
     private IEnemyTarget target;
     private float cooldown;
+    private EnemyElementalEffects effects;
 
     public bool HasTarget => IsValid(target);
 
@@ -23,9 +24,11 @@ public class EnemyAttack : MonoBehaviour
 
     // function: Start
     // purpose: Starts the update target loop less frequently than every frame
+    //          and get effects
     void Start()
     {
         InvokeRepeating(nameof(UpdateTarget), 0.0f, 0.2f);
+        effects = GetComponent<EnemyElementalEffects>();
     }
 
     // function: UpdateTarget
@@ -47,7 +50,7 @@ public class EnemyAttack : MonoBehaviour
     // purpose: Called every frame when the script is active. Here it manages cooldown
     void Update()
     {
-        cooldown -= Time.deltaTime;
+        if(!effects.IsFrozen) cooldown -= Time.deltaTime;
         if (!HasTarget || cooldown > 0f) return;
         cooldown = enemyData.attackCooldown;
         if (enemyData.projectile == null) target.TakeDamage(enemyData.attackDamage);

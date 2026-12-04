@@ -20,6 +20,7 @@ public class EnemyMovement : MonoBehaviour
     private FlowField flowField;
     private Rigidbody2D rb;
     private EnemyAttack attack;
+    private EnemyElementalEffects effects;
 
     // function: Initialize
     // purpose: Called by the spawner right after Instantiate (before Start runs)
@@ -38,6 +39,7 @@ public class EnemyMovement : MonoBehaviour
         flowField = gridMap.GetFlowField(enemyData);
         rb = GetComponent<Rigidbody2D>();
         attack = GetComponent<EnemyAttack>();
+        effects = GetComponent<EnemyElementalEffects>();
     }
 
 
@@ -46,8 +48,8 @@ public class EnemyMovement : MonoBehaviour
     //    When able to move, checks the flowField for where it should go
     void FixedUpdate()
     {
-        // don't move while attacking
-        if(attack.HasTarget)
+        // Don't Move conditions
+        if(attack.HasTarget || effects.IsFrozen)
         {
             rb.linearVelocity = Vector2.zero;
             return;

@@ -1927,24 +1927,6 @@ MonoBehaviour:
   playerBase: {fileID: 912152229}
   startingSpawns: 5
   maxSpawns: 20
---- !u!114 &234357305
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 234357300}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2431e7f99cc44232900fb701a44efe33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BasePlacement
-  gridMap: {fileID: 234357302}
-  mainCamera: {fileID: 0}
-  towerPlacement: {fileID: 0}
-  validTint: {r: 0.4, g: 1, b: 0.4, a: 0.6}
-  invalidTint: {r: 1, g: 0.3, b: 0.3, a: 0.6}
-  prompt: Click a tile to place your base
 --- !u!114 &234357303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1978,6 +1960,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGeneration
   settings: {fileID: 11400000, guid: 7972befec199326b7a3aca858ca625ad, type: 2}
+--- !u!114 &234357305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234357300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2431e7f99cc44232900fb701a44efe33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasePlacement
+  gridMap: {fileID: 234357302}
+  mainCamera: {fileID: 0}
+  towerPlacement: {fileID: 0}
+  validTint: {r: 0.4, g: 1, b: 0.4, a: 0.6}
+  invalidTint: {r: 1, g: 0.3, b: 0.3, a: 0.6}
+  prompt: Click a tile to place your base
 --- !u!1 &241432603
 GameObject:
   m_ObjectHideFlags: 0
@@ -11048,7 +11048,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerPartInventoryTest
   towerPartInventory: {fileID: 2082994922}
   testBase: {fileID: 11400000, guid: 42514f0c7e89d4f40ad8723e419e0de5, type: 2}
-  testCore: {fileID: 11400000, guid: a68e54e9d324f6147acb4e2e40edea3b, type: 2}
+  testCore: {fileID: 11400000, guid: 362cd7348720b2d4b981a0cf2e7f16fa, type: 2}
   testHead: {fileID: 11400000, guid: be9767e008551f742aaaf600d218e1be, type: 2}
 --- !u!114 &2082994922
 MonoBehaviour:
