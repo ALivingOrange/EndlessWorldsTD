@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Weighted Core
   craftingCosts:
   - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
-    amount: 50
+    amount: 40
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
     amount: 10
   damageModifier: 2.25

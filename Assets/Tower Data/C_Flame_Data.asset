@@ -18,6 +18,8 @@ MonoBehaviour:
     amount: 25
   - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
     amount: 5
+  - resource: {fileID: 11400000, guid: ad78719501ca2e37e8d0032c515114b8, type: 2}
+    amount: 10
   damageModifier: 1.15
   fireIntervalModifier: 0.85
   areaOfEffectModifier: 1

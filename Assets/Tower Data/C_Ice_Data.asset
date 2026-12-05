@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerCoreData
   displayName: Ice Core
   craftingCosts:
-  - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
-    amount: 30
+  - resource: {fileID: 11400000, guid: ad78719501ca2e37e8d0032c515114b8, type: 2}
+    amount: 25
   damageModifier: 0.5
   fireIntervalModifier: 1.2
   areaOfEffectModifier: 1.5

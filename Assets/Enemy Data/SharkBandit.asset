@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: SharkBandit
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   name: 
-  health: 0
+  health: 20
   swims: 1
-  speed: 2
-  itemDrop: {fileID: 0}
-  itemDropCount: 8
+  speed: 6
+  itemDrop: {fileID: 11400000, guid: ad78719501ca2e37e8d0032c515114b8, type: 2}
+  itemDropCount: 12
   partDrop: {fileID: 0}
   sprite: {fileID: -2365136478162593557, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
   walk:
@@ -50,7 +50,7 @@ MonoBehaviour:
     - 0.20000005
     - 0.19999999
     loop: 1
-  attackRange: 0
-  attackDamage: 0
-  attackCooldown: 0
+  attackRange: 3
+  attackDamage: 8
+  attackCooldown: 5
   projectile: {fileID: 4327226236091783472, guid: 263fc6eb500d05d30b01e43e5d6b3faf, type: 3}
