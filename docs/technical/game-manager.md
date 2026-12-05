@@ -79,7 +79,7 @@ this shared inventory directly as shown:
 
 ```mermaid
 flowchart LR
-    A[EnemyHealth] -->|Add drops| B[GameManager]
+    A[EnemyHealth] --> B[GameManager]
     C[TowerCraftingUI] -->|Spend resources| B
     D[ResourceUI] -->|Read inventory| B
     E[PlayerBase] -->|Report health| B
