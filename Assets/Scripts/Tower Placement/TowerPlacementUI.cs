@@ -575,7 +575,7 @@ public class TowerPlacementUI : MonoBehaviour
         towerPartInventory.spendCore(selectedCore, 1);
         towerPartInventory.spendHead(selectedHead, 1);
 
-        towerPlacement.confirmPlacement();
+        towerPlacement.confirmPlacement(orientingTower);
 
         playConstructionSound(completionSound);
 

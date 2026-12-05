@@ -38,6 +38,7 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
     public TowerHeadManager attachedHead;
     public Transform Target { get; private set; }
     public bool IsPlacing { get; private set; } = false;
+    public event Action Died;
 
     // function: IsTowerComplete
     // Purpose: Determines whether a base has an accompanying core and head (requirements for a functional tower)
@@ -221,6 +222,7 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
 
             }
 
+            Died?.Invoke();
             Destroy(gameObject);
         }
 

@@ -127,12 +127,14 @@ public class TowerPlacement : MonoBehaviour
         return canPlaceTower(selectedTileForPlacement);
     }
     // function: confirmPlacement
-    // purpose: Marks the selected tile as occupied after a tower is created.
-    public void confirmPlacement()
+    // purpose: Occupies the selected tile until the new tower dies.
+    public void confirmPlacement(TowerBaseManager tower)
     {
         if (selectedTileForPlacement != null)
         {
-            occupiedTiles.Add(selectedTileForPlacement);
+            WorldTiles tile = selectedTileForPlacement;
+            occupiedTiles.Add(tile);
+            tower.Died += () => occupiedTiles.Remove(tile);
             selectedTileForPlacement = null;
         }
     }
