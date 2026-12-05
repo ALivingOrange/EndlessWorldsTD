@@ -19,6 +19,10 @@ public class EnemyHealth : MonoBehaviour
 
     [SerializeField] private float curHealth = 15;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip hitSound;
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 1f;
+
     private EnemyData enemyData;
     private bool isDead;
     private SpriteRenderer sprite;
@@ -80,6 +84,20 @@ public class EnemyHealth : MonoBehaviour
     {
         if (isDead) return; // double-death chicanery prevention
                             // (e.g. double drops if killed twice in one frame)
+
+        if (damage > 0f && hitSound != null)
+        {
+            GameObject audioObject = new GameObject("EnemyHitSound");
+
+            AudioSource audioSource = audioObject.AddComponent<AudioSource>();
+
+            audioSource.clip = hitSound;
+            audioSource.volume = hitVolume;
+            audioSource.spatialBlend = 0f;
+            audioSource.Play();
+
+            Destroy(audioObject, hitSound.length);
+        }
 
         curHealth -= damage;
 
