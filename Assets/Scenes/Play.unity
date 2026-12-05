@@ -5517,7 +5517,7 @@ MonoBehaviour:
   baseMaxAlive: 10
   capPerSecond: 0.1
   bossData: {fileID: 11400000, guid: ae888181fcac47efae2e6d7d073b94f7, type: 2}
-  bossAt: 60
+  bossAt: 1
   bossSlowdown: 3
   arrowScale: 2
   arrowSortingOrder: 4
@@ -8859,7 +8859,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 29.375
+  orthographic size: 5.7083335
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

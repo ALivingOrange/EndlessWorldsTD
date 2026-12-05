@@ -19,7 +19,31 @@ MonoBehaviour:
   itemDrop: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
   itemDropCount: 5
   partDrop: {fileID: 0}
-  sprite: {fileID: -1669070668, guid: 73b7d7aa779f806bd93bed3dd2bc6401, type: 3}
+  sprite: {fileID: 4315225494862865599, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
+  walk:
+    frames:
+    - {fileID: 4315225494862865599, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
+    - {fileID: -5296069755627470591, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
+    - {fileID: 7896362099863074403, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
+    - {fileID: 8826541861375064967, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
+    durations:
+    - 0.2
+    - 0.2
+    - 0.20000002
+    - 0.19999999
+    loop: 1
+  idle:
+    frames:
+    - {fileID: -5905639330146372383, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
+    durations:
+    - 0.2
+    loop: 1
+  attack:
+    frames:
+    - {fileID: -2064725641091491345, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
+    durations:
+    - 0.2
+    loop: 1
   attackRange: 5
   attackDamage: 2
   attackCooldown: 1.5
