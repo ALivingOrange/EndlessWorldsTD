@@ -21,6 +21,8 @@ public class TowerPlacement : MonoBehaviour
     [SerializeField] private WorldGeneration worldGeneration;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private GameObject towerPlacementPanel;
+
+    // occupiedTiles marks tiles taken up by towers or the player base
     private HashSet<WorldTiles> occupiedTiles = new HashSet<WorldTiles>();
     private WorldTiles selectedTileForPlacement;
     // function: Update
@@ -89,18 +91,23 @@ public class TowerPlacement : MonoBehaviour
     // purpose: Checks whether a selected tile allows tower placement.
     private bool canPlaceTower(WorldTiles tile)
     {
-        if (tile == null)
+        if (tile == null) // can't place on nonexistent
         {
             return false;
         }
 
         if (tile.terrainType == TerrainType.Water ||
-            tile.terrainType == TerrainType.Cliff)
+            tile.terrainType == TerrainType.Cliff) // can't place on water or impassable
         {
             return false;
         }
 
-        if (occupiedTiles.Contains(tile))
+        if (tile.hasResource) // can't place on resource tiles
+        {
+            return false;
+        }
+
+        if (occupiedTiles.Contains(tile)) // can't place on occupied tiles
         {
             return false;
         }

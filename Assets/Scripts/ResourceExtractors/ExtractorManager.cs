@@ -1,18 +1,18 @@
 /***************************************************************
-*file: ExtractorPopupManager.cs
-*author: J. Johnson
+*file: ExtractorManager.cs
+*author: J. Johnson & Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: Endless Worlds TD
-*date last modified: 11/22/2026
+*date last modified: 12/05/2026
 *
-*purpose: Script that manages the popup that's going to be used for the creation of every extractor.
+*purpose: Manages resource node and extractor popup and instantiation.
 *
 ****************************************************************/
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class ExtractorPopupManager : MonoBehaviour
+public class ExtractorManager : MonoBehaviour
 {
     [Header("References")]
     public GameObject creationPrompt;
@@ -23,10 +23,66 @@ public class ExtractorPopupManager : MonoBehaviour
     public GameObject oreExtractor;
     public GameObject woodExtractor;
 
+    [Header("Node Spawning")]
+    [SerializeField] private WorldGeneration worldGeneration;
+    public GameObject oreNode;
+    public GameObject woodNode;
+
     private GameObject target;
     private string targetName;
 
-    public static ExtractorPopupManager Popup;
+    public static ExtractorManager Popup;
+
+    void Awake()
+    {
+        Popup = this;
+    }
+
+    void OnEnable()
+    {
+        if (worldGeneration == null)
+            return;
+        worldGeneration.Generated += SpawnNodes;
+        // Catch a world generated before we subscribed
+        if (worldGeneration.Tiles.Count > 0)
+            SpawnNodes();
+    }
+
+    void OnDisable()
+    {
+        if (worldGeneration != null)
+            worldGeneration.Generated -= SpawnNodes;
+    }
+
+    void OnDestroy()
+    {
+        if (Popup == this)
+            Popup = null;
+    }
+
+    // Spawns a random node on each resource tile
+    void SpawnNodes()
+    {
+        if (oreNode == null || woodNode == null)
+        {
+            Debug.LogError("ExtractorPopupManager is missing node prefabs.");
+            return;
+        }
+        int spawned = 0;
+        foreach (WorldTiles tile in worldGeneration.Tiles)
+        {
+            if (!tile.hasResource)
+                continue;
+            GameObject prefab = Random.value < 0.5f ? oreNode : woodNode;
+            GameObject node = Instantiate(prefab, tile.position, Quaternion.identity, worldGeneration.transform);
+            node.name = prefab.name; // BuildExtractor matches on name prefix
+            ClickBehavior click = node.GetComponent<ClickBehavior>();
+            if (click != null)
+                click.popupManager = this;
+            spawned++;
+        }
+        Debug.Log("Spawned resource nodes: " + spawned);
+    }
 
     void Start()
     {

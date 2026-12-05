@@ -19,6 +19,9 @@ public class RescourceGeneration : MonoBehaviour
     [SerializeField] private ResourceInventory inventory;
     void Start()
     {
+        // grab the persistent inventory
+        if (inventory == null && GameManager.Instance != null)
+            inventory = GameManager.Instance.resInventory;
         if (inventory == null || type == null || rate <= 0f)
         {
             Debug.LogError("Resource extractor is missing setup.");

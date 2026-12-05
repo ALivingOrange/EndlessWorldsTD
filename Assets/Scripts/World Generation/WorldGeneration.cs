@@ -74,7 +74,7 @@ public class WorldGeneration : MonoBehaviour
                 Generated?.Invoke();
                 return true;
             }
-            //The map sucked, so it will generate another map
+            //The map sucked (CheckMap returned false), so it will generate another map
             Debug.Log("Map has too many unreachable areas. Generating a new map.");
         }
         //All 10 generated maps suck 
@@ -290,7 +290,7 @@ public class WorldGeneration : MonoBehaviour
         int resourcesPlaced = 0;
         List<WorldTiles> possibleTiles = new List<WorldTiles>();
         foreach(WorldTiles tile in tiles){
-            if(tile.walkable){
+            if(tile.walkable && !tile.isWater){ // don't want resource points on impassable or wet tiles
                 possibleTiles.Add(tile);
             }
         }
