@@ -132,11 +132,12 @@ public class EnemySpawner : MonoBehaviour
     }
 
     // function: ActiveMusic
-    // purpose: Returns MusicPlayer, unless game is over in which case it returns null
+    // purpose: Returns MusicPlayer, or null on game over / main menu
     private MusicPlayer ActiveMusic()
     {
         GameManager gm = GameManager.Instance;
-        if (gm == null || gm.CurrentState == GameState.GameOver) return null;
+        if (gm == null || gm.CurrentState == GameState.GameOver
+            || gm.CurrentState == GameState.MainMenu) return null; // spawner can still tick before scene unloads
         return gm.Music;
     }
 
