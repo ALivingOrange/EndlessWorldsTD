@@ -3,7 +3,7 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 12/01/2026
+*date last modified: 12/04/2026
 *
 *purpose: ScriptableObject definition for enemies. Everything
 *         that makes an enemy unique should be defined here such
@@ -22,7 +22,12 @@ public class EnemyData : ScriptableObject
     public Resource itemDrop;
     public int itemDropCount;
     public TowerPartData partDrop; // always only one probably
-    public Sprite sprite;
+    public Sprite sprite; // static fallback + collider size
+
+    [Header("Animation (optional)")]
+    public SpriteAnim walk;
+    public SpriteAnim idle;   // empty = hold first walk frame
+    public SpriteAnim attack; // plays once per attack
 
     [Header("Attack")]
     public float attackRange;

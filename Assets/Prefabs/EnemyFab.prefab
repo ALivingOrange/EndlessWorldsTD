@@ -16,7 +16,8 @@ GameObject:
   - component: {fileID: 2265973784288445203}
   - component: {fileID: 8995552330491382453}
   - component: {fileID: -1333706869774622914}
-  m_Layer: 0
+  - component: {fileID: 4718203946617240195}
+  m_Layer: 13
   m_Name: EnemyFab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +95,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1346235678876538516}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -210,3 +211,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27a21465ea1d67d0dad7c9a4e85e694a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+--- !u!114 &4718203946617240195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346235678876538516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b146fd32912a4c52abadd0e187670513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimator

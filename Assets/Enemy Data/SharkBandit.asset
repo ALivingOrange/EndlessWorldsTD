@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d52e39c831c1cf69aac1c26871d2ae5f, type: 3}
+  m_Name: SharkBandit
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  name: 
+  health: 20
+  swims: 1
+  speed: 6
+  itemDrop: {fileID: 11400000, guid: ad78719501ca2e37e8d0032c515114b8, type: 2}
+  itemDropCount: 12
+  partDrop: {fileID: 0}
+  sprite: {fileID: -2365136478162593557, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+  walk:
+    frames:
+    - {fileID: -2365136478162593557, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+    - {fileID: -1318246725060397973, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+    - {fileID: 7912308709508556032, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+    - {fileID: 8353252362974493529, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+    durations:
+    - 0.2
+    - 0.20000003
+    - 0.19999999
+    - 0.19999999
+    loop: 1
+  idle:
+    frames:
+    - {fileID: -2477957631423783546, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+    durations:
+    - 0.2
+    loop: 1
+  attack:
+    frames:
+    - {fileID: -6097974486996860544, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+    - {fileID: 5280504681547246763, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+    - {fileID: 691699616321874001, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+    - {fileID: -7158557924921917886, guid: 0decaff72520e3c99b6e3433178eb6c3, type: 3}
+    durations:
+    - 0.20000005
+    - 0.099999905
+    - 0.20000005
+    - 0.19999999
+    loop: 1
+  attackRange: 3
+  attackDamage: 8
+  attackCooldown: 5
+  projectile: {fileID: 4327226236091783472, guid: 263fc6eb500d05d30b01e43e5d6b3faf, type: 3}

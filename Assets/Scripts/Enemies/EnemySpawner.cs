@@ -3,7 +3,7 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 12/02/2026
+*date last modified: 12/04/2026
 *
 *purpose: Manages enemy spawns with a ramping rate and cap. Spawns a boss
 *         once ramped up, slows while it lives, resets on its death and
@@ -136,6 +136,7 @@ public class EnemySpawner : MonoBehaviour
         // EnemyHealth needs to be returned for Boss HP tracking so it's put in a variable
         EnemyHealth health = enemy.GetComponent<EnemyHealth>();
         health.Initialize(data);
+        enemy.GetComponent<EnemyAnimator>().Initialize(data); // after health sets static sprite
         return health;
     }
 

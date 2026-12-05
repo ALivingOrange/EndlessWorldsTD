@@ -1,6 +1,6 @@
 /***************************************************************
 *file: EnemyElementalEffects.cs
-*author: G. Valdiviez
+*author: G. Valdiviez & Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: Final Program
 *date last modified: 11/21/2026
@@ -24,6 +24,7 @@ public class EnemyElementalEffects : MonoBehaviour
     private float burnTickTimer;
     private float burnDamagePerTick;
     private EnemyHealth enemyHealth;
+    private SpriteRenderer sprite;
 
     // function: Start
     // Purpose: Called on the frame when this script is enabled.
@@ -31,6 +32,7 @@ public class EnemyElementalEffects : MonoBehaviour
     void Start()
     {
         enemyHealth = GetComponent<EnemyHealth>();
+        sprite = GetComponent<SpriteRenderer>();
     }
 
     // function: Update
@@ -42,11 +44,13 @@ public class EnemyElementalEffects : MonoBehaviour
         if (IsFrozen)
         {
             freezeTimer -= Time.deltaTime;
+            sprite.color = Color.blue; // tint of visual indication
 
             if (freezeTimer <= 0f)
             {
                 IsFrozen = false;
                 freezeTimer = 0f;
+                sprite.color = Color.white; // white = no tint
             }
         }
 
@@ -55,6 +59,7 @@ public class EnemyElementalEffects : MonoBehaviour
         {
             burnTimer -= Time.deltaTime;
             burnTickTimer -= Time.deltaTime;
+            sprite.color = Color.orange; // overrides frozen tint
 
             if(burnTickTimer <= 0f)
             {
@@ -70,6 +75,11 @@ public class EnemyElementalEffects : MonoBehaviour
             {
                 IsBurning = false;
                 burnTimer = 0f;
+                if(IsFrozen)
+                {
+                    sprite.color = Color.blue;
+                }
+                else sprite.color = Color.white; // white = no tint
             }
         }
     }

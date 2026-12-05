@@ -3,7 +3,7 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 12/02/2026
+*date last modified: 12/04/2026
 *
 *purpose: Control enemy attacks
 *
@@ -15,6 +15,8 @@ public class EnemyAttack : MonoBehaviour
     private EnemyData enemyData;
     private IEnemyTarget target;
     private float cooldown;
+    private EnemyElementalEffects effects;
+    private EnemyAnimator anim;
 
     public bool HasTarget => IsValid(target);
 
@@ -23,9 +25,12 @@ public class EnemyAttack : MonoBehaviour
 
     // function: Start
     // purpose: Starts the update target loop less frequently than every frame
+    //          and get effects
     void Start()
     {
         InvokeRepeating(nameof(UpdateTarget), 0.0f, 0.2f);
+        effects = GetComponent<EnemyElementalEffects>();
+        anim = GetComponent<EnemyAnimator>();
     }
 
     // function: UpdateTarget
@@ -47,9 +52,10 @@ public class EnemyAttack : MonoBehaviour
     // purpose: Called every frame when the script is active. Here it manages cooldown
     void Update()
     {
-        cooldown -= Time.deltaTime;
+        if(!effects.IsFrozen) cooldown -= Time.deltaTime;
         if (!HasTarget || cooldown > 0f) return;
         cooldown = enemyData.attackCooldown;
+        if (anim != null) anim.PlayAttack();
         if (enemyData.projectile == null) target.TakeDamage(enemyData.attackDamage);
         else FireProjectile();
     }
