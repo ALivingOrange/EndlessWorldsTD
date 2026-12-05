@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "DefaultControl",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "c24c1dec-584a-4c62-958d-4912ed72371a",
+            "actions": [
+                {
+                    "name": "MouseScrollY",
+                    "type": "PassThrough",
+                    "id": "6038923e-e8c4-48a4-accb-5258ca893208",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "1628a97f-36af-4b45-8e26-cbf912e99d75",
+                    "path": "<Mouse>/scroll/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MouseScrollY",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
