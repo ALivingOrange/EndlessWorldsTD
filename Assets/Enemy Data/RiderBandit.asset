@@ -16,11 +16,41 @@ MonoBehaviour:
   health: 10
   swims: 0
   speed: 9
-  itemDrop: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
+  itemDrop: {fileID: 11400000, guid: ad78719501ca2e37e8d0032c515114b8, type: 2}
   itemDropCount: 6
   partDrop: {fileID: 0}
-  sprite: {fileID: 21300000, guid: e0bec796beb8b9773a181f35980da552, type: 3}
-  attackRange: 1
+  sprite: {fileID: -8366794754546096233, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+  walk:
+    frames:
+    - {fileID: -8366794754546096233, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+    - {fileID: 7938201489785680979, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+    - {fileID: -2185022656200218040, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+    - {fileID: 6838160602409872335, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+    durations:
+    - 0.2
+    - 0.20000003
+    - 0.19999999
+    - 0.19999999
+    loop: 1
+  idle:
+    frames:
+    - {fileID: 240847633725571105, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+    durations:
+    - 0.2
+    loop: 1
+  attack:
+    frames:
+    - {fileID: -4819852909533862474, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+    - {fileID: -8682532898646715730, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+    - {fileID: 4963291493596109981, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+    - {fileID: -7179754147260719066, guid: 3764adb1da166166280721b90c3b29db, type: 3}
+    durations:
+    - 0.20000005
+    - 0.099999905
+    - 0.20000005
+    - 0.19999999
+    loop: 1
+  attackRange: 3
   attackDamage: 1
   attackCooldown: 0.8
   projectile: {fileID: 4327226236091783472, guid: 263fc6eb500d05d30b01e43e5d6b3faf, type: 3}

@@ -1,5 +1,5 @@
 /***************************************************************
-*file: CameraZoomer.cs
+*file: CameraZoom.cs
 *author: (FILL THIS IN!)
 *class: CS 4700 – Game Development
 *assignment: program 4
@@ -8,28 +8,28 @@
 *purpose: (FILL THIS IN!)
 *
 ****************************************************************/
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Camera))]
-public class CameraZoom2D : MonoBehaviour
+public class CameraZoom : MonoBehaviour
 {
-    DefaultControl defaultControl;
+    private ZoomInput defaultControl;
     private float mouseScrollY;
+
     private Camera camera;
     private float zoomTarget;
-
     [SerializeField]
-    private float multiplier = 2f, minZoom = 1f, maxZoom = 10f, smoothTime = .1f;
+    private float multiplier = 2f, minZoom = 1f, maxZoom = 10f, smoothTime = .1f; // multiplier is zoom speed, min zoom is how close it can get, max is how far, smoothTime smooths the transition between zooms
     private float velocity = 0f;
 
     private void Awake()
     {
-        camera = GetComponent<Camera>();
-
-        defaultControl = new DefaultControl();
-
+        defaultControl = new ZoomInput();
         defaultControl.Player.MouseScrollY.performed += x => mouseScrollY = x.ReadValue<float>();
+
+        camera = GetComponent<Camera>();
+        zoomTarget = camera.orthographicSize;
     }
 
     private void Update()
@@ -39,14 +39,13 @@ public class CameraZoom2D : MonoBehaviour
         camera.orthographicSize = Mathf.SmoothDamp(camera.orthographicSize, zoomTarget, ref velocity, smoothTime);
 
         /*
-        if (mouseScrollY < 0)
-        {
-            Debug.Log("Scrolled Down");
-        }
-
         if (mouseScrollY > 0)
         {
-            Debug.Log("Scrolled Up");
+            Debug.Log("Up");
+        }
+        if (mouseScrollY < 0)
+        {
+            Debug.Log("Down");
         }
         */
     }
@@ -61,4 +60,3 @@ public class CameraZoom2D : MonoBehaviour
         defaultControl.Disable();
     }
 }
-

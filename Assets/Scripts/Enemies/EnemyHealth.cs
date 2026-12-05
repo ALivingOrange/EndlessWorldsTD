@@ -21,6 +21,7 @@ public class EnemyHealth : MonoBehaviour
 
     private EnemyData enemyData;
     private bool isDead;
+    private SpriteRenderer sprite;
 
 
     // Every enemy currently alive in the scene. Readonly public access
@@ -37,6 +38,7 @@ public class EnemyHealth : MonoBehaviour
     {
         this.enemyData = enemyData;
         this.curHealth = enemyData.health;
+        sprite = GetComponent<SpriteRenderer>();
         ApplySprite();
     }
 
@@ -44,11 +46,7 @@ public class EnemyHealth : MonoBehaviour
     // purpose: Sets sprite from data and fits collider to it
     private void ApplySprite()
     {
-        if (enemyData.sprite == null) return;
-
-        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-        if (spriteRenderer == null) return;
-        spriteRenderer.sprite = enemyData.sprite;
+        sprite.sprite = enemyData.sprite;
 
         CircleCollider2D circle = GetComponent<CircleCollider2D>();
         if (circle != null)
@@ -84,6 +82,11 @@ public class EnemyHealth : MonoBehaviour
                             // (e.g. double drops if killed twice in one frame)
 
         curHealth -= damage;
+
+        // damage flash
+        sprite.color = Color.gray;
+        Invoke(nameof(Untint), 0.05f);
+
         if (curHealth <= 0)
         {
             isDead = true;
@@ -93,4 +96,7 @@ public class EnemyHealth : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    // Untint removes the tint from the damage flash.
+    void Untint() {sprite.color = Color.white;}
 }

@@ -93,6 +93,122 @@ public class TowerFactory : MonoBehaviour
         tower.ConfirmPlacement();
     }
 
+
+    // function: CreateTowerBase
+    // purpose: Creates the base of a tower without
+    //          attaching a core or head.
+    public TowerBaseManager CreateTowerBase(
+        TowerBaseData baseData,
+        Vector3 spawnPosition)
+    {
+        if (baseData == null || baseData.basePrefab == null)
+        {
+            return null;
+        }
+
+        GameObject baseObject = Instantiate(
+            baseData.basePrefab,
+            spawnPosition,
+            Quaternion.identity
+        );
+
+        TowerBaseManager baseManager =
+            baseObject.GetComponent<TowerBaseManager>();
+
+        if (baseManager == null)
+        {
+            Destroy(baseObject);
+            return null;
+        }
+
+        baseManager.baseData = baseData;
+
+        // Keep the unfinished tower inactive.
+        BeginTowerOrientation(baseManager);
+
+        return baseManager;
+    }
+
+    // function: AttachTowerCore
+    // purpose: Attaches a crafted core to an existing
+    //          tower base during construction.
+    public bool AttachTowerCore(
+        TowerBaseManager tower,
+        TowerCoreData coreData)
+    {
+        if (tower == null ||
+            coreData == null ||
+            coreData.corePrefab == null ||
+            tower.attachedCore != null)
+        {
+            return false;
+        }
+
+        GameObject coreObject =
+            Instantiate(coreData.corePrefab);
+
+        TowerCoreManager coreManager =
+            coreObject.GetComponent<TowerCoreManager>();
+
+        if (coreManager == null)
+        {
+            Destroy(coreObject);
+            return false;
+        }
+
+        coreManager.coreData = coreData;
+
+        tower.AttachCore(coreManager);
+
+        if (tower.attachedCore != coreManager)
+        {
+            Destroy(coreObject);
+            return false;
+        }
+
+        return true;
+    }
+
+    // function: AttachTowerHead
+    // purpose: Attaches a crafted head to an existing
+    //          tower base during construction.
+    public bool AttachTowerHead(
+        TowerBaseManager tower,
+        TowerHeadData headData)
+    {
+        if (tower == null ||
+            headData == null ||
+            headData.headPrefab == null ||
+            tower.attachedHead != null)
+        {
+            return false;
+        }
+
+        GameObject headObject =
+            Instantiate(headData.headPrefab);
+
+        TowerHeadManager headManager =
+            headObject.GetComponent<TowerHeadManager>();
+
+        if (headManager == null)
+        {
+            Destroy(headObject);
+            return false;
+        }
+
+        headManager.headData = headData;
+
+        tower.AttachHead(headManager);
+
+        if (tower.attachedHead != headManager)
+        {
+            Destroy(headObject);
+            return false;
+        }
+
+        return true;
+    }
+
     // function: Start
     // purpose: Spawns a test tower only when testing is enabled.
     void Start()

@@ -19,7 +19,39 @@ MonoBehaviour:
   itemDrop: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
   itemDropCount: 100
   partDrop: {fileID: 0}
-  sprite: {fileID: 21300000, guid: 9b0655cee546bd5c1b2c95ae2d61b6e2, type: 3}
+  sprite: {fileID: -7531506814852793774, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+  walk:
+    frames:
+    - {fileID: -7531506814852793774, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    - {fileID: -2571379672666860344, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    - {fileID: -4637685565976608801, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    - {fileID: 7178368556340589466, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    - {fileID: -5108779028135318440, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    - {fileID: 2016997105445968865, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    durations:
+    - 0.2
+    - 0.2
+    - 0.20000002
+    - 0.19999999
+    - 0.19999999
+    - 0.20000005
+    loop: 1
+  idle:
+    frames:
+    - {fileID: -860777573561811304, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    durations:
+    - 0.2
+    loop: 1
+  attack:
+    frames:
+    - {fileID: -229510336949417788, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    - {fileID: -7386614472911733296, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    - {fileID: -8827799126475380809, guid: 2856fc0d035181db98caf900696c290b, type: 3}
+    durations:
+    - 0.20000005
+    - 0.100000024
+    - 0.1
+    loop: 1
   attackRange: 6
   attackDamage: 15
   attackCooldown: 3
