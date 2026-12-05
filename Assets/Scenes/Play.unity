@@ -10193,7 +10193,11 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
+<<<<<<< HEAD
   orthographic size: 7.65625
+=======
+  orthographic size: 12.0625
+>>>>>>> eab44aea408c765175562e488d0aa094cbdf4734
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -10306,6 +10310,7 @@ MonoBehaviour:
   m_CropFrameX: 0
   m_CropFrameY: 0
   m_StretchFill: 0
+<<<<<<< HEAD
 --- !u!114 &1566844191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10322,6 +10327,8 @@ MonoBehaviour:
   minZoom: 10
   maxZoom: 50
   smoothTime: 0.1
+=======
+>>>>>>> eab44aea408c765175562e488d0aa094cbdf4734
 --- !u!1 &1571710796
 GameObject:
   m_ObjectHideFlags: 0
