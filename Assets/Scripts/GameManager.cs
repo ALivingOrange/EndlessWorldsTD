@@ -26,6 +26,7 @@ public enum GameState
 
 
 [RequireComponent(typeof(ResourceInventory))]
+[RequireComponent(typeof(AudioSource))]
 public class GameManager : MonoBehaviour
 {
 
@@ -55,7 +56,15 @@ public class GameManager : MonoBehaviour
     // purpose: Tracks the delayed Game Over coroutine to stop it when changing scenes
     private Coroutine gameOverCoroutine;
 
+    // variable: musicSource
+    // purpose: Plays music
+    private AudioSource musicSource;
 
+    // variables: {name}Music
+    // purpose: All tracks played in the game
+    [SerializeField] private AudioClip calmMusic;
+    [SerializeField] private AudioClip intenseMusic;
+    [SerializeField] private AudioClip bossMusic;
 
     // function: InitializeGameManager
     // purpose: Creates GameManager automatically when game starts, regardless of scene.
@@ -87,6 +96,13 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         resInventory = GetComponent<ResourceInventory>();
+        musicSource = GetComponent<AudioSource>();
+        musicSource.loop = true;
+
+        // Manually set music clips from Resources
+        calmMusic = Resources.Load<AudioClip>("Music/heartfollowed");
+        intenseMusic = Resources.Load<AudioClip>("Music/heartpursued");
+        bossMusic = Resources.Load<AudioClip>("Music/heartattacked");
     }
 
 
@@ -150,6 +166,9 @@ public class GameManager : MonoBehaviour
 
         // Temporary until proper loading is implemented.
         ChangeState(GameState.Play);
+
+        musicSource.clip = calmMusic;
+        musicSource.Play();
     }
 
 
