@@ -79,11 +79,10 @@ this shared inventory directly as shown:
 
 ```mermaid
 flowchart LR
-    A[EnemyHealth] --> B[GameManager]
-    C[TowerCraftingUI] -->|Spend resources| B
-    D[ResourceUI] -->|Read inventory| B
-    E[PlayerBase] -->|Report health| B
-    B -->|State event| F[Game-over UI]
+    A[TowerCraftingUI] -->|Spend resources| B[GameManager]
+    C[ResourceUI] -->|Read inventory| B
+    D[PlayerBase] -->|Report health| B
+    B -->|State event| E[Game-over UI]
 ```
 
 `ResourceInventory` stores the resource quantities as well as supporting adding, reading, spending, 
