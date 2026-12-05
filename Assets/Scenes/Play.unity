@@ -6510,7 +6510,7 @@ MonoBehaviour:
     unlockAt: 10
   baseInterval: 5
   rampRate: 0.02
-  baseMaxAlive: 10
+  baseMaxAlive: 100
   capPerSecond: 0.1
   bossData: {fileID: 11400000, guid: ae888181fcac47efae2e6d7d073b94f7, type: 2}
   bossAt: 60
