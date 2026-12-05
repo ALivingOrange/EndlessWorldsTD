@@ -57,7 +57,7 @@ public class GameManager : MonoBehaviour
     private Coroutine gameOverCoroutine;
 
     // variable: Music
-    // purpose: Plays music and WOULD play the boss alarm IF I HAD ONE
+    // purpose: Plays music and the boss alarm
     public MusicPlayer Music { get; private set; }
 
     // function: InitializeGameManager

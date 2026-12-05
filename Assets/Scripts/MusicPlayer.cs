@@ -20,7 +20,7 @@ public class MusicPlayer : MonoBehaviour
     [SerializeField] private float fadeTime = 1.25f;
     [SerializeField] private float alarmFadeTime = 0.3f; // music fade-out before boss alarm
 
-    private AudioClip calm, intense, boss, alarm;
+    private AudioClip calm, intense, boss;
 
     // two sources so one fades in while the other fades out
     private readonly AudioSource[] music = new AudioSource[2];
@@ -50,7 +50,6 @@ public class MusicPlayer : MonoBehaviour
         calm = Resources.Load<AudioClip>("Music/heartfollowed");
         intense = Resources.Load<AudioClip>("Music/heartpursued");
         boss = Resources.Load<AudioClip>("Music/heartattacked");
-        alarm = Resources.Load<AudioClip>("SFX/BossAlarm"); // TODO: put in boss alarm spimd
     }
 
     // function: Update
@@ -80,7 +79,7 @@ public class MusicPlayer : MonoBehaviour
 
     // function: PlayBossAlarm
     // purpose: Quick fade out, alarm, then boss music at full volume
-    public void PlayBossAlarm()
+    public void PlayBossAlarm(AudioClip alarm, float alarmVolume = 1f)
     {
         CancelAlarm();
         Mood = MusicMood.Boss;
@@ -90,8 +89,9 @@ public class MusicPlayer : MonoBehaviour
         target[0] = target[1] = 0f;
         rate = volume / alarmFadeTime;
         sfx.clip = alarm;
+        sfx.volume = alarmVolume;
         sfx.Play();
-        alarmRoutine = StartCoroutine(BossAfterAlarm());
+        alarmRoutine = StartCoroutine(BossAfterAlarm(alarm.length));
     }
 
     // function: Stop
@@ -110,9 +110,9 @@ public class MusicPlayer : MonoBehaviour
 
     // function: BossAfterAlarm
     // purpose: Starts boss music after the alarm is done
-    private IEnumerator BossAfterAlarm()
+    private IEnumerator BossAfterAlarm(float delay)
     {
-        yield return new WaitForSecondsRealtime(alarm.length);
+        yield return new WaitForSecondsRealtime(delay);
         alarmRoutine = null;
         Crossfade(boss, 0f);
     }

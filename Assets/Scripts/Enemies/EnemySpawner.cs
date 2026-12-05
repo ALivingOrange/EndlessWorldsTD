@@ -100,9 +100,8 @@ public class EnemySpawner : MonoBehaviour
         {
             boss = Spawn(bossData);
             bossActive = true;
-            PlayBossSpawnSound();
             MusicPlayer music = ActiveMusic();
-            if (music != null) music.PlayBossAlarm();
+            if (music != null) music.PlayBossAlarm(bossSpawnSound, bossSpawnVolume);
         }
 
         UpdateMusic();
@@ -113,23 +112,6 @@ public class EnemySpawner : MonoBehaviour
         timer = Interval;
         EnemyData pick = Pick();
         if (pick != null) Spawn(pick);
-    }
-
-    // function: PlayBossSpawnSound
-    // purpose: Plays the boss spawn sound in 2D
-    private void PlayBossSpawnSound()
-    {
-        if (bossSpawnSound == null) return;
-
-        GameObject audioObject = new GameObject("BossSpawnSound");
-        AudioSource audioSource = audioObject.AddComponent<AudioSource>();
-
-        audioSource.clip = bossSpawnSound;
-        audioSource.volume = bossSpawnVolume;
-        audioSource.spatialBlend = 0f;
-
-        audioSource.Play();
-        Destroy(audioObject, bossSpawnSound.length);
     }
 
     // function: UpdateMusic
