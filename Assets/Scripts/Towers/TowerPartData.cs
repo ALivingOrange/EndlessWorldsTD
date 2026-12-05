@@ -23,7 +23,10 @@ public abstract class TowerPartData : ScriptableObject
 
     [SerializeField]
     private ResourceCost[] craftingCosts;
+    [Header("Visual Information")]
 
+    [SerializeField]
+    private Sprite partIcon;
     // function: getDisplayName
     // purpose: Returns the player-facing tower part name.
     public string getDisplayName()
@@ -38,5 +41,11 @@ public abstract class TowerPartData : ScriptableObject
     public ResourceCost[] getCraftingCosts()
     {
         return craftingCosts;
+    }
+    // function: getPartIcon
+    // purpose: Returns the sprite used to display this tower part in the UI.
+    public Sprite getPartIcon()
+    {
+        return partIcon;
     }
 }

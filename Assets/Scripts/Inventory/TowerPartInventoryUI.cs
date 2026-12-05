@@ -71,7 +71,11 @@ public class TowerPartInventoryUI : MonoBehaviour
         {
             if (entry.Value > 0)
             {
-                createEntry(entry.Key.getDisplayName(), entry.Value);
+                createEntry(
+                    entry.Key.getDisplayName(),
+                    entry.Value,
+                    entry.Key.getPartIcon()
+                );
             }
         }
 
@@ -80,7 +84,11 @@ public class TowerPartInventoryUI : MonoBehaviour
         {
             if (entry.Value > 0)
             {
-                createEntry(entry.Key.getDisplayName(), entry.Value);
+                createEntry(
+                    entry.Key.getDisplayName(),
+                    entry.Value,
+                    entry.Key.getPartIcon()
+                );
             }
         }
 
@@ -89,18 +97,25 @@ public class TowerPartInventoryUI : MonoBehaviour
         {
             if (entry.Value > 0)
             {
-                createEntry(entry.Key.getDisplayName(), entry.Value);
+                createEntry(
+                    entry.Key.getDisplayName(),
+                    entry.Value,
+                    entry.Key.getPartIcon()
+                );
             }
         }
     }
 
     // function: createEntry
-    // purpose: Creates one tower part inventory entry.
-    private void createEntry(string partName, int quantity)
+    // purpose: Creates an inventory entry with its name, quantity, and sprite.
+    private void createEntry(
+        string partName,
+        int quantity,
+        Sprite partIcon)
     {
         TowerPartInventoryEntryUI newEntry =
             Instantiate(entryPrefab, content);
 
-        newEntry.setPart(partName, quantity);
+        newEntry.setPart(partName, quantity, partIcon);
     }
 }

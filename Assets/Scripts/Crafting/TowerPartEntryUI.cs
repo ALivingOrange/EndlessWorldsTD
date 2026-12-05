@@ -50,6 +50,7 @@ public class TowerPartEntryUI : MonoBehaviour
     private TowerHeadData headData;
 
     private string currentPartName;
+    [SerializeField] private Image partIcon;
     private PartType currentPartType;
     private bool isCrafting;
 
@@ -148,6 +149,12 @@ public class TowerPartEntryUI : MonoBehaviour
         if (partCost != null)
         {
             partCost.text = getCostText(data);
+        }
+        if (partIcon != null)
+        {
+            Sprite icon = data.getPartIcon();
+            partIcon.sprite = icon;
+            partIcon.enabled = icon != null;
         }
 
         updateOwnedCount();
