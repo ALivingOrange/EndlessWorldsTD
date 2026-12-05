@@ -96,4 +96,11 @@ public class ResourceInventory : MonoBehaviour
     {
         return resources;
     }
+
+    // function: clear
+    // purpose: Resets the inventory to contain nothing
+    public void clear()
+    {
+        resources.Clear();
+    }
 }

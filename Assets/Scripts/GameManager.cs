@@ -148,6 +148,7 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         CancelDelayedGameOver();
+        resInventory.clear();
 
         Time.timeScale = 1f;
         ChangeState(GameState.Loading);
@@ -165,6 +166,7 @@ public class GameManager : MonoBehaviour
     public void RestartGame()
     {
         CancelDelayedGameOver();
+        resInventory.clear();
 
         Time.timeScale = 1f;
         ChangeState(GameState.Loading);
