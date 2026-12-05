@@ -10142,6 +10142,7 @@ GameObject:
   - component: {fileID: 1566844188}
   - component: {fileID: 1566844190}
   - component: {fileID: 1566844189}
+  - component: {fileID: 1566844191}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -10192,7 +10193,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5.7083335
+  orthographic size: 7.65625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -10288,7 +10289,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1566844184}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
   m_Name: 
@@ -10305,6 +10306,22 @@ MonoBehaviour:
   m_CropFrameX: 0
   m_CropFrameY: 0
   m_StretchFill: 0
+--- !u!114 &1566844191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566844184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f9fce0b6e507a4f87af0f9497dc5a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  multiplier: 3
+  minZoom: 10
+  maxZoom: 50
+  smoothTime: 0.1
 --- !u!1 &1571710796
 GameObject:
   m_ObjectHideFlags: 0

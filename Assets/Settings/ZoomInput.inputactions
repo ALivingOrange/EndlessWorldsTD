@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "ZoomInput",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "6209f15d-cd75-479d-b12e-b721f3fe1160",
+            "actions": [
+                {
+                    "name": "MouseScrollY",
+                    "type": "PassThrough",
+                    "id": "21fe97ec-3ae7-4ad4-ad61-4ba7e5a82c63",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "06747d9a-b9ac-4553-a74c-e50338724bb1",
+                    "path": "<Mouse>/scroll/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MouseScrollY",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
