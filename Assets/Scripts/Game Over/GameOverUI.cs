@@ -16,20 +16,12 @@ using UnityEngine.SceneManagement;
 public class GameOverUI : MonoBehaviour
 {
     // function: retryGame
-    // purpose: Restarts the currently active gameplay scene.
-    public void retryGame()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
+    // purpose: Tells the game manager to restart the gameplay scene.
+    public void retryGame() { GameManager.Instance.RestartGame(); }
 
     // function: returnToMainMenu
-    // purpose: Loads the main menu scene.
-    public void returnToMainMenu()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenuScene");
-    }
+    // purpose: Tells the game manager to load the main menu scene.
+    public void returnToMainMenu() { GameManager.Instance.LoadMainMenu(); }
 
     // function: Start
     // purpose: Connects the Game Over UI to the GameManager.
