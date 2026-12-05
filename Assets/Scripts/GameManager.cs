@@ -3,7 +3,7 @@
 *author: Octavio Munoz
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 11/20/2026
+*date last modified: 12/04/2026
 *
 *purpose: Coordinator responsible for tracking shared states and values that many other scripts rely on. 
 *         Always loaded regardless of active scenes (in its own persistent scene)
@@ -26,7 +26,7 @@ public enum GameState
 
 
 [RequireComponent(typeof(ResourceInventory))]
-[RequireComponent(typeof(AudioSource))]
+[RequireComponent(typeof(MusicPlayer))]
 public class GameManager : MonoBehaviour
 {
 
@@ -56,15 +56,9 @@ public class GameManager : MonoBehaviour
     // purpose: Tracks the delayed Game Over coroutine to stop it when changing scenes
     private Coroutine gameOverCoroutine;
 
-    // variable: musicSource
-    // purpose: Plays music
-    private AudioSource musicSource;
-
-    // variables: {name}Music
-    // purpose: All tracks played in the game
-    [SerializeField] private AudioClip calmMusic;
-    [SerializeField] private AudioClip intenseMusic;
-    [SerializeField] private AudioClip bossMusic;
+    // variable: Music
+    // purpose: Plays music and WOULD play the boss alarm IF I HAD ONE
+    public MusicPlayer Music { get; private set; }
 
     // function: InitializeGameManager
     // purpose: Creates GameManager automatically when game starts, regardless of scene.
@@ -96,13 +90,7 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         resInventory = GetComponent<ResourceInventory>();
-        musicSource = GetComponent<AudioSource>();
-        musicSource.loop = true;
-
-        // Manually set music clips from Resources
-        calmMusic = Resources.Load<AudioClip>("Music/heartfollowed");
-        intenseMusic = Resources.Load<AudioClip>("Music/heartpursued");
-        bossMusic = Resources.Load<AudioClip>("Music/heartattacked");
+        Music = GetComponent<MusicPlayer>();
     }
 
 
@@ -148,6 +136,7 @@ public class GameManager : MonoBehaviour
         CancelDelayedGameOver();
 
         Time.timeScale = 1f;
+        Music.Stop();
         ChangeState(GameState.MainMenu);
         SceneManager.LoadScene("MainMenuScene");
     }
@@ -166,9 +155,7 @@ public class GameManager : MonoBehaviour
 
         // Temporary until proper loading is implemented.
         ChangeState(GameState.Play);
-
-        musicSource.clip = calmMusic;
-        musicSource.Play();
+        Music.Stop(); // spawner picks the mood
     }
 
 
@@ -186,6 +173,7 @@ public class GameManager : MonoBehaviour
 
         // Temporary until proper loading is implemented.
         ChangeState(GameState.Play);
+        Music.Stop(); // spawner picks the mood
     }
 
 
@@ -236,6 +224,7 @@ public class GameManager : MonoBehaviour
             return;
 
         Time.timeScale = 1f;
+        Music.Stop(); // cut for game over sound (again, IF I HAD ONE!!)
         ChangeState(GameState.GameOver);
 
         gameOverCoroutine = StartCoroutine(DelayedGameOver());

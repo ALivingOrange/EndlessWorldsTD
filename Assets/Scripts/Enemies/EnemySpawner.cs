@@ -9,6 +9,9 @@
 *         once ramped up, slows while it lives, resets on its death and
 *         opens a new spawn point. Shows an arrow on each spawn point.
 *
+*         Also picks the music mood (calm / intense / boss)
+*         since those are determined by active enemies.
+*
 ****************************************************************/
 using System;
 using System.Collections.Generic;
@@ -41,6 +44,11 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float bossAt = 90f; // ramp seconds
     [SerializeField] private float bossSlowdown = 3f; // interval multiplier while boss lives
 
+    [Header("Music")]
+    [SerializeField] private float intenseOnFill = 0.5f; // alive:spawn cap ratio for intense music
+    [SerializeField] private float intenseOffFill = 0.3f; // below this, intense starts winding down
+    [SerializeField] private float intenseHold = 10f; // min seconds intense stays after last trigger
+
     [Header("Indicators")]
     [SerializeField] private int arrowScale = 2; // whole numbers keep pixels crisp
     [SerializeField] private int arrowSortingOrder = 4; // under enemies (5)
@@ -49,6 +57,7 @@ public class EnemySpawner : MonoBehaviour
     private float timer;
     private bool bossActive;
     private EnemyHealth boss;
+    private float intenseUntil;
     private readonly List<SpawnIndicator> indicators = new List<SpawnIndicator>();
 
     private float Interval => baseInterval / (1f + ramp * rampRate) * (bossActive ? bossSlowdown : 1f);
@@ -89,7 +98,11 @@ public class EnemySpawner : MonoBehaviour
         {
             boss = Spawn(bossData);
             bossActive = true;
+            MusicPlayer music = ActiveMusic();
+            if (music != null) music.PlayBossAlarm();
         }
+
+        UpdateMusic();
 
         timer -= Time.deltaTime;
         if (timer > 0f || EnemyHealth.Active.Count >= MaxAlive) return;
@@ -97,6 +110,32 @@ public class EnemySpawner : MonoBehaviour
         timer = Interval;
         EnemyData pick = Pick();
         if (pick != null) Spawn(pick);
+    }
+
+    // function: UpdateMusic
+    // purpose: Boss while boss lives, otherwise determines whether it should be intense or calm
+    private void UpdateMusic()
+    {
+        MusicPlayer music = ActiveMusic();
+        if (music == null) return;
+
+        bool intense = music.Mood == MusicMood.Intense;
+        float fill = EnemyHealth.Active.Count / (float)MaxAlive;
+        bool trigger = fill >= intenseOnFill || (intense && fill > intenseOffFill);
+
+        if (trigger) intenseUntil = Time.time + intenseHold;
+
+        if (bossActive) music.SetMood(MusicMood.Boss);
+        else music.SetMood(Time.time < intenseUntil ? MusicMood.Intense : MusicMood.Calm);
+    }
+
+    // function: ActiveMusic
+    // purpose: Returns MusicPlayer, unless game is over in which case it returns null
+    private MusicPlayer ActiveMusic()
+    {
+        GameManager gm = GameManager.Instance;
+        if (gm == null || gm.CurrentState == GameState.GameOver) return null;
+        return gm.Music;
     }
 
     // function: Pick
