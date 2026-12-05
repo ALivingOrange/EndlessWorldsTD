@@ -43,6 +43,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private EnemyData bossData;
     [SerializeField] private float bossAt = 90f; // ramp seconds
     [SerializeField] private float bossSlowdown = 3f; // interval multiplier while boss lives
+    [SerializeField] private AudioClip bossSpawnSound;
+    [SerializeField, Range(0f, 1f)] private float bossSpawnVolume = 1f;
 
     [Header("Music")]
     [SerializeField] private float intenseOnFill = 0.5f; // alive:spawn cap ratio for intense music
@@ -98,6 +100,7 @@ public class EnemySpawner : MonoBehaviour
         {
             boss = Spawn(bossData);
             bossActive = true;
+            PlayBossSpawnSound();
             MusicPlayer music = ActiveMusic();
             if (music != null) music.PlayBossAlarm();
         }
@@ -110,6 +113,23 @@ public class EnemySpawner : MonoBehaviour
         timer = Interval;
         EnemyData pick = Pick();
         if (pick != null) Spawn(pick);
+    }
+
+    // function: PlayBossSpawnSound
+    // purpose: Plays the boss spawn sound in 2D
+    private void PlayBossSpawnSound()
+    {
+        if (bossSpawnSound == null) return;
+
+        GameObject audioObject = new GameObject("BossSpawnSound");
+        AudioSource audioSource = audioObject.AddComponent<AudioSource>();
+
+        audioSource.clip = bossSpawnSound;
+        audioSource.volume = bossSpawnVolume;
+        audioSource.spatialBlend = 0f;
+
+        audioSource.Play();
+        Destroy(audioObject, bossSpawnSound.length);
     }
 
     // function: UpdateMusic

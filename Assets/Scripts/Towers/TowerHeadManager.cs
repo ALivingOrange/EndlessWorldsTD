@@ -30,6 +30,10 @@ public class TowerHeadManager : MonoBehaviour
     public Transform firePoint;
     private Quaternion defaultRotation;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip attackSound;
+    [SerializeField, Range(0f, 1f)] private float attackVolume = .7f;
+
     [Header("Unity Setup Fields")]
     public Transform partToRotate;
     public Transform Target { get; private set; }
@@ -111,6 +115,24 @@ public class TowerHeadManager : MonoBehaviour
         return angleDifference <= 5f;
     }
 
+    // Function: PlayAttackSound
+    // Purpose: Plays the tower firing sound.
+    void PlayAttackSound()
+    {
+        if (attackSound == null) return;
+
+        GameObject audioObject = new GameObject("TowerAttackSound");
+
+        AudioSource audioSource = audioObject.AddComponent<AudioSource>();
+
+        audioSource.clip = attackSound;
+        audioSource.volume = attackVolume;
+        audioSource.spatialBlend = 0f;
+        audioSource.Play();
+
+        Destroy(audioObject, attackSound.length);
+    }
+
     // function: Shoot
     // Purpose: Conjures a projectilePrefab. Doing so will call the projectile's separate file to see how to track it.
     //          The projectile will take the transform parameter as the target, and deal the float parameter's worth of damage to it.
@@ -126,6 +148,8 @@ public class TowerHeadManager : MonoBehaviour
         {
             return;
         }
+
+        PlayAttackSound();
 
         int projectileCount = headData.numOfProjectiles;
 

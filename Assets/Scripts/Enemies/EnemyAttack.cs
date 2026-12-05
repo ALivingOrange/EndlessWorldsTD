@@ -18,6 +18,10 @@ public class EnemyAttack : MonoBehaviour
     private EnemyElementalEffects effects;
     private EnemyAnimator anim;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip attackSound;
+    [SerializeField, Range(0f, 1f)] private float attackVolume = 1f;
+
     public bool HasTarget => IsValid(target);
 
     // Function: Initialize, it just receives the enemy data from the spawner
@@ -55,9 +59,28 @@ public class EnemyAttack : MonoBehaviour
         if(!effects.IsFrozen) cooldown -= Time.deltaTime;
         if (!HasTarget || cooldown > 0f) return;
         cooldown = enemyData.attackCooldown;
+        PlayAttackSound();
         if (anim != null) anim.PlayAttack();
         if (enemyData.projectile == null) target.TakeDamage(enemyData.attackDamage);
         else FireProjectile();
+    }
+
+    // Function: play attack sound
+    // Purpose: play attack swoosh sound
+    void PlayAttackSound()
+    {
+        if (attackSound == null) return;
+
+        GameObject audioObject = new GameObject("EnemyAttackSound");
+
+        AudioSource audioSource = audioObject.AddComponent<AudioSource>();
+
+        audioSource.clip = attackSound;
+        audioSource.volume = attackVolume;
+        audioSource.spatialBlend = 0f;
+        audioSource.Play();
+
+        Destroy(audioObject, attackSound.length);
     }
 
     // function: FireProjectile

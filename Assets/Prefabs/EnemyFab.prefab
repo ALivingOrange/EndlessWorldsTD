@@ -127,6 +127,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   curHealth: 15
+  hitSound: {fileID: 8300000, guid: 624c8d8cac6094944817db06606b868a, type: 3}
+  hitVolume: 0.863
 --- !u!114 &2265973784288445203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,6 +213,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27a21465ea1d67d0dad7c9a4e85e694a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  attackSound: {fileID: 8300000, guid: cbfab02a322d5f64e915b35c6d66cc5b, type: 3}
+  attackVolume: 0.701
 --- !u!114 &4718203946617240195
 MonoBehaviour:
   m_ObjectHideFlags: 0

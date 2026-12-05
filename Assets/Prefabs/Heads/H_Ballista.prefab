@@ -109,6 +109,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerHeadManager
   headData: {fileID: 11400000, guid: be9767e008551f742aaaf600d218e1be, type: 2}
   firePoint: {fileID: 1792021386568101954}
+  attackSound: {fileID: 8300000, guid: c57c5fdbdfbae5b4eb7958d208e5a917, type: 3}
+  attackVolume: 0.701
   partToRotate: {fileID: 3479721284850826501}
 --- !u!1 &3737881522165957776
 GameObject:
