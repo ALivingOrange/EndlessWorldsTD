@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f260b5f725b96d4cabfcf7363fdc43b, type: 3}
   m_Name: DefaultWorldgen
   m_EditorClassIdentifier: Assembly-CSharp::WorldGenerationSettings
-  worldWidth: 100
+  worldWidth: 160
   worldHeight: 100
   tileSize: 1
   seed: 1111111
