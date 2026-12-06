@@ -3,7 +3,7 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 12/04/2026
+*date last modified: 12/05/2026
 *
 *purpose: ScriptableObject definition for enemies. Everything
 *         that makes an enemy unique should be defined here such
@@ -16,6 +16,7 @@ public class EnemyData : ScriptableObject
 {
     public string name;
     public int health; // represents maximum
+    public bool isBoss; // this is just used to track "bosses killed" score
 
     public bool swims;
     public float speed;

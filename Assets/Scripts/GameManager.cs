@@ -3,7 +3,7 @@
 *author: Octavio Munoz
 *class: CS 4700 – Game Development
 *assignment: program 4
-*date last modified: 12/04/2026
+*date last modified: 12/05/2026
 *
 *purpose: Coordinator responsible for tracking shared states and values that many other scripts rely on. 
 *         Always loaded regardless of active scenes (in its own persistent scene)
@@ -60,6 +60,11 @@ public class GameManager : MonoBehaviour
     // purpose: Plays music and the boss alarm
     public MusicPlayer Music { get; private set; }
 
+    // variables: Kills and BossKills
+    // purpose: Score for this run (shown on game over)
+    public int Kills { get; private set; }
+    public int BossKills { get; private set; }
+
     // function: InitializeGameManager
     // purpose: Creates GameManager automatically when game starts, regardless of scene.
     [RuntimeInitializeOnLoadMethod(
@@ -91,6 +96,31 @@ public class GameManager : MonoBehaviour
 
         resInventory = GetComponent<ResourceInventory>();
         Music = GetComponent<MusicPlayer>();
+        EnemyHealth.OnEnemyKilled += CountKill;
+    }
+
+    // function: OnDestroy
+    // purpose: Unsubscribes from kill event
+    private void OnDestroy()
+    {
+        if (Instance == this) EnemyHealth.OnEnemyKilled -= CountKill;
+    }
+
+    // function: CountKill
+    // purpose: Counts... kills... during play (for score at the end)
+    private void CountKill(EnemyData data, Vector3 pos)
+    {
+        if (CurrentState != GameState.Play) return;
+        if (data != null && data.isBoss) BossKills++;
+        else Kills++;
+    }
+
+    // function: ResetScore
+    // purpose: Zeroes score for a new run
+    private void ResetScore()
+    {
+        Kills = 0;
+        BossKills = 0;
     }
 
 
@@ -149,6 +179,7 @@ public class GameManager : MonoBehaviour
     {
         CancelDelayedGameOver();
         resInventory.clear();
+        ResetScore();
 
         Time.timeScale = 1f;
         ChangeState(GameState.Loading);
@@ -167,6 +198,7 @@ public class GameManager : MonoBehaviour
     {
         CancelDelayedGameOver();
         resInventory.clear();
+        ResetScore();
 
         Time.timeScale = 1f;
         ChangeState(GameState.Loading);
