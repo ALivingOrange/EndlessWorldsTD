@@ -8615,7 +8615,7 @@ MonoBehaviour:
   promptText: {fileID: 787840486}
   oreExtractorCost:
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
-    amount: 15
+    amount: 25
   woodExtractorCost:
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
     amount: 15

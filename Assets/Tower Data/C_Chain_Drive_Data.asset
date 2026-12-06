@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerCoreData
   displayName: Chain Drive Core
   craftingCosts:
+  - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
+    amount: 10
   - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
-    amount: 20
+    amount: 15
   partIcon: {fileID: -7695005531037456822, guid: 2b93adea126f2fe429bb6d073c9094cf, type: 3}
   damageModifier: 0.5
   fireIntervalModifier: 0.4

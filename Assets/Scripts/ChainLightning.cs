@@ -21,6 +21,47 @@ public static class ChainLightning
     // Modifier of base damage for chained enemies
     private const float CHAIN_DAMAGE_MULTIPLIER = 0.5f;
 
+    // Arc visual settings
+    private const float ARC_DURATION = 0.15f;
+    private const float ARC_WIDTH = 0.08f;
+    private const float ARC_JITTER = 0.2f;
+    private const int ARC_SEGMENTS = 6;
+    private static Material arcMaterial;
+
+    // function: SpawnArc
+    // Purpose: Draws a brief jagged line between two enemies
+    private static void SpawnArc(Vector3 from, Vector3 to)
+    {
+        if (arcMaterial == null)
+        {
+            arcMaterial = new Material(Shader.Find("Sprites/Default"));
+        }
+
+        GameObject arc = new GameObject("ChainLightningArc");
+        LineRenderer line = arc.AddComponent<LineRenderer>();
+        line.material = arcMaterial;
+        line.useWorldSpace = true;
+        line.startWidth = ARC_WIDTH;
+        line.endWidth = ARC_WIDTH;
+        line.startColor = new Color(1f, 1f, 0.5f);
+        line.endColor = new Color(0.6f, 0.8f, 1f);
+        line.sortingOrder = 100;
+        line.positionCount = ARC_SEGMENTS + 1;
+
+        for (int i = 0; i <= ARC_SEGMENTS; i++)
+        {
+            Vector3 point = Vector3.Lerp(from, to, (float)i / ARC_SEGMENTS);
+            if (i > 0 && i < ARC_SEGMENTS)
+            {
+                point += (Vector3)(Random.insideUnitCircle * ARC_JITTER);
+            }
+            point.z = from.z;
+            line.SetPosition(i, point);
+        }
+
+        Object.Destroy(arc, ARC_DURATION);
+    }
+
     // function: FindNearestEnemy
     // Purpose: Acts as a special tracking system for lightning projectiles on contact.
     //          Takes in a HashSet of enemies to avoid to prevent multiple chains on a single enemy, and the currently targeted enemy
@@ -78,6 +119,7 @@ public static class ChainLightning
                 return;
             }
 
+            SpawnArc(currentEnemy.transform.position, nextEnemy.transform.position);
             nextEnemy.TakeDamage(originalDamage * CHAIN_DAMAGE_MULTIPLIER);
 
             hitEnemies.Add(nextEnemy);
