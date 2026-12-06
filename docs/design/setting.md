@@ -3,8 +3,6 @@
 
 **Related:** [Overview](overview.md) · [Art Direction](art-direction.md) · [Audio](audio.md) · [Enemies](content/enemies.md)
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 - Premise: what the "endless worlds" are, who the player is, why bandits attack
