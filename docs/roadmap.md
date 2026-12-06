@@ -2,9 +2,6 @@
 [↑Index](index.md)
 
 **Related:** [Overview (Design)](design/overview.md) · [Progression (Design)](design/systems/progression.md) · [Worlds (Design)](design/content/worlds.md) · [Known Issues & Tech Debt (Technical)](technical/known-issues.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Implemented (current build)
