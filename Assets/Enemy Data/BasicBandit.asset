@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   name: Basic Bandit
   health: 15
+  isBoss: 0
   swims: 0
   speed: 5
   itemDrop: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
@@ -27,10 +28,10 @@ MonoBehaviour:
     - {fileID: 7896362099863074403, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
     - {fileID: 8826541861375064967, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
     durations:
-    - 0.2
-    - 0.2
-    - 0.20000002
-    - 0.19999999
+    - 0.1
+    - 0.15
+    - 0.1
+    - 0.15
     loop: 1
   idle:
     frames:
