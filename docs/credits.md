@@ -16,7 +16,7 @@
 - Ethan Buff: enemies, AI and pathfinding, spawner and indicators, player base and base placement, camera panning, music, health bars, pickup FX
 - G. Valdiviez: towers (data, managers, factory), projectiles, elemental effects
 - Dylan Diaz: resource and part inventories, crafting, tower placement UI, main/pause/game-over menus
-- Joshua C. Lo: world generation
+- Joshua C. Lo: world generation, documentation
 - J. Johnson: camera zoom, resource nodes and extractors
 - Octavio Munoz: GameManager
 - Andrew Fincher: sound effects, world renderer, world generation runner, UI click sounds
