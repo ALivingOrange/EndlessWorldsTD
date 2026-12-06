@@ -1,36 +1,55 @@
 # Sound System
 
+[↑Index](../index.md)
+
+**Related:** [Glossary](../glossary.md)
+
+**Source:** `UIClickSounds.cs`, `EnemyAttack.cs`, `EnemyHealth.cs`, `TowerPlacementUI.cs`, `TowerHeadManager.cs`, `EnemySpawner.cs`, `MusicPlayer.cs`
+
+**Status:** Draft
+
+## Overview
+
 The sound system handles the sound effects used throughout the game. It uses Unity AudioSources and AudioClips to provide audio feedback for UI interactions, enemy actions, tower construction, and combat.
+
+These sounds help make gameplay actions easier to recognize and give the player feedback when interacting with different parts of the game.
 
 ## Responsibilities
 
-- Play sounds when players interact with the UI.
-- Play sounds when enemies attack or take damage.
-- Provide audio feedback during tower construction and attacks.
-- Connect the boss spawn alarm to the existing music system.
+The sound system plays sounds for UI interactions, enemy attacks and damage, tower construction, and tower attacks. It also connects the boss spawn alarm to the existing background music system.
 
 ## UI Sounds
 
 `UIClickSounds.cs` contains the `UIButtonSound` component, which connects UI buttons to their assigned click sounds. It supports a primary click sound and a secondary sound that can be triggered separately.
 
+The sound clips and volume settings are assigned through the Unity Inspector.
+
 ## Enemy Sounds
 
-`EnemyAttack.cs` plays an attack swoosh when an enemy attacks, while `EnemyHealth.cs` plays a hit sound when an enemy takes damage. Both scripts use temporary AudioSources that are destroyed after playback.
+Enemy audio is handled by the enemy scripts. `EnemyAttack.cs` plays an attack swoosh when an enemy attacks, while `EnemyHealth.cs` plays a hit sound when an enemy takes damage.
+
+Both scripts use temporary AudioSources to play their assigned sound effects. These audio objects are destroyed after playback finishes.
 
 ## Tower Sounds
 
-`TowerPlacementUI.cs` handles tower construction sounds. Placing a Base plays a hammer sound, selecting a Core plays one of two randomly selected screw-gun sounds, and completing the Head plays a completion sound.
+`TowerPlacementUI.cs` handles the sounds played during tower construction. Placing a Base plays a hammer sound, selecting a Core plays one of two randomly selected screw-gun sounds, and completing the Head plays a completion sound.
 
-`TowerHeadManager.cs` handles the tower attack sound, playing it when the tower fires.
+`TowerHeadManager.cs` handles the tower attack sound, playing it when the tower fires. These sounds provide feedback for both constructing and using towers.
 
 ## Music and Boss Audio
 
-`MusicPlayer.cs` manages the existing background music and transitions between Calm, Intense, and Boss tracks.
+`MusicPlayer.cs` manages the game's existing background music and transitions between Calm, Intense, and Boss tracks.
 
-When a boss spawns, `EnemySpawner.cs` passes the boss alarm sound to `MusicPlayer.cs`. The alarm plays before the system transitions to boss music.
+When a boss spawns, `EnemySpawner.cs` passes the boss alarm sound to `MusicPlayer.cs`. The current music fades out, the alarm plays, and the system transitions to boss music afterward.
 
-## Connections to Other Systems
+The boss alarm connects the enemy spawning system with the existing music system without requiring the enemy spawner to manage the music transitions itself.
 
-`UIButtonSound` connects to UI buttons, while `EnemyAttack.cs` and `EnemyHealth.cs` trigger sounds during combat. `TowerPlacementUI.cs` and `TowerHeadManager.cs` handle construction and tower attack audio.
+## Data Flow and Connections
 
-`EnemySpawner.cs` communicates with `MusicPlayer.cs` to trigger the boss alarm. Sound effects are assigned through the Unity Inspector, while background music tracks are loaded from the Resources folder.
+`UIButtonSound` connects to UI buttons and plays their assigned click sounds. `EnemyAttack.cs` and `EnemyHealth.cs` trigger audio during combat, while `TowerPlacementUI.cs` and `TowerHeadManager.cs` handle construction and tower attack sounds.
+
+`EnemySpawner.cs` communicates with `MusicPlayer.cs` to trigger the boss alarm. Sound effect clips and volume settings are assigned through the Unity Inspector, while the existing background music tracks are loaded by `MusicPlayer.cs` from the Resources folder.
+
+## Maintaining and Extending the Sound System
+
+Additional sound effects can be integrated into the scripts responsible for the corresponding gameplay actions. For example, a new enemy sound would be connected to the appropriate enemy behavior
