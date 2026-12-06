@@ -6925,7 +6925,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Create a Extractor Here?
+  m_text: Create an Extractor Here?
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 47c489967620a056199effd5ed6a5bec, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: ef5faa0ce6282546387b7359eb7cb822, type: 2}
@@ -9167,6 +9167,8 @@ MonoBehaviour:
   partDetailsUI: {fileID: 1129692327}
   towerPartInventory: {fileID: 2082994922}
   craftingRunner: {fileID: 11378766}
+  footerNote: Crafting only progresses while the game is unpaused
+  footerBottomMargin: 18
 --- !u!114 &1129692329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13753,6 +13755,9 @@ MonoBehaviour:
   starterBase: {fileID: 11400000, guid: afd8918f498d3834f8bf1c20ce4f32ae, type: 2}
   starterCore: {fileID: 11400000, guid: 089c4d5dcef368a4abba5a330ec318f3, type: 2}
   starterHead: {fileID: 11400000, guid: be9767e008551f742aaaf600d218e1be, type: 2}
+  baseCount: 5
+  coreCount: 5
+  headCount: 5
 --- !u!114 &2082994922
 MonoBehaviour:
   m_ObjectHideFlags: 0
