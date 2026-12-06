@@ -11,6 +11,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using System.Text;
+using TMPro;
 
 public class ExtractorManager : MonoBehaviour
 {
@@ -18,6 +20,10 @@ public class ExtractorManager : MonoBehaviour
     public GameObject creationPrompt;
     public Button optionYes;
     public Button optionNo;
+    [SerializeField] private TMP_Text promptText; // PromptTitle
+    [Header("Build Costs")]
+    [SerializeField] private ResourceCost[] oreExtractorCost;
+    [SerializeField] private ResourceCost[] woodExtractorCost;
 
     [Header("Extractor Types")]
     public GameObject oreExtractor;
@@ -74,14 +80,22 @@ public class ExtractorManager : MonoBehaviour
             if (!tile.hasResource)
                 continue;
             GameObject prefab = Random.value < 0.5f ? oreNode : woodNode;
-            GameObject node = Instantiate(prefab, tile.position, Quaternion.identity, worldGeneration.transform);
-            node.name = prefab.name; // BuildExtractor matches on name prefix
-            ClickBehavior click = node.GetComponent<ClickBehavior>();
-            if (click != null)
-                click.popupManager = this;
+            SpawnNode(prefab, tile.position, worldGeneration.transform);
             spawned++;
         }
         Debug.Log("Spawned resource nodes: " + spawned);
+    }
+
+    // function: SpawnNode
+    // purpose: Places a clickable node; also used when an extractor dies
+    public GameObject SpawnNode(GameObject prefab, Vector3 position, Transform parent)
+    {
+        GameObject node = Instantiate(prefab, position, Quaternion.identity, parent);
+        node.name = prefab.name; // BuildExtractor matches on name prefix
+        ClickBehavior click = node.GetComponent<ClickBehavior>();
+        if (click != null)
+            click.popupManager = this;
+        return node;
     }
 
     void Start()
@@ -105,27 +119,87 @@ public class ExtractorManager : MonoBehaviour
         {
             creationPrompt.SetActive(true);
         }
+        SetPromptText("Create an Extractor Here?");
+    }
+
+    // function: SetPromptText
+    // purpose: Prompt message plus cost line
+    void SetPromptText(string message)
+    {
+        if (promptText == null)
+            return;
+        string cost = CostText(CostFor(targetName));
+        promptText.text = cost.Length > 0 ? message + "\nCost: " + cost : message;
+    }
+
+    // function: CostFor
+    // purpose: Build cost for a node name
+    ResourceCost[] CostFor(string nodeName)
+    {
+        if (nodeName == null) return null;
+        if (nodeName.StartsWith("Ore Node")) return oreExtractorCost;
+        if (nodeName.StartsWith("Wood Node")) return woodExtractorCost;
+        return null;
+    }
+
+    // function: CostText
+    // purpose: "Ore 3, Wood 2" style list
+    string CostText(ResourceCost[] costs)
+    {
+        if (costs == null) return "";
+        StringBuilder sb = new StringBuilder();
+        foreach (ResourceCost c in costs)
+        {
+            if (c == null || c.getResource() == null || c.getAmount() <= 0) continue;
+            if (sb.Length > 0) sb.Append(", ");
+            sb.Append(c.getResource().getDisplayName()).Append(' ').Append(c.getAmount());
+        }
+        return sb.ToString();
+    }
+
+    // function: TrySpend
+    // purpose: Spends all costs only if every one is affordable
+    bool TrySpend(ResourceCost[] costs)
+    {
+        if (costs == null) return true;
+        ResourceInventory inv = GameManager.Instance != null ? GameManager.Instance.resInventory : null;
+        if (inv == null) return true; // no inventory (test scene): free
+        foreach (ResourceCost c in costs)
+            if (c != null && c.getResource() != null && inv.getResource(c.getResource()) < c.getAmount())
+                return false;
+        foreach (ResourceCost c in costs)
+            if (c != null && c.getResource() != null && c.getAmount() > 0)
+                inv.spendResource(c.getResource(), c.getAmount());
+        return true;
     }
 
     void BuildExtractor()
     {
-        if (creationPrompt != null)
+        if (creationPrompt == null || target == null)
+            return;
+
+        GameObject extractorPrefab = null;
+        GameObject nodePrefab = null;
+        // New extractor types would be added here like these
+        if (targetName.StartsWith("Ore Node")) { extractorPrefab = oreExtractor; nodePrefab = oreNode; }
+        else if (targetName.StartsWith("Wood Node")) { extractorPrefab = woodExtractor; nodePrefab = woodNode; }
+        if (extractorPrefab == null)
+            return;
+
+        if (!TrySpend(CostFor(targetName)))
         {
-            // Add new extractor types here, just copy and past and follow format
-            if (targetName.StartsWith("Ore Node"))
-            {
-                Debug.Log("Built Ore Extractor!");
-                GameObject extractor = Instantiate(oreExtractor, target.transform.position, target.transform.rotation, target.transform.parent);
-                Destroy(target);
-            }
-            else if (targetName.StartsWith("Wood Node"))
-            {
-                Debug.Log("Built Wood Extractor!");
-                GameObject extractor = Instantiate(woodExtractor, target.transform.position, target.transform.rotation, target.transform.parent);
-                Destroy(target);
-            }
-            creationPrompt.SetActive(false);
+            Debug.Log("Not enough resources for extractor.");
+            SetPromptText("Not enough resources!");
+            return; // keep prompt open
         }
+
+        GameObject extractor = Instantiate(extractorPrefab, target.transform.position, target.transform.rotation, target.transform.parent);
+        RescourceGeneration gen = extractor.GetComponent<RescourceGeneration>();
+        if (gen != null)
+            gen.nodePrefab = nodePrefab;
+        Debug.Log("Built " + extractorPrefab.name + "!");
+        Destroy(target);
+        creationPrompt.SetActive(false);
     }
 
     void CancelCreation()

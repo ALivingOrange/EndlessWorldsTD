@@ -8607,6 +8607,15 @@ MonoBehaviour:
   creationPrompt: {fileID: 238543732}
   optionYes: {fileID: 309694417}
   optionNo: {fileID: 1517240761}
+  promptText: {fileID: 787840486}
+  oreExtractorCost:
+  - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
+    amount: 10
+  - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
+    amount: 2
+  woodExtractorCost:
+  - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
+    amount: 5
   oreExtractor: {fileID: 1276526853958659095, guid: 37240faf52cab3340950d09ec2ee853c, type: 3}
   woodExtractor: {fileID: 8765296309606790287, guid: 2957be14af222a944bb67708e6daa450, type: 3}
   worldGeneration: {fileID: 234357304}

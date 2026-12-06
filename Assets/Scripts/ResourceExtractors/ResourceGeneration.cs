@@ -1,22 +1,49 @@
 /***************************************************************
 *file: ResourceGeneration.cs
-* author: J.Johnson
+* author: J.Johnson & Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: Endless Worlds TD
 *date last modified: 12 / 05 / 2026
 *
 *purpose: The script for rescource generation from extractors.
+*         Extractors can be attacked and revert to a node on death.
 *
 ****************************************************************/
 using System.Collections;
 using UnityEngine;
 
-public class RescourceGeneration : MonoBehaviour
+public class RescourceGeneration : MonoBehaviour, IEnemyTarget
 {
     [SerializeField]
     public float rate;
-    public Resource type; 
+    public Resource type;
     [SerializeField] private ResourceInventory inventory;
+
+    [Header("Health")]
+    [SerializeField] private float maxHealth = 25f;
+    [SerializeField] private Color hitColor = Color.red;
+
+    [HideInInspector] public GameObject nodePrefab; // set by ExtractorManager
+
+    private float curHealth;
+    private SpriteRenderer sprite;
+    private Color baseColor;
+    private Coroutine flash;
+
+    public Vector3 Position => transform.position;
+    public bool IsAlive => curHealth > 0f;
+
+    void Awake()
+    {
+        curHealth = maxHealth;
+        sprite = GetComponentInChildren<SpriteRenderer>();
+        if (sprite != null)
+            baseColor = sprite.color;
+    }
+
+    void OnEnable() { EnemyTargets.Register(this); }
+    void OnDisable() { EnemyTargets.Unregister(this); }
+
     void Start()
     {
         // grab the persistent inventory
@@ -43,4 +70,36 @@ public class RescourceGeneration : MonoBehaviour
         }
     }
 
+    // function: TakeDamage
+    // purpose: Lowers health; at 0, swaps back to a node
+    public void TakeDamage(float damage)
+    {
+        if (!IsAlive) return;
+
+        curHealth = Mathf.Max(0f, curHealth - damage);
+        if (curHealth > 0f)
+        {
+            if (sprite != null)
+            {
+                if (flash != null) StopCoroutine(flash);
+                flash = StartCoroutine(Flash());
+            }
+            return;
+        }
+
+        Debug.Log(name + " destroyed!");
+        if (ExtractorManager.Popup != null && nodePrefab != null)
+            ExtractorManager.Popup.SpawnNode(nodePrefab, transform.position, transform.parent);
+        Destroy(gameObject);
+    }
+
+    // function: Flash
+    // purpose: Brief hit tint
+    IEnumerator Flash()
+    {
+        sprite.color = hitColor;
+        yield return new WaitForSeconds(0.1f);
+        sprite.color = baseColor;
+        flash = null;
+    }
 }
