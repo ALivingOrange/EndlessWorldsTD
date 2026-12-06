@@ -53,6 +53,7 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
     { 
         IsPlacing = true;
         Target = null;
+        EnemyTargets.Unregister(this);
     }
 
     // Function: ConfirmPlacement
@@ -60,6 +61,7 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
     public void ConfirmPlacement()
     {
         IsPlacing = false;
+        EnemyTargets.Register(this);
     }
 
     // Function: GetVisionDirection
@@ -197,7 +199,8 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
 
     void IEnemyTarget.TakeDamage(float damage) { TakeDamage(damage); }
 
-    void OnEnable() { EnemyTargets.Register(this); }
+    // Unfinished towers stay untargetable
+    void OnEnable() { if (!IsPlacing) EnemyTargets.Register(this); }
     void OnDisable() { EnemyTargets.Unregister(this); }
 
     // function: TakeDamage
