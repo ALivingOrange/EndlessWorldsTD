@@ -132,10 +132,8 @@ GameObject:
   - component: {fileID: 11378766}
   - component: {fileID: 11378765}
   - component: {fileID: 11378764}
-  - component: {fileID: 11378763}
   - component: {fileID: 11378762}
   - component: {fileID: 11378769}
-  - component: {fileID: 11378770}
   - component: {fileID: 11378771}
   m_Layer: 5
   m_Name: ResourceCanvas
@@ -193,38 +191,6 @@ MonoBehaviour:
       m_Processors: 
       m_Groups: 
       m_Action: Toggle Crafting
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
---- !u!114 &11378763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 11378761}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ba2888eb2fc448e93c348ccc0e3a47, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryToggle
-  inventoryPanel: {fileID: 1669654440}
-  resourceText: {fileID: 777770003}
-  toggleInventoryAction:
-    m_Name: Toggle Inventory
-    m_Type: 1
-    m_ExpectedControlType: Button
-    m_Id: 782efd78-82b2-48b4-8657-957574ba8253
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 546a2a10-6b6f-451b-8f31-f0155e1c6fd7
-      m_Path: <Keyboard>/i
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Toggle Inventory
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
@@ -347,18 +313,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverController
   gameOverPanel: {fileID: 1805153444}
---- !u!114 &11378770
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 11378761}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1c0509302ec34d81840836f9e601676, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameOverTester
 --- !u!114 &11378771
 MonoBehaviour:
   m_ObjectHideFlags: 0
