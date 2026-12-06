@@ -2,9 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/crafting.md)
 
 **Related:** [Economy](economy.md) · [Towers](../content/towers.md) · [UI/UX](../ui-ux.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 - Purpose: turn resources into tower parts
