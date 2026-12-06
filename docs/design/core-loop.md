@@ -2,9 +2,6 @@
 [↑Index](../index.md) | [Technical](../technical/architecture.md)
 
 **Related:** [Economy](systems/economy.md) · [Tower Construction](systems/tower-construction.md) · [Enemy Spawning & Difficulty](systems/enemy-spawning.md) · [Game Over & Scoring](systems/game-over-scoring.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Run start
