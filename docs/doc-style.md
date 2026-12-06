@@ -2,9 +2,6 @@
 [↑Index](index.md)
 
 **Related:** [Index](index.md) · [Coding Conventions (Technical)](technical/conventions.md) · [Glossary](glossary.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Layout
