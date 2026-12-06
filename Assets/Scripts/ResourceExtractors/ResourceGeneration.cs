@@ -71,7 +71,7 @@ public class RescourceGeneration : MonoBehaviour, IEnemyTarget, IHealthSource
             // Increments rescource type by 1 on loop
             yield return new WaitForSeconds(rate);
             inventory.addResource(type, 1);
-            ResourcePickupFX.Play(type, 1, transform.position);
+            ResourcePickupFX.Play(type.getIcon(), 1, transform.position);
             Debug.Log(this.name + "Tick!");
         }
     }

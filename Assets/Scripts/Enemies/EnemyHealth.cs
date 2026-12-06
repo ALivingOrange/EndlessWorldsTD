@@ -121,6 +121,7 @@ public class EnemyHealth : MonoBehaviour, IHealthSource
             isDead = true;
             OnEnemyKilled?.Invoke(enemyData, transform.position);
             ResourcePickupFX.Add(enemyData.itemDrop, enemyData.itemDropCount, transform.position);
+            ResourcePickupFX.AddPart(enemyData.partDrop, 1, transform.position);
             Destroy(gameObject);
         }
     }

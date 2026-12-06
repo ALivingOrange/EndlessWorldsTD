@@ -6859,7 +6859,7 @@ MonoBehaviour:
   baseMaxAlive: 100
   capPerSecond: 0.1
   bossData: {fileID: 11400000, guid: ae888181fcac47efae2e6d7d073b94f7, type: 2}
-  bossAt: 180
+  bossAt: 1
   bossSlowdown: 3
   bossSpawnSound: {fileID: 8300000, guid: f0c506cdaa94ad84484a4da8a1de962f, type: 3}
   bossSpawnVolume: 1
@@ -7817,6 +7817,7 @@ MonoBehaviour:
   backgroundColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.85}
   fullColor: {r: 0.2, g: 0.85, b: 0.25, a: 1}
   emptyColor: {r: 0.9, g: 0.15, b: 0.15, a: 1}
+  hideWhenFull: 0
 --- !u!1 &935899626
 GameObject:
   m_ObjectHideFlags: 0
@@ -12400,6 +12401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b34a158dc4a54b28add707ed22f4941, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverUI
+  scoreText: {fileID: 0}
 --- !u!1 &1846065261
 GameObject:
   m_ObjectHideFlags: 0

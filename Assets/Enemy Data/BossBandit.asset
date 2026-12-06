@@ -19,7 +19,7 @@ MonoBehaviour:
   speed: 2
   itemDrop: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
   itemDropCount: 100
-  partDrop: {fileID: 0}
+  partDrop: {fileID: 11400000, guid: 10478719ba685bd4a8a723140bb7611e, type: 2}
   sprite: {fileID: -7531506814852793774, guid: 2856fc0d035181db98caf900696c290b, type: 3}
   walk:
     frames:

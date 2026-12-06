@@ -27,14 +27,22 @@ public class ResourcePickupFX : MonoBehaviour
     {
         if (resource == null || amount <= 0) return;
         GameManager.Instance.resInventory.addResource(resource, amount);
-        Play(resource, amount, worldPos);
+        Play(resource.getIcon(), amount, worldPos);
+    }
+
+    // function: AddPart
+    // purpose: Adds tower parts to inventory and plays the pickup effect
+    public static void AddPart(TowerPartData part, int amount, Vector3 worldPos)
+    {
+        if (part == null || amount <= 0 || TowerPartInventory.Instance == null) return;
+        TowerPartInventory.Instance.addPart(part, amount);
+        Play(part.getPartIcon(), amount, worldPos);
     }
 
     // function: Play
-    // purpose: Play the resource add visual only, no inventory change
-    public static void Play(Resource resource, int amount, Vector3 worldPos)
+    // purpose: Plays the pickup visual (per se, no inventory change)
+    public static void Play(Sprite icon, int amount, Vector3 worldPos)
     {
-        Sprite icon = resource != null ? resource.getIcon() : null;
         if (icon == null) return;
 
         int count = Mathf.Min(amount, MaxSprites);

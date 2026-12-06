@@ -24,13 +24,22 @@ public class TowerPartInventory : MonoBehaviour
 
     public event Action onInventoryChanged;
 
+    // scene-scoped instance so enemies can add drops
+    public static TowerPartInventory Instance { get; private set; }
+
     // function: Awake
     // purpose: Initializes the tower part inventories.
     private void Awake()
     {
+        Instance = this;
         bases = new Dictionary<TowerBaseData, int>();
         cores = new Dictionary<TowerCoreData, int>();
         heads = new Dictionary<TowerHeadData, int>();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
     }
 
     // function: addPart
