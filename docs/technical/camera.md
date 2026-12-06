@@ -1,2 +1,0 @@
-The camera works via Unity's new Input System. An input of scrolling the mouse up or down correlates to the code zooming in or out. Zooming works via changing the camera's orthographic size with parameters in serialized fields that allow the speed of zooming, minimum zoom, maximum zoom, and smoothing multiplier to be changed.
-Only adds one file, CameraZoomer, which is placed directly into the Camera in the scene. Remember to turn off the pixel perfect camera.

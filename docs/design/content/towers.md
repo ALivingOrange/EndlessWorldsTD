@@ -1,5 +1,25 @@
 # Towers
-[↑Index](../../index.md)
+[↑Index](../../index.md) | [Technical](../../technical/content/towers.md)
+
+**Related:** [Combat](../systems/combat.md) · [Tower Construction](../systems/tower-construction.md) · [Crafting](../systems/crafting.md)
+
+> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
+
+## Outline
+
+- Modular concept: role of Base, Core, Head
+- Combination space: 3 × 6 × 6 = 108 towers
+- Archetypes and notable combos
+- Lifecycle: craft → place → orient → fight → die (parts lost)
+- Naming and iconography
+- Catalogues: [Tower Bases](tower-bases.md), [Tower Cores](tower-cores.md), [Tower Heads](tower-heads.md)
+- Move placement and combat material from the draft into [Tower Construction](../systems/tower-construction.md) and [Combat](../systems/combat.md)
+
+---
+
+## Existing draft
+
+> Written before this outline. Fold it into the sections above during the write-up pass, then delete this section.
 
 Towers are the main way to defend yourself from the onslaught of enemies. You can create a tower with three "Tower Parts".
 - Tower Base: As the name implies this is the foundation of our tower. This is the part that determines a tower's health amount, attack range, and field of vision. It also can affect Turn speed multiplicatively.
@@ -35,4 +55,3 @@ Once the tower is placed, it will target the nearest enemy within its line of si
   Once an enemy gets “burn” or “freeze”, it doesn't gain it again until after it wears off.
 
 Enemies also have the ability to attack towers. Upon being attacked, the tower bases' health decreases by however much damage the enemy can deal. Once an enemy gets a tower's HP to 0, it is promptly destroyed. You cannot retrieve the core or the head used for the tower either, so once the base is destroyed the other parts go with it.
-

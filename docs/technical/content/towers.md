@@ -1,3 +1,29 @@
+# Towers
+[↑Index](../../index.md) | [Design: Towers](../../design/content/towers.md) | [Design: Tower Bases](../../design/content/tower-bases.md) | [Design: Tower Cores](../../design/content/tower-cores.md) | [Design: Tower Heads](../../design/content/tower-heads.md)
+
+**Related:** [Projectiles](../systems/projectiles.md) · [Tower Construction](../systems/tower-construction.md) · [Elemental Effects](../systems/elemental-effects.md) · [Crafting](../systems/crafting.md)
+
+**Source:** `Assets/Scripts/Towers/` · `Assets/Tower Data/` · `Assets/Prefabs/Bases/` · `Assets/Prefabs/Cores/` · `Assets/Prefabs/Heads/`
+
+> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
+
+## Outline
+
+- Data: `TowerPartData` (abstract: displayName, craftingCosts, partIcon) → `TowerBaseData`, `TowerCoreData`, `TowerHeadData` field reference
+- `TowerBaseManager`: targeting every 0.1 s within range + vision cone; `IEnemyTarget` / `IHealthSource`; `Died`; flash; `AttachCore` / `AttachHead`; placement mode; preview range/angle
+- `TowerCoreManager`: effective stats = head × core; fire countdown; `FireBurst`
+- `TowerHeadManager`: orientation; rotation; `IsFacingTarget` (5°); `Shoot` (spread, counts, projectile spawn); `RequiresTarget`; `ShockwaveHeadManager`
+- `TowerFactory`: `CreateTower`, `CreateTowerBase`, `AttachTowerCore` / `Head`, orientation API, test tower
+- Prefab anatomy: `socket`, `firePoint`, `partToRotate`
+- Asset inventory (data assets ↔ prefabs ↔ sprites)
+- How to add a base / core / head (asset, prefab, sprite, crafting list)
+
+---
+
+## Existing draft
+
+> Written before this outline. Fold it into the sections above during the write-up pass, then delete this section.
+
 Tower Formation:
 Actually constructing the tower takes place in the TowerFactory script.
 Upon starting a tower placement, we would call CreateTowerBase() which determines the tower base for the modular tower creation.
