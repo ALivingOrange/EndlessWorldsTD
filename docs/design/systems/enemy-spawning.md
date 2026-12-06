@@ -2,9 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/enemy-spawning.md)
 
 **Related:** [Enemies](../content/enemies.md) · [Map Generation](map-generation.md) · [Balance & Pacing](balance.md) · [Audio](../audio.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 - Continuous ramp instead of discrete waves (why)
