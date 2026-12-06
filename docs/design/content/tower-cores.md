@@ -2,9 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/content/towers.md)
 
 **Related:** [Towers](towers.md) · [Elemental Effects](../systems/elemental-effects.md) · [Tower Heads](tower-heads.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 - How modifiers apply (multiplicative on head stats; fire interval < 1 = faster)
