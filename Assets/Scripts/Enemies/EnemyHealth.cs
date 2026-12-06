@@ -43,11 +43,12 @@ public class EnemyHealth : MonoBehaviour, IHealthSource
     // function: Initialize
     // purpose: Used by the spawner to provide necessary data (EnemyData)
     //          Should be called immediately on creation to avoid frames without data
-    public void Initialize(EnemyData enemyData)
+    //          healthMult (from boss kills) scales max HP
+    public void Initialize(EnemyData enemyData, float healthMult = 1f)
     {
         this.enemyData = enemyData;
-        this.curHealth = enemyData.health;
-        this.maxHealth = enemyData.health;
+        this.maxHealth = enemyData.health * healthMult;
+        this.curHealth = maxHealth;
         sprite = GetComponent<SpriteRenderer>();
         ApplySprite();
 

@@ -3,11 +3,12 @@
 *author: Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 12/04/2026
+*date last modified: 12/05/2026
 *
 *purpose: Manages enemy spawns with a ramping rate and cap. Spawns a boss
 *         once ramped up, slows while it lives, resets on its death and
-*         opens a new spawn point. Shows an arrow on each spawn point.
+*         opens a new spawn point. Each boss kill permanently raises
+*         enemy HP, spawn rate and cap. Shows an arrow on each spawn point.
 *
 *         Also picks the music mood (calm / intense / boss)
 *         since those are determined by active enemies.
@@ -46,6 +47,11 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private AudioClip bossSpawnSound;
     [SerializeField, Range(0f, 1f)] private float bossSpawnVolume = 1f;
 
+    [Header("Boss Kill Scaling")]
+    [SerializeField] private float healthPerTier = 0.5f; // +50% enemy HP
+    [SerializeField] private float ratePerTier = 0.25f; // +25% spawn rate
+    [SerializeField] private int capPerTier = 3; // +3 max alive
+
     [Header("Music")]
     [SerializeField] private float intenseOnFill = 0.5f; // alive:spawn cap ratio for intense music
     [SerializeField] private float intenseOffFill = 0.3f; // below this, intense starts winding down
@@ -59,11 +65,14 @@ public class EnemySpawner : MonoBehaviour
     private float timer;
     private bool bossActive;
     private EnemyHealth boss;
+    private int tier; // bosses killed
     private float intenseUntil;
     private readonly List<SpawnIndicator> indicators = new List<SpawnIndicator>();
 
-    private float Interval => baseInterval / (1f + ramp * rampRate) * (bossActive ? bossSlowdown : 1f);
-    private int MaxAlive => baseMaxAlive + (int)(ramp * capPerSecond);
+    private float Interval => baseInterval / (1f + ramp * rampRate) / (1f + tier * ratePerTier)
+                              * (bossActive ? bossSlowdown : 1f);
+    private int MaxAlive => baseMaxAlive + (int)(ramp * capPerSecond) + tier * capPerTier;
+    private float HealthMult => 1f + tier * healthPerTier;
 
     // function: OnEnable
     // purpose: Rebuilds arrows whenever the map's spawn points change
@@ -91,6 +100,7 @@ public class EnemySpawner : MonoBehaviour
         {
             bossActive = false;
             ramp = 0f;
+            tier++;
             gridMap.AddSpawn();
         }
 
@@ -177,7 +187,7 @@ public class EnemySpawner : MonoBehaviour
 
         // EnemyHealth needs to be returned for Boss HP tracking so it's put in a variable
         EnemyHealth health = enemy.GetComponent<EnemyHealth>();
-        health.Initialize(data);
+        health.Initialize(data, HealthMult);
         enemy.GetComponent<EnemyAnimator>().Initialize(data); // after health sets static sprite
         return health;
     }
