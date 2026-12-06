@@ -3,8 +3,6 @@
 
 **Related:** [Setting & Tone](setting.md) · [UI/UX](ui-ux.md) · [Audio](audio.md)
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Visual identity
