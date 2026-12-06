@@ -2,9 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/game-manager.md)
 
 **Related:** [Player Base](player-base.md) · [UI/UX](../ui-ux.md) · [Core Loop](../core-loop.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 - Lose condition: player base at 0 HP; no win condition (endless)
