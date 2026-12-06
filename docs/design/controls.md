@@ -2,9 +2,6 @@
 [↑Index](../index.md) | [Technical: Input](../technical/systems/input.md) | [Technical: Camera](../technical/systems/camera.md)
 
 **Related:** [UI/UX](ui-ux.md) · [Tower Construction](systems/tower-construction.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Default bindings
