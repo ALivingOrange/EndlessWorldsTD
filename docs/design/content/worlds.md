@@ -2,9 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/content/worlds.md)
 
 **Related:** [Map Generation](../systems/map-generation.md) · [Terrain](terrain.md) · [Enemies](enemies.md) · [Progression](../systems/progression.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 - What distinguishes a world: generation settings, enemies, resources, part pool
@@ -14,10 +11,6 @@
 - Unlock order and starting-world choice (planned)
 
 ---
-
-## Existing draft
-
-> Written before this outline. Fold it into the sections above during the write-up pass, then delete this section.
 
 This document contains a list of all planned worlds and their notable features. _(Replace this sentence with real links)_ Details on specific features, such as tower parts or enemies, can be found in their respective docs.
 
