@@ -3,7 +3,7 @@
 
 **Related:** [Economy](economy.md) · [Resources](../content/resources.md) · [Map Generation](map-generation.md)
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
+> **Status:** Complete
 
 ## Outline
 
