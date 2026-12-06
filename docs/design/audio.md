@@ -2,9 +2,6 @@
 [↑Index](../index.md) | [Technical](../technical/systems/audio.md)
 
 **Related:** [Art Direction](art-direction.md) · [Enemy Spawning & Difficulty](systems/enemy-spawning.md) · [UI/UX](ui-ux.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Music
