@@ -41,6 +41,9 @@ public class PauseMenuUI : MonoBehaviour
     // variable: craftingPanel
     // purpose: Tracks whether the crafting menu is open.
     [SerializeField] private GameObject craftingPanel;
+    // variable: gameMenuController
+    // purpose: Closes Inventory or Crafting when pause input is pressed.
+    [SerializeField] private GameMenuController gameMenuController;
 
     // variable: pauseAction
     // purpose: Allows the pause key to be assigned in the Inspector.
@@ -116,8 +119,14 @@ public class PauseMenuUI : MonoBehaviour
         bool craftingOpen =
             craftingPanel != null && craftingPanel.activeSelf;
 
+        // Close Inventory or Crafting instead of opening the Pause Menu.
         if (inventoryOpen || craftingOpen)
         {
+            if (gameMenuController != null)
+            {
+                gameMenuController.closeAllMenus();
+            }
+
             return;
         }
 

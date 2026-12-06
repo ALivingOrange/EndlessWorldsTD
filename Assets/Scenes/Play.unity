@@ -331,6 +331,7 @@ MonoBehaviour:
   mainMenuButton: {fileID: 353320248}
   inventoryPanel: {fileID: 1669654440}
   craftingPanel: {fileID: 1129692326}
+  gameMenuController: {fileID: 11378762}
   pauseAction:
     m_Name: Pause
     m_Type: 1
