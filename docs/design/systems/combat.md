@@ -2,9 +2,6 @@
 [↑Index](../../index.md) | [Technical: Projectiles](../../technical/systems/projectiles.md) | [Technical: Health & Damage](../../technical/systems/health-and-damage.md)
 
 **Related:** [Towers](../content/towers.md) · [Elemental Effects](elemental-effects.md) · [Enemies](../content/enemies.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Tower targeting
