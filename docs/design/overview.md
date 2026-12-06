@@ -2,9 +2,6 @@
 [↑Index](../index.md) | [Technical](../technical/architecture.md)
 
 **Related:** [Core Loop](core-loop.md) · [Setting & Tone](setting.md) · [Roadmap](../roadmap.md) · [Glossary](../glossary.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Elevator pitch
