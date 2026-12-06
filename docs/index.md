@@ -1,9 +1,6 @@
 # Endless Worlds TD Documentation
 
 Design docs cover what the game is and why. Technical docs cover how it's built. Paired docs share a filename. Conventions: [Documentation Style Guide](doc-style.md).
-
-> **Status:** Outline. Every file has its header and a bullet list of planned coverage; the prose write-up is the next pass.
-
 ## Start Here
 - [Overview](design/overview.md) · [Core Loop](design/core-loop.md) · [Getting Started](technical/getting-started.md)
 - [Glossary](glossary.md) · [Roadmap](roadmap.md) · [Credits & Ownership](credits.md) · [Documentation Style Guide](doc-style.md)
