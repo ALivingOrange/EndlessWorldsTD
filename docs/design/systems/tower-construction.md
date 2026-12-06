@@ -2,9 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/tower-construction.md)
 
 **Related:** [Towers](../content/towers.md) · [Controls](../controls.md) · [UI/UX](../ui-ux.md) · [Terrain](../content/terrain.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Placement rules
