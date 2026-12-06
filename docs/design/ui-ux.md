@@ -3,134 +3,120 @@
 
 **Related:** [Controls](controls.md) · [Art Direction](art-direction.md) · [Crafting](systems/crafting.md) · [Game Over & Scoring](systems/game-over-scoring.md)
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
+## Overview
+Endless Worlds TD uses a user interface designed to support tower construction, resource management, and strategic gameplay. Menus prioritize clear navigation, visual feedback, and preventing accidental resource spending.
 
-## Outline
+## User Experience Principles
+- Gameplay pauses when Inventory, Crafting, or the Pause Menu is open.
+- Tower components are consumed only after construction is confirmed.
+- Important gameplay information is displayed through the HUD.
+- Configurable controls allow players to interact with different menus.
 
-### UX principles
-- Menus pause the game; nothing is spent until confirmed; threats always visible
+## Screen Flow
+Players begin at the Main Menu and enter gameplay by selecting Play. During gameplay, they can access Inventory, Crafting, and the Pause Menu.
 
-### Screen flow
-- Main menu → Play ⇄ Pause / Inventory / Crafting overlays → Game Over → Retry or Main Menu (Mermaid diagram)
+When the player's base is destroyed, the Game Over screen allows players to retry or return to the Main Menu.
 
-### Main menu
-- Title, Play, Controls panel, Credits panel, Quit
+## Main Menu
+The Main Menu provides access to:
+- Play
+- Controls
+- Credits
+- Quit
 
-### HUD
-- Resource counter (top-left); pickup icons fly to it
-- Player-base and tower health bars; spawn arrows
-- Opening-phase banner prompt + error messages
+## Heads-Up Display (HUD)
+The HUD provides important gameplay information, including:
+- Resource quantities for Wood, Ore, and Crystals.
+- Resource pickup feedback and icons.
+- Player base and tower health bars.
+- Enemy spawn indicators.
+- Gameplay prompts and error messages.
 
-### Inventory menu
-- Tabs: Resources / Tower Parts; entries show icon, name, quantity
+The resource HUD is hidden while Inventory or Crafting is open.
 
-### Crafting menu
-- Tabs: Bases / Cores / Heads; part card (icon, name, cost, owned, Craft, Details)
-- Progress bar; footer note "Crafting only progresses while the game is not paused"
-- Details panel with actual stats
+## Inventory Menu
+The Inventory menu contains two categories:
+- Resources: Displays collected materials.
+- Tower Parts: Displays available Bases, Cores, and Heads.
 
-### Tower construction UI
-- Part wheel, hover tooltip, range/FoV preview; flow in [Tower Construction](systems/tower-construction.md)
+Inventory entries display their corresponding icons, names, and quantities.
 
-### Extractor prompt
-- Build question with cost line, Yes / No
+Opening Inventory pauses gameplay and darkens the background. Closing it resumes gameplay.
 
-### Pause menu
-- Resume / Restart / Main Menu; hidden when Inventory or Crafting owns the pause
+## Crafting Menu
+The Crafting menu allows players to create tower components using collected resources.
 
-### Game Over screen
-- Title, score line (kills, boss kills), Retry, Main Menu
+Players can browse three categories:
+- Bases
+- Cores
+- Heads
 
-### Visual style
-- Jersey 15 font, palette, panel styling, 1920×1080 reference resolution
+Each component displays its icon, name, crafting requirements, and owned quantity.
 
-### Feedback
-- Click and construction sounds, hit flashes, pickup FX
+Crafting provides a progress indicator and component details. Crafting progress uses gameplay time and therefore does not advance while gameplay is paused.
 
-### Corrections needed in the draft below
-- Resource list says Iron: actual resources are Wood, Ore, Crystals
+## Tower Construction Interface
+Players construct towers using a circular selection wheel positioned near the selected map tile.
 
----
+Construction consists of three stages:
 
-## Existing draft
+1. Select a Base, which appears on the map.
+2. Select a Core, which attaches to the Base.
+3. Select a Head, completing the tower assembly.
 
-> Written before this outline. Fold it into the sections above during the write-up pass, then delete this section.
+Hovering over a component icon displays its name.
 
-### Overview
-Endless Worlds TD uses a user interface designed to make resource management, tower construction, and gameplay navigation accessible to players. The interface provides information about available resources and tower parts while allowing players to interact with different menus during gameplay.
+After assembly, players rotate the tower Head toward the desired direction. A range and field-of-view preview shows the tower's attack coverage.
 
-### Resource HUD and Inventory
-The resource HUD displays the player's current resources, including Wood, Ore, and Iron.
+Players confirm the final orientation to complete construction.
 
-Players can open the Inventory menu using a configurable input binding. The Inventory displays collected resources and owned tower components, including Bases, Cores, and Heads.
+### Canceling Construction
+Unfinished construction can be canceled by:
+- Using the configurable cancel input.
+- Clicking outside the placement wheel.
+- Opening Inventory, Crafting, or the Pause Menu.
 
-While the Inventory is open:
-- Gameplay is paused.
-- The background is darkened.
-- The resource HUD is hidden.
-- Closing the Inventory resumes gameplay.
+Canceling destroys unfinished tower components without deducting them from inventory.
 
-### Crafting Menu
-The Crafting menu allows players to construct tower components using collected resources.
+## Resource Extractor Interface
+Players can spend resources to purchase extractors that generate additional materials.
 
-Each component has a crafting cost, and players can view the materials required before crafting.
+The extractor interface displays the resource cost and provides Yes and No options to confirm or cancel construction.
+
+## Pause Menu
+The Pause Menu provides:
+- Resume Game
+- Restart Game
+- Main Menu
+
+Opening the Pause Menu freezes gameplay, including enemy movement and tower attacks.
+
+The Pause Menu uses a darkened background to communicate the paused state.
+
+When Inventory or Crafting is open, gameplay remains paused without displaying the Pause Menu.
+
+## Game Over Screen
+When the player's base is destroyed, the Game Over screen displays the end of the session.
 
 The interface includes:
-- Available tower components.
-- Required crafting resources.
-- Owned component quantities.
-- A crafting timer and progress feedback.
+- Game Over title.
+- Score information, including enemy kills and boss kills.
+- Retry button.
+- Main Menu button.
 
-Opening the Crafting menu pauses gameplay and darkens the background. Players can switch between Inventory and Crafting without resuming gameplay.
+## Visual Style
+The interface uses a consistent visual style across gameplay menus.
 
-### Tower Placement Interface
-Tower construction uses a circular selection wheel positioned near the selected map tile.
+UI styling includes the Jersey 15 font, coordinated panel designs, and a reference resolution of 1920 × 1080.
 
-The construction process follows three stages:
+## Player Feedback
+The game provides feedback through:
+- Button and construction sound effects.
+- Tower placement and completion sounds.
+- Hover tooltips.
+- Crafting progress indicators.
+- Resource pickup effects.
+- Combat hit effects.
+- Gameplay prompts and error messages.
 
-1. Select a Base, which appears on the selected tile.
-2. Select a Core, which attaches to the Base.
-3. Select a Head, which attaches to the existing tower.
-
-The wheel displays available components using icons. Hovering over an icon displays the component's name.
-
-After selecting all three components, the player can rotate the tower Head toward the desired direction. A range preview displays the tower's attack coverage before placement is confirmed.
-
-### Tower Placement Cancellation
-Players can cancel unfinished tower construction by:
-- Right-clicking using a configurable input binding.
-- Clicking outside the circular selection wheel.
-- Opening the Inventory, Crafting, or Pause Menu.
-
-Canceling removes unfinished tower components and restores the normal placement interface.
-
-Inventory quantities are deducted only after construction and orientation are confirmed, so canceling does not consume tower parts.
-
-### Pause Menu
-The Pause Menu provides three main options:
-
-- Resume Game: Returns to active gameplay.
-- Restart Game: Restarts the current gameplay session.
-- Main Menu: Returns to the game's main menu.
-
-Players can open the Pause Menu using a configurable input binding.
-
-When paused, gameplay stops, including enemy movement and tower attacks. A dark overlay visually indicates the paused state.
-
-The Pause Menu remains hidden when Inventory or Crafting controls the paused state.
-
-### Implementation
-The interface is implemented using Unity UI, TextMeshPro, and Unity's Input System.
-
-Important scripts include:
-
-- `ResourceInventory.cs` - Tracks available resources.
-- `TowerPartInventory.cs` - Tracks owned tower components.
-- `GameMenuController.cs` - Controls Inventory and Crafting menus.
-- `TowerCraftingUI.cs` - Displays crafting options.
-- `TowerPlacementUI.cs` - Manages the circular placement wheel and tower construction interface.
-- `TowerWheelLayout.cs` - Positions tower selection icons around the wheel.
-- `PauseMenuUI.cs` - Controls the Pause Menu.
-- `GameManager.cs` - Manages gameplay states, including pausing and resuming.
-
-Input bindings are configurable through the Unity Inspector, allowing controls to be changed without modifying the scripts.
+These elements help players understand their actions and recognize changes in the game state.
