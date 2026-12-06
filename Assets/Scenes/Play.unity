@@ -4351,6 +4351,27 @@ MonoBehaviour:
   towerRangePreview: {fileID: 183259993}
   towerPartTooltip: {fileID: 822754167}
   tooltipText: {fileID: 1121928229}
+  cancelPlacementAction:
+    m_Name: Cancel Placement
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: bf1f3893-1883-449d-83e2-96ee5cfe3469
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 9b4d6f46-f5de-4531-b18c-9ffe0e275248
+      m_Path: <Mouse>/rightButton
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Cancel Placement
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  inventoryPanel: {fileID: 1669654440}
+  craftingPanel: {fileID: 1129692326}
+  pausePanel: {fileID: 243073517}
 --- !u!82 &453997685
 AudioSource:
   m_ObjectHideFlags: 0

@@ -1,4 +1,3 @@
-
 /***************************************************************
 * file: TowerPlacementUI.cs
 * author: Dylan Diaz
@@ -56,14 +55,28 @@ public class TowerPlacementUI : MonoBehaviour
     [Header("Tower Part Tooltip")]
     [SerializeField] private GameObject towerPartTooltip;
     [SerializeField] private TextMeshProUGUI tooltipText;
+    [Header("Placement Input")]
+    [SerializeField] private InputAction cancelPlacementAction =
+    new InputAction("Cancel Placement", InputActionType.Button);
+    [Header("Other Menus")]
+    [SerializeField] private GameObject inventoryPanel;
+    [SerializeField] private GameObject craftingPanel;
+    [SerializeField] private GameObject pausePanel;
 
     private TowerBaseData selectedBase;
     private TowerCoreData selectedCore;
     private TowerHeadData selectedHead;
-
     private TowerBaseManager orientingTower;
     private bool isChoosingOrientation = false;
     private int orientationStartFrame = -1;
+
+    // variable: ignoreOpeningClick
+    // purpose: Prevents the click that opened the wheel from canceling it.
+    private bool ignoreOpeningClick = false;
+
+    // variable: wheelOpenedFrame
+    // purpose: Tracks when the placement wheel first opened.
+    private int wheelOpenedFrame = -1;
 
     // function: Awake
     // purpose: Connects selection buttons and hover callbacks.
@@ -102,6 +115,12 @@ public class TowerPlacementUI : MonoBehaviour
     //          displays owned bases when a tile is selected.
     private void OnEnable()
     {
+        // Ignore the mouse click that originally opened the wheel.
+        ignoreOpeningClick =
+            Mouse.current != null && Mouse.current.leftButton.isPressed;
+        wheelOpenedFrame = Time.frameCount;
+
+        cancelPlacementAction.Enable();
         if (placementMenuContent != null)
         {
             placementMenuContent.SetActive(true);
@@ -508,12 +527,109 @@ public class TowerPlacementUI : MonoBehaviour
         );
     }
 
+    // function: OnDisable
+    // purpose: Disables the configurable cancellation input.
+    private void OnDisable()
+    {
+        cancelPlacementAction.Disable();
+    }
+
+    // function: isAnotherMenuOpen
+    // purpose: Checks whether Inventory, Crafting, or Pause is open.
+    private bool isAnotherMenuOpen()
+    {
+        return
+            (inventoryPanel != null && inventoryPanel.activeSelf) ||
+            (craftingPanel != null && craftingPanel.activeSelf) ||
+            (pausePanel != null && pausePanel.activeSelf);
+    }
+
+
+    // function: checkOutsideWheelClick
+    // purpose: Cancels unfinished construction when the player
+    //          clicks outside the circular selection wheel.
+    private void checkOutsideWheelClick()
+    {
+        if (isChoosingOrientation ||
+            Mouse.current == null ||
+            wheelContent == null ||
+            !Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            return;
+        }
+
+        // Ignore the click that originally opened the wheel.
+        if (ignoreOpeningClick)
+        {
+            ignoreOpeningClick = false;
+            return;
+        }
+
+        if (Time.frameCount == wheelOpenedFrame)
+        {
+            return;
+        }
+
+        Canvas canvas = wheelContent.GetComponentInParent<Canvas>();
+
+        if (canvas == null)
+        {
+            return;
+        }
+
+        Camera uiCamera =
+            canvas.renderMode == RenderMode.ScreenSpaceOverlay
+            ? null
+            : canvas.worldCamera;
+
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            wheelContent,
+            mousePosition,
+            uiCamera,
+            out Vector2 localPosition))
+        {
+            return;
+        }
+
+        // Determine whether the pointer is outside the circle.
+        Vector2 centerOffset =
+            localPosition - wheelContent.rect.center;
+
+        float radius = Mathf.Min(
+            wheelContent.rect.width,
+            wheelContent.rect.height
+        ) * 0.5f;
+
+        if (centerOffset.sqrMagnitude > radius * radius)
+        {
+            cancelTowerConstruction();
+        }
+    }
 
     // function: Update
     // purpose: Rotates the tower head toward the cursor
     //          and confirms orientation with a left-click.
     private void Update()
     {
+        // Cancel unfinished construction when another menu opens.
+        if (isAnotherMenuOpen())
+        {
+            cancelTowerConstruction();
+            return;
+        }
+
+        // Cancel construction using the Inspector-assigned binding.
+        if (cancelPlacementAction.WasPressedThisFrame())
+        {
+            cancelTowerConstruction();
+            return;
+        }
+
+        // Cancel when clicking outside the circular selection wheel.
+        checkOutsideWheelClick();
+        
         if (!isChoosingOrientation ||
             orientingTower == null ||
             Mouse.current == null ||
@@ -551,6 +667,54 @@ public class TowerPlacementUI : MonoBehaviour
         {
             confirmOrientation();
         }
+    }
+
+
+    // function: cancelTowerConstruction
+    // purpose: Removes unfinished tower parts, clears the
+    //          selection, and restores normal tile placement.
+    public void cancelTowerConstruction()
+    {
+        // Hide the tower's attack range preview.
+        if (towerRangePreview != null)
+        {
+            towerRangePreview.hidePreview();
+        }
+
+        // Remove the unfinished Base and any attached parts.
+        if (orientingTower != null)
+        {
+            Destroy(orientingTower.gameObject);
+            orientingTower = null;
+        }
+
+        // Reset the construction state.
+        selectedBase = null;
+        selectedCore = null;
+        selectedHead = null;
+
+        isChoosingOrientation = false;
+        orientationStartFrame = -1;
+
+        hidePartTooltip();
+
+        if (partSelectionPanel != null)
+        {
+            partSelectionPanel.SetActive(false);
+        }
+
+        // Restore tile selection and clear the selected tile.
+        if (towerPlacement != null)
+        {
+            towerPlacement.enabled = true;
+            towerPlacement.cancelPlacement();
+        }
+
+        // No inventory refund is necessary because parts
+        // are deducted only after orientation is confirmed.
+        gameObject.SetActive(false);
+
+        Debug.Log("Tower construction canceled.");
     }
 
     // function: confirmOrientation
