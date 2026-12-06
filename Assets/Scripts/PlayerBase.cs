@@ -21,6 +21,7 @@ public class PlayerBase : MonoBehaviour, IEnemyTarget, IHealthSource
     // but I don't think we have time
 
     [SerializeField] private float maxHealth = 100f;
+    [SerializeField] private float regenPerSecond = 0.5f;
     private float curHealth;
 
     public float MaxHealth => maxHealth;
@@ -40,6 +41,17 @@ public class PlayerBase : MonoBehaviour, IEnemyTarget, IHealthSource
     void OnDestroy()
     {
         if (Instance == this) Instance = null;
+    }
+
+    // function: Update
+    // purpose: Slowly regenerates health while alive and playing
+    void Update()
+    {
+        if (!IsAlive || curHealth >= maxHealth) return;
+        if (GameManager.Instance == null || GameManager.Instance.CurrentState != GameState.Play) return;
+
+        curHealth = Mathf.Min(maxHealth, curHealth + regenPerSecond * Time.deltaTime);
+        HealthChanged?.Invoke(curHealth, maxHealth);
     }
 
     // function: TakeDamage
