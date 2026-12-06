@@ -2,9 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/elemental-effects.md)
 
 **Related:** [Tower Cores](../content/tower-cores.md) · [Combat](combat.md) · [Enemies](../content/enemies.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 - Source of elements: cores (Flame → Fire, Ice → Ice, Shock → Lightning)
