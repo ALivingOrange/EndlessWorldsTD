@@ -3,7 +3,7 @@
 *authors: G. Valdiviez, Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 12/01/2026
+*date last modified: 12/05/2026
 *
 *purpose: Keeps track of targetable enemies and their health.
 *
@@ -109,8 +109,7 @@ public class EnemyHealth : MonoBehaviour
         {
             isDead = true;
             OnEnemyKilled?.Invoke(enemyData, transform.position);
-            // Might move loot drop functionality somewhere else later
-            GameManager.Instance.resInventory.addResource(enemyData.itemDrop, enemyData.itemDropCount);
+            ResourcePickupFX.Add(enemyData.itemDrop, enemyData.itemDropCount, transform.position);
             Destroy(gameObject);
         }
     }
