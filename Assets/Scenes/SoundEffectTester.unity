@@ -10790,11 +10790,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a283edb2802140cfb546732d36de8ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerPartInventoryTest
+  m_EditorClassIdentifier: Assembly-CSharp::StarterParts
   towerPartInventory: {fileID: 2082994922}
-  testBase: {fileID: 11400000, guid: 82dcb725d070876489cc41a4b88262f3, type: 2}
-  testCore: {fileID: 11400000, guid: 362cd7348720b2d4b981a0cf2e7f16fa, type: 2}
-  testHead: {fileID: 11400000, guid: 10478719ba685bd4a8a723140bb7611e, type: 2}
+  starterBase: {fileID: 11400000, guid: 82dcb725d070876489cc41a4b88262f3, type: 2}
+  starterCore: {fileID: 11400000, guid: 362cd7348720b2d4b981a0cf2e7f16fa, type: 2}
+  starterHead: {fileID: 11400000, guid: 10478719ba685bd4a8a723140bb7611e, type: 2}
 --- !u!114 &2082994922
 MonoBehaviour:
   m_ObjectHideFlags: 0

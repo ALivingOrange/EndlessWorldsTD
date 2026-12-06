@@ -7941,11 +7941,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a283edb2802140cfb546732d36de8ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerPartInventoryTest
+  m_EditorClassIdentifier: Assembly-CSharp::StarterParts
   towerPartInventory: {fileID: 2126714926}
-  testBase: {fileID: 11400000, guid: afd8918f498d3834f8bf1c20ce4f32ae, type: 2}
-  testCore: {fileID: 11400000, guid: 089c4d5dcef368a4abba5a330ec318f3, type: 2}
-  testHead: {fileID: 11400000, guid: 1503a6a3448d34d4d8b6d8866f92afbc, type: 2}
+  starterBase: {fileID: 11400000, guid: afd8918f498d3834f8bf1c20ce4f32ae, type: 2}
+  starterCore: {fileID: 11400000, guid: 089c4d5dcef368a4abba5a330ec318f3, type: 2}
+  starterHead: {fileID: 11400000, guid: 1503a6a3448d34d4d8b6d8866f92afbc, type: 2}
 --- !u!1 &2145176559
 GameObject:
   m_ObjectHideFlags: 0
