@@ -3,8 +3,6 @@
 
 **Related:** [Overview (Design)](design/overview.md) · [Documentation Style Guide](doc-style.md)
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Player & Map
