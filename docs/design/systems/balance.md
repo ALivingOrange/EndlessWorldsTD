@@ -2,9 +2,6 @@
 [↑Index](../../index.md)
 
 **Related:** [Economy](economy.md) · [Enemy Spawning & Difficulty](enemy-spawning.md) · [Tower Heads](../content/tower-heads.md) · [Enemies](../content/enemies.md)
-
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
 ## Outline
 
 ### Pacing targets (approved 2026-12-05)
