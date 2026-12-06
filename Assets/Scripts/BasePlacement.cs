@@ -3,27 +3,48 @@
  *author: Ethan Buff
  *class: CS 4700 – Game Development
  *assignment: Final Program
- *date last modified: 12/02/2026
+ *date last modified: 12/05/2026
  *
  *purpose: Opening phase where the player clicks a tile to put their
  *         base on. Enemies don't spawn until the base is placed.
  *
  ****************************************************************/
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class BasePlacement : MonoBehaviour
 {
     [SerializeField] private GridMap gridMap;
     [SerializeField] private Camera mainCamera;          // falls back to Camera.main
-    [SerializeField] private TowerPlacement towerPlacement; // optional, to block towers on the base tile
+    [SerializeField] private TowerPlacement towerPlacement; // used to block towers on the base tile
+
+    // === UI variables ==========
+    [Header("Ghost")]
     [SerializeField] private Color validTint = new Color(0.4f, 1f, 0.4f, 0.6f);
     [SerializeField] private Color invalidTint = new Color(1f, 0.3f, 0.3f, 0.6f);
-    [SerializeField] private string prompt = "Click a tile to place your base";
 
-    // True while waiting for the base, plus the frame it gets placed, so the
-    // placing click doesn't also open the tower menu
+    [Header("Prompt text")]
+    [SerializeField] private string prompt = "Click a tile to place your base";
+    [SerializeField] private string badTileMessage = "Can't build there";
+    [SerializeField] private string noPathMessage = "Enemies need a path to your base - pick a more open spot";
+    [SerializeField] private float messageDuration = 2f;   // seconds a message replaces the prompt
+
+    [Header("Prompt style")]
+    [SerializeField] private TMP_FontAsset promptFont;
+    [SerializeField] private Material promptMaterial;
+    [SerializeField] private float promptFontSize = 32f;
+    [SerializeField] private Color promptTextColor = new Color32(0xF4, 0xEC, 0xDC, 0xFF);
+    [SerializeField] private Color promptPanelColor = new Color32(0x1E, 0x1B, 0x2A, 0xD9);
+    [SerializeField] private Vector2 promptSize = new Vector2(1000f, 64f);  // reference-res units
+    [SerializeField] private float promptTopMargin = 24f;
+    [SerializeField] private int promptSortingOrder = 10;  // above other canvases
+    [SerializeField] private Vector2 referenceResolution = new Vector2(1920, 1080);
+
+    // True while waiting for the base & on the frame it gets placed so
+    // placing click doesn't also e.g. open the tower menu
     public static bool BlocksInput => active || Time.frameCount == placedFrame;
     private static bool active;
     private static int placedFrame = -1;
@@ -31,7 +52,8 @@ public class BasePlacement : MonoBehaviour
     private SpriteRenderer ghost;
     private string message;
     private float messageUntil;
-    private GUIStyle promptStyle;
+    private GameObject promptRoot;
+    private TMP_Text promptText;
 
     // function: Awake
     // purpose: Fills in missing references
@@ -39,6 +61,7 @@ public class BasePlacement : MonoBehaviour
     {
         if (mainCamera == null) mainCamera = Camera.main;
         if (towerPlacement == null) towerPlacement = FindAnyObjectByType<TowerPlacement>();
+        BuildPrompt();
     }
 
     // function: OnDestroy
@@ -70,12 +93,12 @@ public class BasePlacement : MonoBehaviour
 
         if (!terrainOkay)
         {
-            ShowMessage("Can't build there");
+            ShowMessage(badTileMessage);
             return;
         }
         if (!gridMap.PlaceBase(cell))
         {
-            ShowMessage("Enemies need a path to your base - pick a more open spot");
+            ShowMessage(noPathMessage);
             return;
         }
 
@@ -157,26 +180,72 @@ public class BasePlacement : MonoBehaviour
     private void ShowMessage(string text)
     {
         message = text;
-        messageUntil = Time.unscaledTime + 2f;
+        messageUntil = Time.unscaledTime + messageDuration;
     }
 
-    // function: OnGUI
-    // purpose: Draws the prompt at the top of the screen while placing
-    void OnGUI()
+    // function: LateUpdate
+    // purpose: Shows the prompt (or feedback message) while placing
+    void LateUpdate()
     {
-        if (!active) return;
+        if (promptRoot.activeSelf != active) promptRoot.SetActive(active);
+        if (active) promptText.text = Time.unscaledTime < messageUntil ? message : prompt;
+    }
 
-        if (promptStyle == null)
-        {
-            promptStyle = new GUIStyle(GUI.skin.box)
-            {
-                fontSize = 22,
-                alignment = TextAnchor.MiddleCenter,
-            };
-            promptStyle.normal.textColor = Color.white;
-        }
+    // function: BuildPrompt
+    // purpose: Creates a banner for the build prompt based on UI variables (see top of class)
+    //          For future projects I'm 100% making UI styling ScriptableObjects before any UI
+    private void BuildPrompt()
+    {
+        // Own canvas; dies with scene
+        promptRoot = new GameObject("BasePlacementPrompt", typeof(Canvas), typeof(CanvasScaler));
+        promptRoot.transform.SetParent(transform, false);
 
-        string text = Time.unscaledTime < messageUntil ? message : prompt;
-        GUI.Box(new Rect(Screen.width * 0.5f - 300f, 20f, 600f, 44f), text, promptStyle);
+        // Screen overlay (prioritized over other canvases)
+        Canvas canvas = promptRoot.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = promptSortingOrder;
+
+        // Match scene canvas scaling
+        CanvasScaler scaler = promptRoot.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = referenceResolution;
+        scaler.matchWidthOrHeight = 0.5f;
+
+        // Background panel
+        GameObject panel = new GameObject("Panel", typeof(Image));
+        panel.transform.SetParent(promptRoot.transform, false);
+        Image img = panel.GetComponent<Image>();
+        img.color = promptPanelColor;
+        img.raycastTarget = false; // don't block placement clicks
+
+        // Place in top-center of screen
+        RectTransform pr = img.rectTransform;
+        pr.anchorMin = pr.anchorMax = pr.pivot = new Vector2(0.5f, 1f);
+        pr.anchoredPosition = new Vector2(0f, -promptTopMargin);
+        pr.sizeDelta = promptSize;
+
+        // Make the text
+        GameObject label = new GameObject("Text", typeof(TextMeshProUGUI));
+        label.transform.SetParent(panel.transform, false);
+        promptText = label.GetComponent<TextMeshProUGUI>();
+
+        // Theme font/outline w/ fallback
+        if (promptFont != null) promptText.font = promptFont;
+        if (promptMaterial != null) promptText.fontSharedMaterial = promptMaterial;
+
+        // Centered text
+        promptText.fontSize = promptFontSize;
+        promptText.color = promptTextColor;
+        promptText.alignment = TextAlignmentOptions.Center;
+        promptText.raycastTarget = false;
+
+        // Fill panel
+        RectTransform tr = promptText.rectTransform;
+        tr.anchorMin = Vector2.zero;
+        tr.anchorMax = Vector2.one;
+        tr.offsetMin = tr.offsetMax = Vector2.zero;
+
+        // Hidden until LateUpdate shows it
+        promptRoot.SetActive(false);
     }
 }

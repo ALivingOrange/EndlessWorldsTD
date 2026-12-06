@@ -4,7 +4,7 @@
 * author: Dylan Diaz
 * class: CS 4700 - Game Development
 * assignment: Endless Worlds TD
-* date last modified: 11/25/2026
+* date last modified: 12/05/2026
 *
 * purpose: Switches between the Resources and
 * Tower Parts inventory tabs and highlights
@@ -29,11 +29,9 @@ public class InventoryTabs : MonoBehaviour
     [SerializeField]
     private Button towerPartsTabButton;
 
-    [SerializeField]
-    private Color selectedColor = new Color(0.35f, 0.60f, 0.85f);
-
-    [SerializeField]
-    private Color normalColor = new Color(0.55f, 0.65f, 0.75f);
+    // Multiplies on base color (doesn't replace)
+    [SerializeField] private Color selectedTint =
+        new Color(1.6f, 1.5f, 1.2f);
 
     // function: Awake
     // purpose: Selects the Resources tab by default.
@@ -100,19 +98,12 @@ public class InventoryTabs : MonoBehaviour
             return;
         }
 
-        Color color = selected ? selectedColor : normalColor;
+        // Hover/press tints stay as set on the Button
+        Color tint = selected ? selectedTint : Color.white;
 
         ColorBlock colors = button.colors;
-        colors.normalColor = color;
-        colors.highlightedColor = color;
-        colors.selectedColor = color;
-        colors.pressedColor = color;
-
+        colors.normalColor = tint;
+        colors.selectedColor = tint;
         button.colors = colors;
-
-        if (button.targetGraphic != null)
-        {
-            button.targetGraphic.color = color;
-        }
     }
 }
