@@ -29,6 +29,8 @@ public class ClickBehavior : MonoBehaviour
     {
         if (col == null || Mouse.current == null || Camera.main == null)
             return;
+        if (BasePlacement.BlocksInput)
+            return;
         if (!Mouse.current.leftButton.wasPressedThisFrame)
             return;
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
