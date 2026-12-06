@@ -15,12 +15,11 @@ MonoBehaviour:
   displayName: All Rounder Base
   craftingCosts:
   - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
-    amount: 2
-  - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
-    amount: 2
+    amount: 5
   - resource: {fileID: 11400000, guid: ad78719501ca2e37e8d0032c515114b8, type: 2}
     amount: 5
-  health: 10
+  partIcon: {fileID: 4474066908148442835, guid: 9592f22263211d3408871190f884da89, type: 3}
+  health: 20
   attackRange: 23
   visionAngle: 360
   turnSpeedModifier: 1

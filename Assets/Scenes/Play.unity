@@ -6847,22 +6847,25 @@ MonoBehaviour:
     unlockAt: 0
   - data: {fileID: 11400000, guid: 4aa3b95e6dfa412f9cb2d96d16aae0ce, type: 2}
     weight: 2
-    unlockAt: 2
+    unlockAt: 45
   - data: {fileID: 11400000, guid: 471ae9b1c559472da50b2af5893df668, type: 2}
     weight: 3
-    unlockAt: 4
+    unlockAt: 20
   - data: {fileID: 11400000, guid: 52c926b16ae63c083b505f511230fc34, type: 2}
     weight: 2
-    unlockAt: 10
-  baseInterval: 5
-  rampRate: 0.02
-  baseMaxAlive: 100
+    unlockAt: 75
+  baseInterval: 6
+  rampRate: 0.01
+  baseMaxAlive: 12
   capPerSecond: 0.1
   bossData: {fileID: 11400000, guid: ae888181fcac47efae2e6d7d073b94f7, type: 2}
-  bossAt: 1
+  bossAt: 180
   bossSlowdown: 3
   bossSpawnSound: {fileID: 8300000, guid: f0c506cdaa94ad84484a4da8a1de962f, type: 3}
   bossSpawnVolume: 1
+  healthPerTier: 0.4
+  ratePerTier: 0.25
+  capPerTier: 3
   intenseOnFill: 0.5
   intenseOffFill: 0.3
   intenseHold: 10
@@ -7737,7 +7740,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66978f64435171524a227705aa24aedf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBase
-  maxHealth: 1000
+  maxHealth: 200
+  regenPerSecond: 0.5
 --- !u!212 &912152230
 SpriteRenderer:
   serializedVersion: 3
@@ -8611,12 +8615,10 @@ MonoBehaviour:
   promptText: {fileID: 787840486}
   oreExtractorCost:
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
-    amount: 10
-  - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
-    amount: 2
+    amount: 15
   woodExtractorCost:
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
-    amount: 5
+    amount: 15
   oreExtractor: {fileID: 1276526853958659095, guid: 37240faf52cab3340950d09ec2ee853c, type: 3}
   woodExtractor: {fileID: 8765296309606790287, guid: 2957be14af222a944bb67708e6daa450, type: 3}
   worldGeneration: {fileID: 234357304}
@@ -9161,6 +9163,7 @@ MonoBehaviour:
   availableBases:
   - {fileID: 11400000, guid: afd8918f498d3834f8bf1c20ce4f32ae, type: 2}
   - {fileID: 11400000, guid: 42514f0c7e89d4f40ad8723e419e0de5, type: 2}
+  - {fileID: 11400000, guid: 82dcb725d070876489cc41a4b88262f3, type: 2}
   availableCores:
   - {fileID: 11400000, guid: 089c4d5dcef368a4abba5a330ec318f3, type: 2}
   - {fileID: 11400000, guid: a68e54e9d324f6147acb4e2e40edea3b, type: 2}
@@ -9169,11 +9172,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 362cd7348720b2d4b981a0cf2e7f16fa, type: 2}
   - {fileID: 11400000, guid: 572dc4e75805ca94ba20ad82c30a0235, type: 2}
   availableHeads:
-  - {fileID: 11400000, guid: 1503a6a3448d34d4d8b6d8866f92afbc, type: 2}
   - {fileID: 11400000, guid: ddf3bf7cdb10bcd49b6ad971c90c32cc, type: 2}
   - {fileID: 11400000, guid: a3846fdeaa526324ca2581f2e7c43167, type: 2}
   - {fileID: 11400000, guid: be9767e008551f742aaaf600d218e1be, type: 2}
   - {fileID: 11400000, guid: 8fc24f1c1ed142f4286a900a798663f0, type: 2}
+  - {fileID: 11400000, guid: b1f246297882de34ba2e37eb959ee002, type: 2}
   partDetailsUI: {fileID: 1129692327}
   towerPartInventory: {fileID: 2082994922}
   craftingRunner: {fileID: 11378766}

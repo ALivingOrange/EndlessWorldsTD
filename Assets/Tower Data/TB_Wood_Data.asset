@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Wood Base
   craftingCosts:
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
-    amount: 25
+    amount: 15
   partIcon: {fileID: 7638203719346370370, guid: b17b7f2f09700724e85eece4091c8773, type: 3}
   health: 50
   attackRange: 26

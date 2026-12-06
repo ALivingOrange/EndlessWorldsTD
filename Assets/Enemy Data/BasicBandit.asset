@@ -17,7 +17,7 @@ MonoBehaviour:
   swims: 0
   speed: 5
   itemDrop: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
-  itemDropCount: 5
+  itemDropCount: 8
   partDrop: {fileID: 0}
   sprite: {fileID: 4315225494862865599, guid: d86ebffaa8c7818f8a2ad0299c7918ee, type: 3}
   walk:
@@ -45,6 +45,6 @@ MonoBehaviour:
     - 0.2
     loop: 1
   attackRange: 5
-  attackDamage: 2
+  attackDamage: 1
   attackCooldown: 1.5
   projectile: {fileID: 4327226236091783472, guid: 263fc6eb500d05d30b01e43e5d6b3faf, type: 3}

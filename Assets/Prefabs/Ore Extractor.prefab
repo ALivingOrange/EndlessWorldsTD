@@ -105,6 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f1daf1869f17304e8c716ad0cc2731b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RescourceGeneration
-  rate: 10
+  rate: 3
   type: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
   inventory: {fileID: 0}
+  maxHealth: 40

@@ -16,8 +16,6 @@ MonoBehaviour:
   craftingCosts:
   - resource: {fileID: 11400000, guid: cbfd6f4e69a1640f9aa32e88d48d9271, type: 2}
     amount: 15
-  - resource: {fileID: 11400000, guid: 4ca88d080f1ab43ee9af6ca6429d82b4, type: 2}
-    amount: 2
   partIcon: {fileID: -7870458302363918643, guid: 479e32563bb032b4c8b9795047f6ddae, type: 3}
   projectilePrefab: {fileID: 3429183022777357808, guid: 8fa3f76aedd927246bee75e62c927d8e, type: 3}
   numOfProjectiles: 1

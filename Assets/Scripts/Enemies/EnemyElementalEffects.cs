@@ -3,7 +3,7 @@
 *author: G. Valdiviez & Ethan Buff
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 11/21/2026
+*date last modified: 12/05/2026
 *
 *purpose: This is how enemies are affected by elemental damage types.
 *         Made in a separate script to make this more universal.
@@ -16,7 +16,10 @@ public class EnemyElementalEffects : MonoBehaviour
 {
     [Header("Freeze Status Variables")]
     public bool IsFrozen { get; private set; }
+    [SerializeField] private float freezeDuration = 1.5f;
+    [SerializeField] private float freezeImmunity = 2f; // can't refreeze this long after thaw
     private float freezeTimer;
+    private float immuneTimer;
 
     [Header("Burn Status Variables")]
     public bool IsBurning { get; private set; }
@@ -40,6 +43,8 @@ public class EnemyElementalEffects : MonoBehaviour
     //          Calls other functions accordingly.
     void Update()
     {
+        if (immuneTimer > 0f) immuneTimer -= Time.deltaTime;
+
         // Checks if Frozen
         if (IsFrozen)
         {
@@ -50,6 +55,7 @@ public class EnemyElementalEffects : MonoBehaviour
             {
                 IsFrozen = false;
                 freezeTimer = 0f;
+                immuneTimer = freezeImmunity;
                 sprite.color = Color.white; // white = no tint
             }
         }
@@ -86,15 +92,16 @@ public class EnemyElementalEffects : MonoBehaviour
 
     // Function: ApplyFreeze
     // Purpose: Upon being hit with an ice DamageType projectile, applies freeze to enemy.
-    public void ApplyFreeze(float duration)
+    //          Ignored while frozen or briefly after thawing (no permafreeze)
+    public void ApplyFreeze()
     {
-        if (duration <= 0f || IsFrozen)
+        if (freezeDuration <= 0f || IsFrozen || immuneTimer > 0f)
         {
             return;
         }
 
         IsFrozen = true;
-        freezeTimer = Mathf.Max(freezeTimer, duration);
+        freezeTimer = freezeDuration;
     }
 
     public void ApplyBurn(float duration, float damagePerTick)

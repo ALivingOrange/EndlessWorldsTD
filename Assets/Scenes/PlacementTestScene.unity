@@ -6952,7 +6952,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 362cd7348720b2d4b981a0cf2e7f16fa, type: 2}
   - {fileID: 11400000, guid: 572dc4e75805ca94ba20ad82c30a0235, type: 2}
   availableHeads:
-  - {fileID: 11400000, guid: 1503a6a3448d34d4d8b6d8866f92afbc, type: 2}
   - {fileID: 11400000, guid: ddf3bf7cdb10bcd49b6ad971c90c32cc, type: 2}
   - {fileID: 11400000, guid: a3846fdeaa526324ca2581f2e7c43167, type: 2}
   - {fileID: 11400000, guid: be9767e008551f742aaaf600d218e1be, type: 2}
@@ -10407,7 +10406,7 @@ MonoBehaviour:
   towerPartInventory: {fileID: 2056487968}
   starterBase: {fileID: 11400000, guid: afd8918f498d3834f8bf1c20ce4f32ae, type: 2}
   starterCore: {fileID: 11400000, guid: 089c4d5dcef368a4abba5a330ec318f3, type: 2}
-  starterHead: {fileID: 11400000, guid: 1503a6a3448d34d4d8b6d8866f92afbc, type: 2}
+  starterHead: {fileID: 11400000, guid: be9767e008551f742aaaf600d218e1be, type: 2}
 --- !u!1 &2057450475
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,7 +15,8 @@ MonoBehaviour:
   displayName: Ice Core
   craftingCosts:
   - resource: {fileID: 11400000, guid: ad78719501ca2e37e8d0032c515114b8, type: 2}
-    amount: 25
+    amount: 20
+  partIcon: {fileID: -2488180497182310421, guid: aadafce2907a4d34e874f32b74a1fecb, type: 3}
   damageModifier: 0.5
   fireIntervalModifier: 1.2
   areaOfEffectModifier: 1.5

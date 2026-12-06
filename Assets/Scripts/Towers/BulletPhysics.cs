@@ -73,7 +73,7 @@ public class BulletPhysics : MonoBehaviour
         {
             if (damageType == DamageType.Ice)
             {
-                effects.ApplyFreeze(3f);
+                effects.ApplyFreeze();
             }
             else if (damageType == DamageType.Fire)
             {
