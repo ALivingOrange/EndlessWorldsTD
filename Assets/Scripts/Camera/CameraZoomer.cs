@@ -1,12 +1,12 @@
 /***************************************************************
-*file: CameraZoom.cs
-*author: (FILL THIS IN!)
+*file: CameraZoomer.cs
+*author: J. Johnson
 *class: CS 4700 – Game Development
 *assignment: program 4
 *date last modified: 12/04/2026
 *
-*purpose: (FILL THIS IN!)
-*
+*purpose: Reads the scroll wheel to zoom the camera in and out
+*         within bounds.
 ****************************************************************/
 using System.Collections;
 using System.Collections.Generic;
