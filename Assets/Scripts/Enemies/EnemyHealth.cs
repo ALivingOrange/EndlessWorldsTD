@@ -12,7 +12,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyHealth : MonoBehaviour
+public class EnemyHealth : MonoBehaviour, IHealthSource
 {
     // provides identity and position on death for any visual effects
     public static event Action<EnemyData, Vector3> OnEnemyKilled;
@@ -23,10 +23,15 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private AudioClip hitSound;
     [SerializeField, Range(0f, 1f)] private float hitVolume = 1f;
 
+    private float maxHealth;
     private EnemyData enemyData;
     private bool isDead;
     private SpriteRenderer sprite;
 
+
+    public event Action<float, float> HealthChanged; // current, max
+    public float CurHealth => curHealth;
+    public float MaxHealth => maxHealth;
 
     // Every enemy currently alive in the scene. Readonly public access
     private static readonly List<EnemyHealth> active = new List<EnemyHealth>();
@@ -42,8 +47,13 @@ public class EnemyHealth : MonoBehaviour
     {
         this.enemyData = enemyData;
         this.curHealth = enemyData.health;
+        this.maxHealth = enemyData.health;
         sprite = GetComponent<SpriteRenderer>();
         ApplySprite();
+
+        // only bosses get a health bar
+        if (enemyData.isBoss && GetComponent<BaseHealthBar>() == null)
+            gameObject.AddComponent<BaseHealthBar>();
     }
 
     // function: ApplySprite
@@ -100,6 +110,7 @@ public class EnemyHealth : MonoBehaviour
         }
 
         curHealth -= damage;
+        HealthChanged?.Invoke(Mathf.Max(curHealth, 0f), maxHealth);
 
         // damage flash
         sprite.color = Color.gray;

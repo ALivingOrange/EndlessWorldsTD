@@ -3,7 +3,7 @@
 *author: G. Valdiviez
 *class: CS 4700 – Game Development
 *assignment: Final Program
-*date last modified: 12/2/2026
+*date last modified: 12/5/2026
 *
 *purpose: Allows the Towers bases to function as intended by the development team
 *         Let's tower heads and cores be attached to the base, giving it a place to shoot from and a general type of damage.
@@ -21,7 +21,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
-public class TowerBaseManager : MonoBehaviour, IEnemyTarget
+public class TowerBaseManager : MonoBehaviour, IEnemyTarget, IHealthSource
 {
     [Header("Tower Base Data")]
     public TowerBaseData baseData;
@@ -39,6 +39,15 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
     public Transform Target { get; private set; }
     public bool IsPlacing { get; private set; } = false;
     public event Action Died;
+    public event Action<float, float> HealthChanged; // current, max
+    public float CurHealth => currentHP;
+    public float MaxHealth => baseData.health;
+
+    [Header("Damage Flash")]
+    public Color flashColor = Color.red;
+    public float flashDuration = 0.1f;
+    private SpriteRenderer[] flashRenderers;
+    private Color[] flashOriginals;
 
     // function: IsTowerComplete
     // Purpose: Determines whether a base has an accompanying core and head (requirements for a functional tower)
@@ -103,14 +112,21 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
         return baseData.visionAngle;
     }
 
+    // function: Awake
+    // Purpose: Sets HP early so the health bar reads it in OnEnable
+    void Awake()
+    {
+        currentHP = baseData.health;
+    }
+
     // function: Start
     // Purpose: Called on the frame when this script is enabled.
     //          If there are already parts on the tower, it will Initialize() them
-    //          Initializes currentHP and currentRange in line with TowerBaseData.cs
+    //          Initializes currentRange in line with TowerBaseData.cs
     void Start()
     {
-        currentHP = baseData.health;
         currentRange = baseData.attackRange;
+        HealthChanged?.Invoke(currentHP, MaxHealth);
 
         if (attachedHead != null)
         {
@@ -209,7 +225,9 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
     public void TakeDamage(float damage)
     {
         currentHP -= damage;
+        HealthChanged?.Invoke(Mathf.Max(0f, currentHP), MaxHealth);
 
+        if (currentHP > 0f) Flash();
 
         if (currentHP <= 0f) 
         {
@@ -231,6 +249,37 @@ public class TowerBaseManager : MonoBehaviour, IEnemyTarget
 
     }
 
+
+    // function: Flash
+    // Purpose: Tints every tower sprite briefly on hit. Gathers sprites per hit since parts attach later
+    void Flash()
+    {
+        if (flashRenderers == null) // not mid-flash, so colors are originals
+        {
+            flashRenderers = GetComponentsInChildren<SpriteRenderer>();
+            flashOriginals = Array.ConvertAll(flashRenderers, r => r.color);
+        }
+        for (int i = 0; i < flashRenderers.Length; i++)
+        {
+            // sprite alpha shouldn't change on tint
+            Color c = flashColor;
+            c.a = flashOriginals[i].a;
+            if (flashRenderers[i] != null) flashRenderers[i].color = c;
+        }
+        CancelInvoke(nameof(Untint));
+        Invoke(nameof(Untint), flashDuration);
+    }
+
+    // function: Untint
+    // Purpose: Restores sprite colors after Flash
+    void Untint()
+    {
+        for (int i = 0; i < flashRenderers.Length; i++)
+        {
+            if (flashRenderers[i] != null) flashRenderers[i].color = flashOriginals[i];
+        }
+        flashRenderers = null;
+    }
 
     // function: AttachCore
     // Purpose: Attaches a core to the base. This isn't fully implement yet.

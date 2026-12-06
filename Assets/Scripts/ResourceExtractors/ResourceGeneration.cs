@@ -9,10 +9,11 @@
 *         Extractors can be attacked and revert to a node on death.
 *
 ****************************************************************/
+using System;
 using System.Collections;
 using UnityEngine;
 
-public class RescourceGeneration : MonoBehaviour, IEnemyTarget
+public class RescourceGeneration : MonoBehaviour, IEnemyTarget, IHealthSource
 {
     [SerializeField]
     public float rate;
@@ -32,6 +33,9 @@ public class RescourceGeneration : MonoBehaviour, IEnemyTarget
 
     public Vector3 Position => transform.position;
     public bool IsAlive => curHealth > 0f;
+    public float CurHealth => curHealth;
+    public float MaxHealth => maxHealth;
+    public event Action<float, float> HealthChanged; // current, max
 
     void Awake()
     {
@@ -39,6 +43,8 @@ public class RescourceGeneration : MonoBehaviour, IEnemyTarget
         sprite = GetComponentInChildren<SpriteRenderer>();
         if (sprite != null)
             baseColor = sprite.color;
+        if (GetComponent<BaseHealthBar>() == null)
+            gameObject.AddComponent<BaseHealthBar>();
     }
 
     void OnEnable() { EnemyTargets.Register(this); }
@@ -77,6 +83,7 @@ public class RescourceGeneration : MonoBehaviour, IEnemyTarget
         if (!IsAlive) return;
 
         curHealth = Mathf.Max(0f, curHealth - damage);
+        HealthChanged?.Invoke(curHealth, maxHealth);
         if (curHealth > 0f)
         {
             if (sprite != null)

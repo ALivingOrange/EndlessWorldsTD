@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 3624450729994498103}
   - component: {fileID: 412079210486205966}
   - component: {fileID: 528205364733521070}
+  - component: {fileID: 3967094654951836837}
   m_Layer: 0
   m_Name: TB_All_Rounder
   m_TagString: Tower Base
@@ -205,6 +206,28 @@ MonoBehaviour:
   socket: {fileID: 1202578918718088515}
   attachedCore: {fileID: 0}
   attachedHead: {fileID: 0}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashDuration: 0.1
+--- !u!114 &3967094654951836837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2409416576629545258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3558bdfc2ed94f3d8b1a9f9ca72398fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BaseHealthBar
+  width: 2
+  height: 0.25
+  gapAboveBase: 0.2
+  sortingOrder: 20
+  backgroundColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.85}
+  fullColor: {r: 0.2, g: 0.85, b: 0.25, a: 1}
+  emptyColor: {r: 0.9, g: 0.15, b: 0.15, a: 1}
+  hideWhenFull: 0
 --- !u!1 &4005604417296925180
 GameObject:
   m_ObjectHideFlags: 0

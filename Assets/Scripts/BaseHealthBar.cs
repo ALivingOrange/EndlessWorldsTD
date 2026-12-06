@@ -3,14 +3,13 @@
  *author: Ethan Buff
  *class: CS 4700 – Game Development
  *assignment: Final Program
- *date last modified: 12/02/2026
+ *date last modified: 12/05/2026
  *
- *purpose: Draws a world-space health bar above the player's base
+ *purpose: Draws a world-space health bar above the player's base or a tower
  *
  ****************************************************************/
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerBase))]
 public class BaseHealthBar : MonoBehaviour
 {
     [SerializeField] private float width = 2f;        // world units
@@ -20,8 +19,9 @@ public class BaseHealthBar : MonoBehaviour
     [SerializeField] private Color backgroundColor = new Color(0.1f, 0.1f, 0.1f, 0.85f);
     [SerializeField] private Color fullColor = new Color(0.2f, 0.85f, 0.25f);
     [SerializeField] private Color emptyColor = new Color(0.9f, 0.15f, 0.15f);
+    [SerializeField] private bool hideWhenFull = false;
 
-    private PlayerBase playerBase;
+    private IHealthSource source;
     private SpriteRenderer baseRenderer;
     private Transform barRoot;
     private Transform fill;
@@ -33,8 +33,8 @@ public class BaseHealthBar : MonoBehaviour
     // purpose: Builds the bar's background and fill sprites
     void Awake()
     {
-        playerBase = GetComponent<PlayerBase>();
-        baseRenderer = GetComponent<SpriteRenderer>();
+        source = GetComponent<IHealthSource>();
+        baseRenderer = GetComponentInChildren<SpriteRenderer>();
 
         barRoot = new GameObject("BaseHealthBar").transform;
 
@@ -49,26 +49,25 @@ public class BaseHealthBar : MonoBehaviour
     }
 
     // function: OnEnable
-    // purpose: Subscribes to the base's health updates
+    // purpose: Subscribes to the owner's health updates
     void OnEnable()
     {
-        playerBase.HealthChanged += OnHealthChanged;
-        if (barRoot != null) barRoot.gameObject.SetActive(true);
-        OnHealthChanged(playerBase.CurHealth, playerBase.MaxHealth);
+        source.HealthChanged += OnHealthChanged;
+        OnHealthChanged(source.CurHealth, source.MaxHealth);
     }
 
     // function: Start
-    // purpose: Syncs with the base's health once every Awake has run
+    // purpose: Syncs with the owner's health once every Awake has run
     void Start()
     {
-        OnHealthChanged(playerBase.CurHealth, playerBase.MaxHealth);
+        OnHealthChanged(source.CurHealth, source.MaxHealth);
     }
 
     // function: OnDisable
     // purpose: Unsubscribes and hides the bar
     void OnDisable()
     {
-        playerBase.HealthChanged -= OnHealthChanged;
+        source.HealthChanged -= OnHealthChanged;
         if (barRoot != null) barRoot.gameObject.SetActive(false);
     }
 
@@ -80,7 +79,7 @@ public class BaseHealthBar : MonoBehaviour
     }
 
     // function: LateUpdate
-    // purpose: Keeps the bar positioned above the base (the base can move on map build)
+    // purpose: Keeps the bar positioned above its owner (the base can move on map build)
     void LateUpdate()
     {
         float top = baseRenderer != null ? baseRenderer.bounds.max.y : transform.position.y;
@@ -88,7 +87,7 @@ public class BaseHealthBar : MonoBehaviour
     }
 
     // function: OnHealthChanged
-    // purpose: Updates the fill amount when the base takes damage
+    // purpose: Updates the fill amount when the owner takes damage
     private void OnHealthChanged(float current, float max)
     {
         SetFraction(max > 0f ? current / max : 0f);
@@ -96,12 +95,14 @@ public class BaseHealthBar : MonoBehaviour
 
     // function: SetFraction
     // purpose: Shrinks the fill from the right and blends its color toward red
+    //          Optionally hides the whole bar at full health
     private void SetFraction(float fraction)
     {
         fraction = Mathf.Clamp01(fraction);
         fill.localScale = new Vector3(width * fraction, height, 1f);
         fillRenderer.color = Color.Lerp(emptyColor, fullColor, fraction);
         fillRenderer.enabled = fraction > 0f;
+        barRoot.gameObject.SetActive(enabled && !(hideWhenFull && fraction >= 1f));
     }
 
     // function: CreateQuad

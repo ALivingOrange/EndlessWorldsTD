@@ -11,7 +11,7 @@
 using System;
 using UnityEngine;
 
-public class PlayerBase : MonoBehaviour, IEnemyTarget
+public class PlayerBase : MonoBehaviour, IEnemyTarget, IHealthSource
 {
     public static PlayerBase Instance { get; private set; }
 
