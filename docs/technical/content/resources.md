@@ -1,7 +1,7 @@
 # Resources
 [↑Index](../../index.md) | [Design](../../design/content/resources.md)
 
-**Related:** [Inventory](../systems/inventory.md) · [Resource Nodes & Extractors](../systems/resource-extractors.md) · [Enemies](enemies.md)
+**Related:** [Inventory](../systems/inventory.md) · [Resource Nodes & Extractors](../systems/resource-extractors.md) · [Enemy Data](enemy-data.md)
 
 **Source:** `Assets/Scripts/Inventory/Resource.cs` · `Assets/ResourceData/` · `Assets/Sprites/Resource/`
 

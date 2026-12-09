@@ -1,7 +1,7 @@
 # Health & Damage
 [↑Index](../../index.md) | [Design](../../design/systems/combat.md)
 
-**Related:** [Projectiles](projectiles.md) · [Enemy AI](enemy-ai.md) · [Player Base](player-base.md) · [Resource Nodes & Extractors](resource-extractors.md) · [Events & Registries](../events-and-registries.md)
+**Related:** [Projectiles](projectiles.md) · [Enemies](enemies.md) · [Player Base](player-base.md) · [Resource Nodes & Extractors](resource-extractors.md) · [Events & Registries](../events-and-registries.md)
 
 **Source:** `Assets/Scripts/IEnemyTarget.cs` · `Assets/Scripts/IHealthSource.cs` · `Assets/Scripts/BaseHealthBar.cs` · `Assets/Scripts/Enemies/EnemyHealth.cs`
 

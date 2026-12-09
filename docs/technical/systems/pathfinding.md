@@ -1,7 +1,7 @@
 # Pathfinding
 [↑Index](../../index.md) | [Design](../../design/content/terrain.md)
 
-**Related:** [Enemy AI](enemy-ai.md) · [Map Generation](map-generation.md) · [Player Base](player-base.md) · [Enemy Spawning](enemy-spawning.md)
+**Related:** [Enemies](enemies.md) · [Map Generation](map-generation.md) · [Player Base](player-base.md) · [Enemy Spawning](enemy-spawning.md)
 
 **Source:** `Assets/Scripts/Enemies/GridMap.cs` · `Assets/Scripts/Enemies/FlowField.cs` · `Assets/Scripts/Enemies/AITile.cs` · `Assets/Scripts/Enemies/AITileGrid.cs` · `Assets/Scripts/Enemies/MinHeap.cs` · `Assets/Scripts/Enemies/Direction.cs`
 

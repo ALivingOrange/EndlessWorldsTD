@@ -1,7 +1,7 @@
 # Enemy Spawning
 [↑Index](../../index.md) | [Design](../../design/systems/enemy-spawning.md)
 
-**Related:** [Enemy AI](enemy-ai.md) · [Pathfinding](pathfinding.md) · [Audio](audio.md) · [Enemies](../content/enemies.md)
+**Related:** [Enemies](enemies.md) · [Pathfinding](pathfinding.md) · [Audio](audio.md) · [Enemy Data](../content/enemy-data.md)
 
 **Source:** `Assets/Scripts/Enemies/EnemySpawner.cs` · `Assets/Scripts/Enemies/SpawnIndicator.cs` · `Assets/Scripts/Enemies/GridMap.cs`
 

@@ -1,5 +1,5 @@
 # Enemies
-[↑Index](../../index.md) | [Technical: Enemies](../../technical/content/enemies.md) | [Technical: Enemy AI](../../technical/systems/enemy-ai.md)
+[↑Index](../../index.md) | [Technical: Enemy Data](../../technical/content/enemy-data.md) | [Technical: Enemies](../../technical/systems/enemies.md)
 
 **Related:** [Enemy Spawning & Difficulty](../systems/enemy-spawning.md) · [Combat](../systems/combat.md) · [Worlds](worlds.md)
 

@@ -1,7 +1,7 @@
 # Enemies
 [↑Index](../../index.md) | [Design](../../design/content/enemies.md)
 
-**Related:** [Enemy AI](../systems/enemy-ai.md) · [Enemy Spawning](../systems/enemy-spawning.md) · [Pathfinding](../systems/pathfinding.md)
+**Related:** [Enemies](../systems/enemies.md) · [Enemy Spawning](../systems/enemy-spawning.md) · [Pathfinding](../systems/pathfinding.md)
 
 **Source:** `Assets/Scripts/Enemies/EnemyData.cs` · `Assets/Enemy Data/` · `Assets/Prefabs/EnemyFab.prefab` · `Assets/Sprites/Enemy/`
 

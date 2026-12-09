@@ -36,7 +36,7 @@ Design docs cover what the game is and why. Technical docs cover how it's built.
 |---|---|---|
 | Towers | [Design](design/content/towers.md) | [Technical](technical/content/towers.md) |
 | Tower Bases / Cores / Heads | [Bases](design/content/tower-bases.md) · [Cores](design/content/tower-cores.md) · [Heads](design/content/tower-heads.md) | [Technical](technical/content/towers.md) |
-| Enemies | [Design](design/content/enemies.md) | [Data](technical/content/enemies.md) · [AI](technical/systems/enemy-ai.md) |
+| Enemies | [Design](design/content/enemies.md) | [Enemy Data](technical/content/enemy-data.md) · [Enemies](technical/systems/enemies.md) |
 | Resources | [Design](design/content/resources.md) | [Technical](technical/content/resources.md) |
 | Terrain | [Design](design/content/terrain.md) | [Map Generation](technical/systems/map-generation.md) · [Pathfinding](technical/systems/pathfinding.md) |
 | Worlds | [Design](design/content/worlds.md) | [Technical](technical/content/worlds.md) |
@@ -53,14 +53,14 @@ Design docs cover what the game is and why. Technical docs cover how it's built.
 ### Systems
 - Core: [Game Manager](technical/systems/game-manager.md) · [Save/Load](technical/systems/save-load.md)
 - World: [Map Generation](technical/systems/map-generation.md) · [World Rendering](technical/systems/world-rendering.md) · [Pathfinding](technical/systems/pathfinding.md)
-- Enemies: [Enemy AI](technical/systems/enemy-ai.md) · [Enemy Spawning](technical/systems/enemy-spawning.md)
+- Enemies: [Enemies](technical/systems/enemies.md) · [Enemy Spawning](technical/systems/enemy-spawning.md)
 - Combat: [Health & Damage](technical/systems/health-and-damage.md) · [Projectiles](technical/systems/projectiles.md) · [Elemental Effects](technical/systems/elemental-effects.md)
 - Building: [Tower Construction](technical/systems/tower-construction.md) · [Player Base](technical/systems/player-base.md) · [Resource Nodes & Extractors](technical/systems/resource-extractors.md)
 - Economy: [Inventory](technical/systems/inventory.md) · [Crafting](technical/systems/crafting.md)
 - Presentation: [Menus & HUD](technical/systems/menus-and-hud.md) · [Audio](technical/systems/audio.md) · [Camera](technical/systems/camera.md) · [Input](technical/systems/input.md)
 
 ### Content
-- [Towers](technical/content/towers.md) · [Enemies](technical/content/enemies.md) · [Resources](technical/content/resources.md) · [Worlds](technical/content/worlds.md)
+- [Towers](technical/content/towers.md) · [Enemy Data](technical/content/enemy-data.md) · [Resources](technical/content/resources.md) · [Worlds](technical/content/worlds.md)
 
 ### Tooling & Quality
 - [Testing](technical/testing.md) · [Editor Tools & Debugging](technical/editor-tools.md) · [Known Issues & Tech Debt](technical/known-issues.md)
