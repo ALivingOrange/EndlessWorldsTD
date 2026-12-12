@@ -1,6 +1,28 @@
 # Map Generation
-[↑Index](../../index.md)
-[Design](../../design/systems/map-generation.md)
+[↑Index](../../index.md) | [Design: Map Generation](../../design/systems/map-generation.md) | [Design: Terrain](../../design/content/terrain.md)
+
+**Related:** [World Rendering](world-rendering.md) · [Pathfinding](pathfinding.md) · [Resource Nodes & Extractors](resource-extractors.md) · [Worlds](../content/worlds.md)
+
+**Source:** `Assets/Scripts/World Generation/` · `Assets/Worldgen Data/DefaultWorldgen.asset`
+
+> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
+
+## Outline
+
+- Classes: `WorldGeneration`, `WorldGenerationSettings`, `WorldTiles` + `TerrainType`, `WorldBounds`, `WorldGenerationRunner`
+- Settings reference table with `DefaultWorldgen` values (160 × 100, tile 1, noise 0.07, thresholds 0.30 / 0.58 / 0.78, smoothing 2, minimums, `maxGen` 10, `resources` 10)
+- Pipeline: `CreateGrid` → `GenerateTerrain` (Perlin + random offset) → `TerrainSmoothing` (8-neighbor majority × N) → `CheckMap` (buildable / walkable / `findImpassableTiles` reachability) → retry → `ResourcePoints` → `Generated`
+- Per-terrain tile properties (walkable, isWater, difficulty)
+- Coordinates: `GetTile`, `GetTileAt`, `Columns` / `Rows` / `TileSize`
+- Who triggers generation (`GridMap.Start` vs `WorldGenerationRunner`); which settings asset `Play` uses
+- Extending: adding a terrain type
+- Draft fixes: `MapGenerator` / `WorldGenSpecs` names are outdated
+
+---
+
+## Existing draft
+
+> Written before this outline. Fold it into the sections above during the write-up pass, then delete this section.
 
 In its initial pass, the MapGenerator is only concerned with placing three types of features: Impassable terrain, water, and difficulty. The first two are both boolean; that is, terrain is either impassable or not, and either water or not. Difficulty is a float, which should generally be within 1.0 to 5.0. This isn't a hard limit and in the future worlds may be able to make terrain with less than 1.0 difficulty or greater than 5.0. However, difficulty should **never** be negative.
 
@@ -29,4 +51,4 @@ TerrainSmoothing() is pretty simple to understand. The program creates a list th
 
 In addition to WorldGeneration.cs, there is also the WorldGenerationSettings.cs script. The WorldGenerationSettings.cs script allows any developer to see all of the values that are able to be changed, ranging from the world bounds to tile terrain type to the amount of resources generated, etc. It makes it easier for testing so there’s no back and forth changing the code to test a generated world. This should also allow for game manager to use and create a settings menu where the player can change the different float values for more custom generation.
 
-Lastly, there is the WorldVisualizer.cs script. This script handles the basic visuals of the generated world. Depending on the tile terrain type, the WorldVisualizer.cs script creates a 3D vector using different colors to represent the terrain type, green for walkable, yellow for rough, blue for water, and grey for cliff in which these colors can also be changed through the inspector scene. The OnDrawGizmos() function will take the generated tiles and draw it onto Unity’s game scene to display the world that was generated. 
+Lastly, there is the WorldVisualizer.cs script. This script handles the basic visuals of the generated world. Depending on the tile terrain type, the WorldVisualizer.cs script creates a 3D vector using different colors to represent the terrain type, green for walkable, yellow for rough, blue for water, and grey for cliff in which these colors can also be changed through the inspector scene. The OnDrawGizmos() function will take the generated tiles and draw it onto Unity’s game scene to display the world that was generated.

@@ -1,27 +1,70 @@
 # Economy
-[↑Index](../../index.md)
+[↑Index](../../index.md) | [Technical](../../technical/systems/inventory.md)
+
+**Related:** [Resources](../content/resources.md) · [Crafting](crafting.md) · [Resource Nodes & Extractors](resource-extractors.md) · [Balance & Pacing](balance.md)
+
 
 ## Overview
-Endless Worlds TD uses a resource-based economy where players collect materials and use them to craft defensive tower components. The economy encourages players to manage available resources and decide which towers to construct.
+Endless Worlds TD uses a resource-based economy that connects enemy combat, resource collection, extractors, crafting, and tower construction.
 
-## Resources
-The resource system supports multiple material types, including:
+Players must decide how to spend their available materials between constructing new defensive towers, crafting stronger components, and purchasing resource extractors.
 
-- Wood
-- Ore
-- Iron
+## Economy Goals
+The economy encourages strategic resource management throughout gameplay.
 
-Resources are stored in the player's inventory and displayed through the resource HUD.
+Players must balance:
+- Investing resources in immediate defenses.
+- Crafting different tower Bases, Cores, and Heads.
+- Purchasing extractors to increase future resource production.
+- Saving materials for more expensive tower components.
 
-Each resource type is represented using a ScriptableObject, allowing resource information to be configured in Unity.
+These decisions influence how players expand their defenses and respond to increasingly difficult enemies.
 
-## Resource Collection
-Players earn resources by defeating enemies. When an enemy is killed, resources are automatically added to the player's inventory without requiring manual collection.
+## Resources and Tiers
+The game currently uses three primary resources:
 
-Collected resources can be used to craft tower Bases, Cores, and Heads. The resource HUD updates to display the player's current resource quantities.
+### Wood
+Wood is a basic crafting material used for introductory tower components and purchasing resource extractors.
 
-## Crafting System
-Players use collected resources to craft tower parts.
+### Ore
+Ore is used to craft upgraded tower components, allowing players to strengthen their defenses.
+
+### Crystals
+Crystals are used for elemental tower components and specialized crafting options.
+
+Resource quantities are stored in the player's inventory and displayed through the resource HUD.
+
+## Resource Income
+
+### Enemy Drops
+Players earn resources by defeating enemies.
+
+Different enemy types provide different materials. For example:
+- Basic Bandits provide Wood.
+- Beefy enemies and Bosses provide Ore.
+- Riders and Sharks provide Crystals.
+
+Resources are automatically awarded when enemies are defeated, with a pickup animation providing visual feedback.
+
+Specific enemy resource drops are documented in the Enemies section.
+
+### Resource Extractors
+Players can purchase resource extractors using collected materials.
+
+Extractors generate additional resources over time, providing an alternative source of income beyond defeating enemies.
+
+Different extractor types produce different materials, allowing players to invest in the resources they need for future crafting.
+
+### Starter Tower Parts
+Players begin with five components of each tower part category, allowing them to construct initial defenses before crafting additional components.
+
+### Boss Rewards
+Defeating bosses can reward special tower components, including the Roulette Head.
+
+These rewards provide additional customization options beyond standard crafting.
+
+## Crafting and Resource Spending
+Resources are primarily spent on crafting tower components and purchasing resource extractors.
 
 Tower components are divided into three categories:
 
@@ -29,49 +72,63 @@ Tower components are divided into three categories:
 2. Cores
 3. Heads
 
-Each component has its own resource requirements, allowing different parts to have different crafting costs.
+Each component has its own crafting requirements.
 
-The Crafting Menu displays the available components and their associated costs.
+The Crafting Menu displays available components, required resources, and owned quantities. Crafting also uses a timed process to produce components.
 
-Crafting uses a timed process, providing visual feedback while a component is being produced.
+Once crafted, tower parts are stored in the Tower Part Inventory.
 
-## Tower Part Inventory
-Crafted components are stored separately from raw resources.
+## Tower Construction Costs
+Players construct towers by selecting one Base, one Core, and one Head from their inventory.
 
-The Tower Part Inventory tracks how many Bases, Cores, and Heads the player owns.
+Tower parts are consumed only after the player confirms the completed tower's orientation.
 
-Players can view their available components in the Inventory menu and select them during tower placement.
+If construction is canceled, unfinished components are removed from the map without being deducted from inventory.
 
-## Resource Spending
-Resources are spent when crafting tower components.
+When a completed tower is destroyed, its installed components are lost.
 
-When constructing a tower, players select a Base, Core, and Head from their owned components.
+## Economy Flow
 
-The selected tower parts are deducted from inventory only after the player confirms the completed tower's orientation.
+```mermaid
+flowchart TD
+    A[Defeat Enemies] --> D[Resource Inventory]
+    B[Resource Extractors] --> D
+    D --> E[Craft Tower Parts]
+    D --> F[Purchase Extractors]
+    F --> B
+    E --> G[Tower Part Inventory]
+    H[Starter Parts and Boss Rewards] --> G
+    G --> I[Construct Defensive Towers]
+    I --> J[Defend Against Enemies]
+    J --> A
+```
 
-Canceling unfinished construction removes the partially built tower without consuming its components.
+The economy creates a continuous gameplay loop where defeating enemies and operating extractors provides materials for crafting and expanding the player's defenses.
 
-## Economy and Player Decisions
-The economy creates decisions about how players allocate their resources.
+## Economy Balance
+The game's economy can be adjusted through several factors:
 
-Players must consider:
-- Which tower components to craft.
-- Whether they have enough materials for a component.
-- Which available components to combine.
-- When to save resources for future construction.
+- Resource quantities awarded by enemies.
+- Resource production rates of extractors.
+- Crafting costs for tower components.
+- Extractor purchase costs.
+- Availability of stronger or specialized components.
+- Difficulty and frequency of enemy waves.
 
-This connects resource collection, crafting, and defensive tower placement into a single gameplay system.
+These factors influence how quickly players can expand their defenses and access more powerful towers.
+
+Additional balancing considerations are documented in [Balance & Pacing](balance.md).
 
 ## Technical Implementation
-The economy is implemented through Unity C# scripts and ScriptableObjects.
+The economy uses Unity C# scripts and ScriptableObjects to manage materials, crafting requirements, and tower part inventories.
 
-Important systems include:
+Important scripts include:
 
-- `Resource.cs` - Defines resource types.
-- `ResourceInventory.cs` - Tracks resource quantities and handles spending.
-- `TowerPartData.cs` - Stores tower part information and crafting requirements.
-- `TowerPartInventory.cs` - Tracks owned tower components.
+- `Resource.cs` - Defines resource types using ScriptableObjects.
+- `ResourceInventory.cs` - Tracks collected resources and handles resource spending.
+- `TowerPartData.cs` - Stores tower component information and crafting requirements.
+- `TowerPartInventory.cs` - Tracks owned Bases, Cores, and Heads.
 - `TowerCraftingUI.cs` - Displays crafting options and progress.
-- `TowerPlacementUI.cs` - Handles tower part selection and inventory deductions.
+- `TowerPlacementUI.cs` - Handles tower selection and component deductions.
 
-The resource and tower part inventories support the crafting and construction systems throughout gameplay.
+Resource collection, extractors, crafting, and tower construction work together to support the player's progression through the game.

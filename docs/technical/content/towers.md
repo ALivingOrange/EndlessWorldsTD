@@ -1,3 +1,11 @@
+# Towers
+[↑Index](../../index.md) | [Design: Towers](../../design/content/towers.md) | [Design: Tower Bases](../../design/content/tower-bases.md) | [Design: Tower Cores](../../design/content/tower-cores.md) | [Design: Tower Heads](../../design/content/tower-heads.md)
+
+**Related:** [Projectiles](../systems/projectiles.md) · [Tower Construction](../systems/tower-construction.md) · [Elemental Effects](../systems/elemental-effects.md) · [Crafting](../systems/crafting.md)
+
+**Source:** `Assets/Scripts/Towers/` · `Assets/Tower Data/` · `Assets/Prefabs/Bases/` · `Assets/Prefabs/Cores/` · `Assets/Prefabs/Heads/`
+
+## Documentation
 Tower Formation:
 Actually constructing the tower takes place in the TowerFactory script.
 Upon starting a tower placement, we would call CreateTowerBase() which determines the tower base for the modular tower creation.
@@ -54,6 +62,19 @@ We also have a unique ShockwaveHeadManager, specifically for towers with the imm
 This is a child class to TowerHeadManager, so most of the functions and local variables are the same. This version does have it's own Shoot() function though. 
 This version of Shoot() will check all enemies within a tower's range (based on AOE stat with this head), and emits a projectile, calling a specialized Initialize() function.
 
+Tower Prefab Anatomy:
+- Sockets are found on the Tower Base Prefabs. This Transform acts as the placement point for both the tower core and tower head, allowing them to be placed in the center of the bases no matter where we place them.
+- FirePoints are found on the Tower Head Prefabs. This transform is where the tower head will fire the projectile from. Typically found at the tip of the head, the Shoot() function will Instantiate projectiles        using the FirePoint's position as a starting point. Alongside that, it'll rotate with the head, altering it's firing position and angle as it moves.
+- PartToRotate can be found on the Tower Head Prefabs as well. This determines what part of the head is supposed to rotate (typically the head sprite is what rotates). This Transform determines everything about a     tower's current rotation, it's the main backbone behind tracking and going back to its default position, it even affects the way the projectile is rotated.
+
+If we wanted to create a new tower part, here's exactly how we would do it:
+- We'd make a basic 2D shape (like a square or something) and attach a tower part manager to it (depending on which part you'd make)
+- We'd then make the tower data for it (pertaining to the part you specified) and full out all the fields EXCEPT prefab and crafting costs for now.
+- If you're making a base, add an empty game object at the center of the sprite to act as the socket. If you're making a head, set an empty game object to the tip of the head to act as the fire point _and_ set the partToRotate to the tower head sprite itself.
+- We would then attach that data to the to the part manager component and make this new object a prefab. We would then make this new prefab the specified prefab in the new part's data.
+- If you have an external sprite you want to use for the tower, you add it to the part as a child to the original 2D sprite (the square from earlier) and set the old sprite's alpha value to 0. Readjust socket/fire point as needed.
+- Lastly, you need to determine how much your part is gonna cost to craft. The "crafting cost" tab in the part data allow you to pick and choose the resource type and amount. 
+
 Projectiles:
 BulletPhysics deals with single shot projectile functionality.
 When a BulletPhysics projectile is instantiated, we call the Seek() function, which determines the projectile's direction, damage, and damage type.
@@ -83,27 +104,3 @@ This is a fundamentally different kind of projectile, so it starts with Initiali
 Update() will cause the shockwave's radius to increase until it reaches the maxRadius value. It will damage all enemies in it's path, but the same shockwave can't attack an enemy twice.
 - Status effects are inflicted on ALL enemies it hits.
 Update() also calls DrawShockwave() which give a visual to the shockwave, again giving visual clarity.
-
-Elemental Damages:
-The script DamageType holds one thing, an enum holding the damage types {Normal, Ice, Fire, Lightning}.
-All projectile scripts have checks to see if a projectile has Ice, Fire, or Lightning damage. If they have any one, they will trigger a status effect.
-
-EnemyElementalEffects is the script used for Ice and Fire.
-This script's Update() function checks to see if any given enemy has a status effect, and if it does Update()'s in charge of ticking the effect timer down.
-
-If a tower utilizes Ice, then the projectile's OnTrigger2DEnter() (or Update() for immediateAOEs), will call the function ApplyFreeze().
-This function sets the bool IsFrozen to true and set's a timer where the enemy will stop in its tracks for a set time. If an enemy is already frozen, you can't refreeze it until it thaws out.
-
-If a tower utilizes Fire, then the projectile will call ApplyBurn().
-This function sets the bool IsBurning to true, sets a burn tick damage amount, a burn tick timer, and a burn duration.
-In Update() every time burnTickTimer is 0 or less, we damage the enemy based on the burnDamagePerTick. This repeats until the burnTimer hits 0 itself.
-
-Something to note: 
-- freeze and burn can both happen at the same time to the same enemy.
-
-In all projectile scripts, freeze and burn are status effects that require a EnemyElementalEffects component, Lightning doesn't have such a component.
-So when a tower has lightning damage, we call from a new script, ChainLightning.
-ChainLightning holds the actual effect of lightning damage, where it'll damage the nearest 2 enemies to the target.
-The projectile scripts call the function Trigger() which takes in the intial enemy, base damage, and a HashSet of "excluded enemies"
-Trigger() then starts an if statement iterating through nearby enemies to determine the closest to hit with chain lightning, avoiding hitting the same enemy twice.
-FindNearestEnemy() is how Trigger() finds the nearest enemy, this is what iterates though nearby enemies with a foreach loop, returning the nearest enemy.

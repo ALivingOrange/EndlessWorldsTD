@@ -1,11 +1,21 @@
 # Worlds
-[↑Index](../../index.md)
-[Technical](../../technical/content/worlds.md)
+[↑Index](../../index.md) | [Technical](../../technical/content/worlds.md)
+
+**Related:** [Map Generation](../systems/map-generation.md) · [Terrain](terrain.md) · [Enemies](enemies.md) · [Progression](../systems/progression.md)
+## Outline
+
+- What distinguishes a world: generation settings, enemies, resources, part pool
+- Forest (current world): implemented vs planned (the draft's stats predate current assets)
+- Future worlds (TBD)
+- World-specific tower parts
+- Unlock order and starting-world choice (planned)
+
+---
 
 This document contains a list of all planned worlds and their notable features. _(Replace this sentence with real links)_ Details on specific features, such as tower parts or enemies, can be found in their respective docs.
 
 
-## Forest
+### Forest
 
 This world has a unique place and purpose as the starting world (though on repeat playthroughs the player may unlock the ability to start in other worlds). The time between starting it and expanding to the second world will be much shorter than the time between the second world and the third or any gap after.
     

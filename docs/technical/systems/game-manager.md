@@ -1,8 +1,35 @@
+# Game Manager
+[↑Index](../../index.md) | [Design](../../design/systems/game-over-scoring.md)
+
+**Related:** [Architecture](../architecture.md) · [Events & Registries](../events-and-registries.md) · [Audio](audio.md) · [Inventory](inventory.md) · [Menus & HUD](menus-and-hud.md)
+
+**Source:** `Assets/Scripts/GameManager.cs`
+
+> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
+
+## Outline
+
+- Bootstrapping: created via `RuntimeInitializeOnLoadMethod`; requires `ResourceInventory` + `MusicPlayer`; `DontDestroyOnLoad`
+- `GameState` enum and transition diagram
+- Scene API: `StartGame`, `RestartGame`, `LoadMainMenu`
+- `PauseGame` / `ResumeGame` and `Time.timeScale`
+- Base health → `EndGame` → `DelayedGameOver` (3 s); cancelled on scene change
+- Score: `Kills` / `BossKills` via `EnemyHealth.OnEnemyKilled`; `ResetScore`
+- Owned services: `resInventory`, `Music`; inventory reset between runs
+- Test hooks: `TestEnterPlayState`, `GameManagerTester`
+- Draft fixes: header was missing; update diagram (score, music)
+
+---
+
+## Existing draft
+
+> Written before this outline. Fold it into the sections above during the write-up pass, then delete this section.
+
 `GameManager` is the persistent coordinator for the game's global state. It is implemented using 
 `GameManager.cs` and is made available for other systems to use with `GameManager.Instance`.
 
 
-# Responsibilities
+## Responsibilities
 
 The Game Manager:
 - maintains and tracks current `GameState`;
@@ -13,7 +40,7 @@ The Game Manager:
 - receives base health updates and switches to `GameOver` state when base health reaches zero.
 
 
-# Creation and Persistence
+## Creation and Persistence
 
 The game manager is automatically created before the first scene loads. 
 The `ResourceInventory` component is then added to the same GameObject.
@@ -30,7 +57,7 @@ flowchart LR
     E --> F[Reuse across scenes]
 ```
 
-# Game States
+## Game States
 
 The initial state is set to `MainMenu` in `Start`.
 
@@ -61,7 +88,7 @@ of a run more smooth
 The code will briefly assign the loading state before changing to `Play`; however, 
 no actual loading screen has been implemented.
 
-# Pause and Game Over
+## Pause and Game Over
 
 `PauseGame` only works from `Play`, changes the state to `Paused`, and sets the time scale to zero.
 `ResumeGame` only works from `Paused`, restores the time scale to one and returns to `Play`.
@@ -73,7 +100,7 @@ If the health is zero or lower while the manager is in `Play`, the manager calls
 `GameOverController` and `GameOverUI` listen for `OnGameStateChanged` and then display the
 Game Over interface when the state becomes `GameOver`.
 
-# Shared Inventory
+## Shared Inventory
 The manager exposes its attached inventory through `resInventory`. Other systems would then use 
 this shared inventory directly as shown:
 
@@ -89,7 +116,7 @@ flowchart LR
 and notifying listeners when the quantities change. The inventory persists with the game manager 
 across scenes.
 
-# Testing
+## Testing
 
 `GameManagerTester` is used to test state changes, inventory operations, and scene transitions.
 It uses these specific keys for testing scene transitions:
