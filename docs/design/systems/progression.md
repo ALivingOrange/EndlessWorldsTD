@@ -5,6 +5,3 @@
 
 - In-run power growth: crafting, extractors, boss part drops
 - Difficulty progression: tiers ([Enemy Spawning & Difficulty](enemy-spawning.md))
-- World expansion (planned): short gap to world 2, longer gaps after
-- Meta progression (planned): unlock alternative starting worlds
-- What persists between runs (nothing today)

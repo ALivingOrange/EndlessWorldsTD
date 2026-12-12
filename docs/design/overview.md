@@ -19,9 +19,5 @@
 - Survive as long as possible; score = kills + boss kills
 
 ### Target platform & audience
-- PC, mouse + keyboard; intended session length; difficulty audience
-
-### Scope
-- Current build vs full vision (multi-world)
-
-### Unique selling points
+- PC, mouse + keyboard
+- Audience: People who enjoy spending a little time with a game to figure it out, probably closer to core than casual with the current difficulty
