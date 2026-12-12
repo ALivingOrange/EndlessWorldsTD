@@ -1,16 +1,10 @@
 # Editor Tools & Debugging
 [↑Index](../index.md)
 
-**Related:** [Coding Conventions](conventions.md) · [Testing](testing.md) · [Map Generation](systems/map-generation.md)
+`ScriptStylePostProcessor`: inserts the header template on script creation
 
-**Source:** `Assets/Editor/ScriptStylePostProcessor.cs`
+Gizmos: `WorldVisualizer` terrain view, `GridMap` AI-grid overlay
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
+`CreateAssetMenu` entries (enemy, tower parts, resource, world settings)
 
-## Outline
-
-- `ScriptStylePostProcessor`: inserts the header template on script creation; also wipes `.cs` files written outside Unity on first import (workaround)
-- Gizmos: `WorldVisualizer` terrain view, `GridMap` AI-grid overlay
-- Inspector test toggles: `TowerFactory` test tower, world seed / `randomSeed`
-- `CreateAssetMenu` entries (enemy, tower parts, resource, world settings)
-- Scene templates and `PixelSprites` preset
+`PixelSprites` preset that has the correct sprite import settings

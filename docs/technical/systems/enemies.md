@@ -53,18 +53,22 @@ In `Update`, it first makes sure to update the immuneTimer (prevents permanent f
 
 ## EnemyHealth
 
+EnemyHealth takes an `EnemyData` and a `healthMult` on initialize. The former defines base max health and the latter multiplies it based on how many bosses have been killed. In Initialize the EnemyHealth also grabs a reference to the SpriteRenderer, applies the sprite in the enemy's data to it, and adds a health bar display if the enemy is a boss.
 
+`ApplySprite` contains the logic for applying the sprite. It's a bit silly to have that in EnemyHealth specifically, it's an artifact of EnemyHealth being one of the earliest enemy scripts. In a more complete version, a dedicated EnemyVisuals handler might have been better.
+
+There's a registry of enemies (`Active`)kept for tower targeting. EnemyHealth adds itself to this `OnEnable` and removes itself `OnDisable`.
+
+The public `TakeDamage` function is called by anything that deals damage to the EnemyHealth. If it's damaged, it plays the sound effect if assigned, subtracts the damage, emits the HealthChanged event (used e.g. for a boss' health bar), and flashes to indicate the hit. Then, it checks if its new health is below zero. If so, it sets the `isDead` flag to prevent death logic such as drops from running twice, then handles its drops through `ResourcePickupFX`, then destroys itself
 
 ## EnemyMovement
 
 See also [Pathfinding](pathfinding.md)
 
+On `Initialize` the EnemyMovement receives a reference to the `GridMap` being used for enemy AI and the `EnemyData` of the goon it's responsible for.
 
+On `Start` (which should run after initialize) it gets the flow field for its enemy type, its Rigidbody2D, its EnemyAttack (to tell when it's attacking so it can stop), and its EnemyElementalEffects (to tell when it's frozen so it can stop). It also grabs its colider and makes a ContactFilter2D that's masked to the Enemy layer (for enemy spreading logic so they don't all pile up on the exact same spot).
 
-- Initialization order from the spawner (`Initialize` calls before `Start`)
-- Movement: `FixedUpdate` follows flow-field direction; speed vs terrain difficulty; separation push; stops when frozen / attacking
-- Attack: periodic `UpdateTarget` over `EnemyTargets`; range check; cooldown; instant hit vs `EnemyProjectile`; attack anim + sound
-- `EnemyProjectile`: `Seek`, travel, face destination, damage on arrival, despawn timer
-- Health and death: `TakeDamage`, hit flash/sound, `OnEnemyKilled`, drops via `ResourcePickupFX`, `Active` registry
-- Debug: `DebugOrbitMovement`
-- Rule: enemies never despawn at the base
+`Separation` handles separation logic. It's called during the `FixedUpdate` movement update and uses an OverlapCircle to detect nearby enemies and creates a velocity vector that nudges it away from them. This is created from a sum of vectors that are nudges away from every individual nearby enemy, with closer enemies pushing harder.
+
+`FixedUpdate` first checks if the enemy should not be moving, which happens while it's attacking something or it's frozen. If it is, the only movement that applies is the `Separation` force. If it is able to move, the enemy checks the Flow Field of the GridMap tile it's on (see Pathfinding) and moves in that direction at its speed, divided by the difficulty of the terrain.
