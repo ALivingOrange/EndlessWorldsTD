@@ -28,6 +28,39 @@ Then we check if the enemy is attacking. If we're at this point in the loop, we'
 
 If the enemy isn't attacking, we've reached the end of a non-attack animation, so we check if the animation should loop. If it should, we set `frame = 0` to start from the beginning, then `while` checks if the remaining time requires another frame advancement. If the animation doesn't loop, the enemy stalls on the last frame.
 
+
+## EnemyAttack
+
+This script handles the enemy attacking. It receives its `EnemyData enemyData` when the spawner calls Initialize on it, which is used for its `attackRange`, `attackDamage`, `attackCooldown`, and `projectile` variables.
+
+In start, `UpdateTarget` is invoked to repeat at an interval of 0.2 seconds. It's set to repeat less frequently than `Update()` to prevent enemy AI target checks from lagging the game when there are a lot of enemies alive. Start also grabs a reference to the `EnemyElementalEffects` (to know when the enemy is frozen, which prevents attacking) and `EnemyAnimator` (to let the animator know when an attack starts).
+
+`UpdateTarget()` checks the registry of EnemyTargets (a static which valid objects should register themselves to when created) and sets the closest one as the target if there are any within range. If there's already a valid target, the main check is skipped and the enemy keeps attacking the same guy, though this check also sees if the previous target was killed or otherwise made invalid.
+
+`Update()` in EnemyAttack only manages the cooldown, tracking how often the enemy should attack. It only advances the cooldown if the enemy is not frozen. Once enough time has passed for the attack's cooldown, it either creates a new projectile attack if there's a valid projectile attached to the enemy data or just directly damages the target if the enemyData is missing its projectile prefab.
+
+`FireProjectile`, `PlayAttackSound`, `InRange`, and `IsValid` all do basically exactly what they say that do, with the latter being checks for whether a target's position is within range and for whether a target exists and is alive.
+
+## EnemyElementalEffects
+
+See also [Elemental Effects](elemental-effects.md)
+
+On `Start` EnemyElementalEffects grabs a reference to the `EnemyHealth` (to deal burn damage) and `SpriteRenderer` (to tint the sprite to indicate an elemental effect).
+
+In `Update`, it first makes sure to update the immuneTimer (prevents permanent freeze-locking) if it's active. Then, it checks if the enemy is frozen. If it does, it decreases the freezeTimer, sets the tint to blue, and unfreezes if the freeze timer has reached zero. Then, it checks if the enemy is burning. It manages the burn damage ticks in addition to the duration, and similarly to freezing tints the enemy orange if they're burning. Note that since burn tint is set later, a burning and frozen enemy will show as orange. If the burn timer is up, it stops burning the enemy.
+
+`ApplyFreeze` is called by a projectile to tell EnemyElementalEffects to freeze an enemy. The same for burning applies to `ApplyBurn`.
+
+## EnemyHealth
+
+
+
+## EnemyMovement
+
+See also [Pathfinding](pathfinding.md)
+
+
+
 - Initialization order from the spawner (`Initialize` calls before `Start`)
 - Movement: `FixedUpdate` follows flow-field direction; speed vs terrain difficulty; separation push; stops when frozen / attacking
 - Attack: periodic `UpdateTarget` over `EnemyTargets`; range check; cooldown; instant hit vs `EnemyProjectile`; attack anim + sound
