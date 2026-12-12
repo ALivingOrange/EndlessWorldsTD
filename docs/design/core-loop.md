@@ -42,10 +42,10 @@ flowchart LR
 ```mermaid
 flowchart LR
     subgraph Spawning
-        rate[Spawn rate + cap ramp]
+        rate[Spawn rate + cap increase as boss approaches]
     end
     subgraph Bosses
-        tiers[Boss tiers increase]
+        alarm[Huge alarm when a boss spawns] --> tier[Enemies become stronger after a boss dies]
     end
     subgraph Music
         calm[Calm] --> intense[Intense] --> bossm[Boss]
