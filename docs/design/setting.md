@@ -7,6 +7,6 @@
 - Tone (lighthearted pixel-art, stakes level)
 - Factions: bandits (current), future world-specific foes
 - Naming conventions: "X Bandit"; "X Base / X Core / X Head"
-- Per-world themes (Forest first); see [Worlds](content/worlds.md)
+- Per-world themes (Forest first)
 - Narrative delivery: none in-game today (menus only); planned options
 - UI text voice (prompts such as "Click a tile to place your base")

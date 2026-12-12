@@ -1,5 +1,5 @@
 # Worlds
-[↑Index](../../index.md) | [Design](../../design/content/worlds.md)
+[↑Index](../../index.md)
 
 **Related:** [Map Generation](../systems/map-generation.md) · [Enemy Spawning](../systems/enemy-spawning.md) · [Game Manager](../systems/game-manager.md)
 

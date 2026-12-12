@@ -1,7 +1,7 @@
 # Enemies
 [↑Index](../../index.md) | [Technical: Enemy Data](../../technical/content/enemy-data.md) | [Technical: Enemies](../../technical/systems/enemies.md)
 
-**Related:** [Enemy Spawning & Difficulty](../systems/enemy-spawning.md) · [Combat](../systems/combat.md) · [Worlds](worlds.md)
+**Related:** [Enemy Spawning & Difficulty](../systems/enemy-spawning.md) · [Combat](../systems/combat.md)
 
 - Design roles: standard, tank, fast, swimmer, boss
 - Catalogue (HP, speed, attack range / damage / cooldown, drop):

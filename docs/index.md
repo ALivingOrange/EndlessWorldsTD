@@ -38,7 +38,7 @@ Design docs cover what the game is and why. Technical docs cover how it's built.
 | Enemies | [Design](design/content/enemies.md) | [Enemy Data](technical/content/enemy-data.md) · [Enemies](technical/systems/enemies.md) |
 | Resources | [Design](design/content/resources.md) | [Technical](technical/content/resources.md) |
 | Terrain | [Design](design/content/terrain.md) | [Map Generation](technical/systems/map-generation.md) · [Pathfinding](technical/systems/pathfinding.md) |
-| Worlds | [Design](design/content/worlds.md) | [Technical](technical/content/worlds.md) |
+| Worlds | n/a | [Technical](technical/content/worlds.md) |
 
 ## Technical
 ### Foundations

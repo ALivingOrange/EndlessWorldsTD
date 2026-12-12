@@ -1,7 +1,7 @@
 # Map Generation
 [↑Index](../../index.md) | [Technical](../../technical/systems/map-generation.md)
 
-**Related:** [Terrain](../content/terrain.md) · [Worlds](../content/worlds.md) · [Player Base](player-base.md) · [Enemy Spawning & Difficulty](enemy-spawning.md)
+**Related:** [Terrain](../content/terrain.md) · [Player Base](player-base.md) · [Enemy Spawning & Difficulty](enemy-spawning.md)
 
 - Goals: layouts with tactical implications
 - Terrain features: noise bands for water / rough / cliff; smoothing for coherent regions
