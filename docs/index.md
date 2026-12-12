@@ -1,9 +1,8 @@
 # Endless Worlds TD Documentation
 
-Design docs cover what the game is and why. Technical docs cover how it's built. Paired docs share a filename. Conventions: [Documentation Style Guide](doc-style.md).
+Design docs cover what the game is and why. Technical docs cover how it's built. Paired docs share a filename.
 ## Start Here
 - [Overview](design/overview.md) · [Core Loop](design/core-loop.md) · [Getting Started](technical/getting-started.md)
-- [Glossary](glossary.md) · [Roadmap](roadmap.md) · [Credits & Ownership](credits.md) · [Documentation Style Guide](doc-style.md)
 
 ## Design
 ### Vision & Experience
@@ -27,7 +26,7 @@ Design docs cover what the game is and why. Technical docs cover how it's built.
 | Player Base | [Design](design/systems/player-base.md) | [Technical](technical/systems/player-base.md) |
 | Resource Nodes & Extractors | [Design](design/systems/resource-extractors.md) | [Technical](technical/systems/resource-extractors.md) |
 | Map Generation | [Design](design/systems/map-generation.md) | [Technical](technical/systems/map-generation.md) |
-| Progression | [Design](design/systems/progression.md) | [Technical](technical/systems/save-load.md) |
+| Progression | [Design](design/systems/progression.md) | n/a |
 | Game Over & Scoring | [Design](design/systems/game-over-scoring.md) | [Technical](technical/systems/game-manager.md) |
 | Balance & Pacing | [Design](design/systems/balance.md) | n/a |
 
@@ -46,12 +45,11 @@ Design docs cover what the game is and why. Technical docs cover how it's built.
 - [Getting Started](technical/getting-started.md)
 - [Project Structure](technical/project-structure.md)
 - [Architecture](technical/architecture.md)
-- [Coding Conventions](technical/conventions.md)
 - [Scenes](technical/scenes.md)
 - [Events & Registries](technical/events-and-registries.md)
 
 ### Systems
-- Core: [Game Manager](technical/systems/game-manager.md) · [Save/Load](technical/systems/save-load.md)
+- Core: [Game Manager](technical/systems/game-manager.md)
 - World: [Map Generation](technical/systems/map-generation.md) · [World Rendering](technical/systems/world-rendering.md) · [Pathfinding](technical/systems/pathfinding.md)
 - Enemies: [Enemies](technical/systems/enemies.md) · [Enemy Spawning](technical/systems/enemy-spawning.md)
 - Combat: [Health & Damage](technical/systems/health-and-damage.md) · [Projectiles](technical/systems/projectiles.md) · [Elemental Effects](technical/systems/elemental-effects.md)

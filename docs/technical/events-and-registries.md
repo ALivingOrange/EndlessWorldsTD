@@ -1,7 +1,7 @@
 # Events & Registries
 [↑Index](../index.md)
 
-**Related:** [Architecture](architecture.md) · [Game Manager](systems/game-manager.md) · [Health & Damage](systems/health-and-damage.md) · [Coding Conventions](conventions.md)
+**Related:** [Architecture](architecture.md) · [Game Manager](systems/game-manager.md) · [Health & Damage](systems/health-and-damage.md)
 
 **Source:** `Assets/Scripts/IEnemyTarget.cs` · `Assets/Scripts/IHealthSource.cs`
 

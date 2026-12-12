@@ -1,7 +1,7 @@
 # Getting Started
 [↑Index](../index.md)
 
-**Related:** [Project Structure](project-structure.md) · [Coding Conventions](conventions.md) · [Scenes](scenes.md) · [Testing](testing.md)
+**Related:** [Project Structure](project-structure.md) · [Scenes](scenes.md) · [Testing](testing.md)
 
 **Source:** `ProjectSettings/ProjectVersion.txt` · `Packages/manifest.json`
 

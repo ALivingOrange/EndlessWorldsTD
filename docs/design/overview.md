@@ -1,7 +1,7 @@
 # Overview
 [↑Index](../index.md) | [Technical](../technical/architecture.md)
 
-**Related:** [Core Loop](core-loop.md) · [Setting & Tone](setting.md) · [Roadmap](../roadmap.md) · [Glossary](../glossary.md)
+**Related:** [Core Loop](core-loop.md) · [Setting & Tone](setting.md)
 
 ### Elevator pitch
 - Tower defense on procedurally generated worlds: assemble towers from Base + Core + Head and hold off an endless, escalating bandit assault
@@ -22,6 +22,6 @@
 - PC, mouse + keyboard; intended session length; difficulty audience
 
 ### Scope
-- Current build vs full vision (multi-world); see [Roadmap](../roadmap.md)
+- Current build vs full vision (multi-world)
 
 ### Unique selling points

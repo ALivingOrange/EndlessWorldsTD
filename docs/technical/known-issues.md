@@ -1,7 +1,7 @@
 # Known Issues & Tech Debt
 [↑Index](../index.md)
 
-**Related:** [Testing](testing.md) · [Coding Conventions](conventions.md) · [Project Structure](project-structure.md) · [Roadmap](../roadmap.md)
+**Related:** [Testing](testing.md) · [Project Structure](project-structure.md)
 
 ### Naming
 - File/class mismatches: `CameraZoomer.cs` → `CameraZoom`, `UIClickSounds.cs` → `UIButtonSound`, `ResourceGeneration.cs` → `RescourceGeneration` (typo)

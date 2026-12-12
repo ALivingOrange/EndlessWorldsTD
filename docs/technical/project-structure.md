@@ -1,7 +1,7 @@
 # Project Structure
 [↑Index](../index.md)
 
-**Related:** [Getting Started](getting-started.md) · [Coding Conventions](conventions.md) · [Architecture](architecture.md)
+**Related:** [Getting Started](getting-started.md) · [Architecture](architecture.md)
 
 **Source:** `Assets/`
 
