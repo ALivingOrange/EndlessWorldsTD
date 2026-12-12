@@ -6,8 +6,6 @@
 
 **Source:** `Assets/Scripts/World Generation/WorldRenderer.cs` · `Assets/Scripts/World Generation/WorldVisualizer.cs`
 
-**Status:** Draft
-
 ## Overview
 
 The world rendering system is responsible for displaying the generated game world in Unity. `WorldRenderer` takes the terrain data produced by the world generation system and turns it into a visual representation using a generated texture and sprite.
