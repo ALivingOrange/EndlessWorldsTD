@@ -1,7 +1,7 @@
 # Architecture
 [↑Index](../index.md) | [Design: Overview](../design/overview.md) | [Design: Core Loop](../design/core-loop.md)
 
-**Related:** [Events & Registries](events-and-registries.md) · [Game Manager](systems/game-manager.md) · [Project Structure](project-structure.md) · [Scenes](scenes.md)
+**Related:** [Events & Registries](events-and-registries.md) · [Game Manager](systems/game-manager.md) · [Scenes](scenes.md)
 
 ## Overview
 

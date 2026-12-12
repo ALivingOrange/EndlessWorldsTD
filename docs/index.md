@@ -8,7 +8,6 @@ Design docs cover what the game is and why. Technical docs cover how it's built.
 ### Vision & Experience
 - [Overview](design/overview.md)
 - [Core Loop](design/core-loop.md)
-- [Setting & Tone](design/setting.md)
 - [Controls](design/controls.md)
 - [UI/UX](design/ui-ux.md)
 - [Art Direction](design/art-direction.md)
@@ -38,12 +37,10 @@ Design docs cover what the game is and why. Technical docs cover how it's built.
 | Enemies | [Design](design/content/enemies.md) | [Enemy Data](technical/content/enemy-data.md) · [Enemies](technical/systems/enemies.md) |
 | Resources | [Design](design/content/resources.md) | [Technical](technical/content/resources.md) |
 | Terrain | [Design](design/content/terrain.md) | [Map Generation](technical/systems/map-generation.md) · [Pathfinding](technical/systems/pathfinding.md) |
-| Worlds | n/a | [Technical](technical/content/worlds.md) |
 
 ## Technical
 ### Foundations
 - [Getting Started](technical/getting-started.md)
-- [Project Structure](technical/project-structure.md)
 - [Architecture](technical/architecture.md)
 - [Scenes](technical/scenes.md)
 - [Events & Registries](technical/events-and-registries.md)
@@ -58,7 +55,7 @@ Design docs cover what the game is and why. Technical docs cover how it's built.
 - Presentation: [Menus & HUD](technical/systems/menus-and-hud.md) · [Audio](technical/systems/audio.md) · [Camera](technical/systems/camera.md) · [Input](technical/systems/input.md)
 
 ### Content
-- [Towers](technical/content/towers.md) · [Enemy Data](technical/content/enemy-data.md) · [Resources](technical/content/resources.md) · [Worlds](technical/content/worlds.md)
+- [Towers](technical/content/towers.md) · [Enemy Data](technical/content/enemy-data.md) · [Resources](technical/content/resources.md)
 
 ### Tooling & Quality
-- [Testing](technical/testing.md) · [Editor Tools & Debugging](technical/editor-tools.md) · [Known Issues & Tech Debt](technical/known-issues.md)
+- [Testing](technical/testing.md) · [Editor Tools & Debugging](technical/editor-tools.md)

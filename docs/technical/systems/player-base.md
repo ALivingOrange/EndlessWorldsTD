@@ -5,7 +5,6 @@
 
 **Source:** `Assets/Scripts/PlayerBase.cs` · `Assets/Scripts/BasePlacement.cs` · `Assets/Scripts/BaseHealthBar.cs`
 
-- `PlayerBase`: singleton; `IEnemyTarget` + `IHealthSource`; regen while `Play`; reports to `GameManager.HandleBaseHealthChanged`
-- `BasePlacement`: opening phase; tinted ghost; `HoveredCell`; `IsTileOkay`; calls `GridMap.PlaceBase` (fails if no path); `TowerPlacement.markOccupied`; `BlocksInput` + placed-frame guard; runtime-built prompt banner
-- `GridMap.PlaceBase`: moves base to goal, builds flow fields and spawn points
-- Sequence diagram
+The player base is an object that implements IEnemyTarget and IHealthSource. It's placed by the player before enemy spawn points and flow fields are created. During placement, it blocks towers and resource extractors from being placed.
+
+The base regenerates health slowly over time. Being the object whose health generally matters the most, it has a visible healthbar. Whenever its health depletes it reports to GameManager.HandleBaseHealthChanged.

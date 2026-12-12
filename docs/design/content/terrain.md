@@ -4,8 +4,7 @@
 **Related:** [Map Generation](../systems/map-generation.md) · [Enemies](enemies.md) · [Tower Construction](../systems/tower-construction.md) · [Player Base](../systems/player-base.md)
 
 - Types: Normal, Rough, Water, Cliff; walkable / water / difficulty / buildable for each
-- Difficulty as movement cost and how it slows enemies
-- What can be built where (towers, player base, extractors)
-- Swimmers vs walkers; (planned) flyers
-- Visual identification
-- Planned world-specific terrain
+- Difficulty of a terrain represents movement cost/factor dividing enemy speed
+- Towers and player base can only be built on dry walkable land but difficulty doesn't matter. Similar for resource nodes spawning.
+- Only swimmers can traverse water.
+- Standard terrain is green, rough terrain is yellow, water is blue, impassable terrain is gray.

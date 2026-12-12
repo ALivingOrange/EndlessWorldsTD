@@ -1,7 +1,7 @@
 # Map Generation
 [↑Index](../../index.md) | [Design: Map Generation](../../design/systems/map-generation.md) | [Design: Terrain](../../design/content/terrain.md)
 
-**Related:** [World Rendering](world-rendering.md) · [Pathfinding](pathfinding.md) · [Resource Nodes & Extractors](resource-extractors.md) · [Worlds](../content/worlds.md)
+**Related:** [World Rendering](world-rendering.md) · [Pathfinding](pathfinding.md) · [Resource Nodes & Extractors](resource-extractors.md)
 
 **Source:** `Assets/Scripts/World Generation/` · `Assets/Worldgen Data/DefaultWorldgen.asset`
 

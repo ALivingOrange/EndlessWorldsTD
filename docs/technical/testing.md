@@ -1,7 +1,7 @@
 # Testing
 [↑Index](../index.md)
 
-**Related:** [Scenes](scenes.md) · [Editor Tools & Debugging](editor-tools.md) · [Known Issues & Tech Debt](known-issues.md)
+**Related:** [Scenes](scenes.md) · [Editor Tools & Debugging](editor-tools.md)
 
 **Source:** `Assets/Scenes/testing/` · `Assets/Scripts/Game Over/GameOverTester.cs` · `Assets/Scripts/Inventory/InventoryTest.cs` · `Assets/Scripts/Enemies/DebugOrbitMovement.cs`
 
