@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scenes/`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - `MainMenuScene`: canvas, `MainMenuController`, Controls and Credits panels
 - `Play`: hierarchy walkthrough: GridMap + WorldGeneration + WorldRenderer, EnemySpawner, PlayerBase, BasePlacement, TowerPlacement/UI + TowerFactory, ExtractorManager, StarterParts, canvases and menus, camera (panner + zoom)
 - Key inspector wiring in `Play` (which component references which)

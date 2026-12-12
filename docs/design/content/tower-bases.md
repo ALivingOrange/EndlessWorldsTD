@@ -2,7 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/content/towers.md)
 
 **Related:** [Towers](towers.md) · [Tower Cores](tower-cores.md) · [Tower Heads](tower-heads.md)
-## Outline
 
 - Stat definitions:
   - HP

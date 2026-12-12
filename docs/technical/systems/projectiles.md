@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/Towers/BulletPhysics.cs` · `Assets/Scripts/Towers/PierceBulletPhysics.cs` · `Assets/Scripts/Towers/ContactAOEPhysics.cs` · `Assets/Scripts/Towers/ShockwavePhysics.cs` · `Assets/Scripts/Towers/ExplosionFade.cs` · `Assets/Prefabs/Projectiles/`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - Common contract: `Seek` / `Initialize` parameters, despawn timer, trigger hits on `EnemyHealth`
 - `BulletPhysics`: single hit
 - `PierceBulletPhysics`: `pierceLimit` from AOE, damaged-set, lightning once per projectile

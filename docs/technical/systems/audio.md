@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/MusicPlayer.cs` · `Assets/Scripts/UIClickSounds.cs` · `Assets/Resources/Music/` · `Assets/SoundEffects/`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - `MusicPlayer` (on GameManager): two AudioSources crossfading; clips loaded from `Resources/Music`; `SetMood`, `PlayBossAlarm`, `Stop`, `Mood`
 - Mood drivers: `EnemySpawner.UpdateMusic`; stop on game over / main menu
 - `UIButtonSound`: auto-hooks buttons; primary / secondary click

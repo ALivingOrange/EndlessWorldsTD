@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/Tower Placement/` · `Assets/Scripts/Towers/TowerFactory.cs`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - `TowerPlacement`: mouse → `WorldGeneration.GetTileAt`; `canPlaceTower`; occupied set; `confirmPlacement` (freed on `Died`); `markOccupied` (base tile); `cancelPlacement`
 - `TowerPlacementUI` state machine: Base → Core → Head → orienting (Mermaid diagram)
   - Wheel population from `TowerPartInventory`; `selectPart`; `placeTower`; orientation in `Update`; `confirmOrientation` spends parts

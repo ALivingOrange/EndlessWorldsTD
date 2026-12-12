@@ -3,8 +3,6 @@
 
 **Related:** [Overview](overview.md) · [Art Direction](art-direction.md) · [Audio](audio.md) · [Enemies](content/enemies.md)
 
-## Outline
-
 - Premise: what the "endless worlds" are, who the player is, why bandits attack
 - Tone (lighthearted pixel-art, stakes level)
 - Factions: bandits (current), future world-specific foes

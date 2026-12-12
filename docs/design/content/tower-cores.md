@@ -2,7 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/content/towers.md)
 
 **Related:** [Towers](towers.md) · [Elemental Effects](../systems/elemental-effects.md) · [Tower Heads](tower-heads.md)
-## Outline
 
 - How modifiers apply (multiplicative on head stats; fire interval < 1 = faster)
 - Attributes per core (damage / fire interval / AOE, element):

@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/IEnemyTarget.cs` · `Assets/Scripts/IHealthSource.cs`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 ### Events
 - `GameManager.OnGameStateChanged`
 - `EnemyHealth.OnEnemyKilled` (static)

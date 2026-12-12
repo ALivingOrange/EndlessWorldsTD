@@ -5,10 +5,6 @@
 
 **Source:** `ProjectSettings/ProjectVersion.txt` · `Packages/manifest.json`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - Requirements: Unity 6000.6.3f1; key packages (URP 17.6, Input System 1.20, 2D Aseprite importer, uGUI, Test Framework)
 - Clone, open, first import (Library regeneration)
 - IDE setup (`.vscode` settings/launch, Rider / Visual Studio packages)

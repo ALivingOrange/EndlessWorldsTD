@@ -2,7 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/content/worlds.md)
 
 **Related:** [Map Generation](../systems/map-generation.md) · [Terrain](terrain.md) · [Enemies](enemies.md) · [Progression](../systems/progression.md)
-## Outline
 
 - What distinguishes a world: generation settings, enemies, resources, part pool
 - Forest (current world): implemented vs planned (the draft's stats predate current assets)

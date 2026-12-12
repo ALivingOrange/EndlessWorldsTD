@@ -2,7 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/enemy-spawning.md)
 
 **Related:** [Enemies](../content/enemies.md) · [Map Generation](map-generation.md) · [Balance & Pacing](balance.md) · [Audio](../audio.md)
-## Outline
 
 - Continuous ramp instead of discrete waves (why)
 - Spawn interval and alive cap both scale with ramp time

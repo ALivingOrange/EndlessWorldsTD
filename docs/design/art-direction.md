@@ -3,8 +3,6 @@
 
 **Related:** [Setting & Tone](setting.md) · [UI/UX](ui-ux.md) · [Audio](audio.md)
 
-## Outline
-
 ### Visual identity
 - Pixel art at 16 PPU; `PixelSprites` import preset; whole-number scaling for crisp pixels
 

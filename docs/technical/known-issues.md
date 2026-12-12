@@ -3,10 +3,6 @@
 
 **Related:** [Testing](testing.md) · [Coding Conventions](conventions.md) · [Project Structure](project-structure.md) · [Roadmap](../roadmap.md)
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 ### Naming
 - File/class mismatches: `CameraZoomer.cs` → `CameraZoom`, `UIClickSounds.cs` → `UIButtonSound`, `ResourceGeneration.cs` → `RescourceGeneration` (typo)
 - Inconsistent `CreateAssetMenu` paths ("EndlessWorldsTD …" vs "Scriptable Objects/…")
@@ -31,9 +27,6 @@
 - Camera pan bounds hard-coded (160 × 100) instead of read from world size
 - Right mouse both pans and cancels construction
 - Static state across scene reloads (`BasePlacement`, registries)
-
-### Docs
-- Stale facts in older drafts (Iron, `ExtractorPopupManager`, `OnMouseDown`, `MapGenerator` / `WorldGenSpecs`)
 
 ### Testing
 - No automated tests

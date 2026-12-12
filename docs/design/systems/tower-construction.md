@@ -2,7 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/tower-construction.md)
 
 **Related:** [Towers](../content/towers.md) · [Controls](../controls.md) · [UI/UX](../ui-ux.md) · [Terrain](../content/terrain.md)
-## Outline
 
 ### Placement rules
 - Valid tiles: buildable terrain, not occupied, not the player-base tile, no resource node; one tower per tile

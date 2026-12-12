@@ -2,7 +2,6 @@
 [↑Index](../index.md) | [Technical: Input](../technical/systems/input.md) | [Technical: Camera](../technical/systems/camera.md)
 
 **Related:** [UI/UX](ui-ux.md) · [Tower Construction](systems/tower-construction.md)
-## Outline
 
 ### Default bindings
 - Left click: select tile, place base, pick part, confirm orientation, click resource node

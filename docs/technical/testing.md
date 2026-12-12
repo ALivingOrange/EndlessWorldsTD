@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scenes/testing/` · `Assets/Scripts/Game Over/GameOverTester.cs` · `Assets/Scripts/Inventory/InventoryTest.cs` · `Assets/Scripts/Enemies/DebugOrbitMovement.cs`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - Automated tests: none yet (Unity Test Framework installed but unused)
 - Tester scripts and keys: `GameManagerTester` (P pause, R resume, G game over, T play, F switch scene), `GameOverTester` (G), `InventoryTest` (runs on Start), `TowerFactory.spawnTestTower`, `DebugOrbitMovement`
 - Test scenes and what each verifies ([Scenes](scenes.md))

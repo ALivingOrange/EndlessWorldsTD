@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/Menus/` · `Assets/Scripts/Game Over/` · `Assets/Scripts/Crafting/GameMenuController.cs` · `Assets/Prefabs/UI Prefabs/`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - Canvas setup (scaler reference resolution, sorting, EventSystem)
 - `MainMenuController`: `playGame`, `quitGame`
 - `GameMenuController`: inventory / crafting toggles, pause ownership, dark overlay, HUD hide

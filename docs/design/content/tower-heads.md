@@ -3,7 +3,6 @@
 
 **Related:** [Towers](towers.md) · [Combat](../systems/combat.md) · [Tower Cores](tower-cores.md)
 > 
-## Outline
 
 - Stat definitions:
    - projectile

@@ -6,8 +6,6 @@
 
 **Source:** `UIClickSounds.cs`, `EnemyAttack.cs`, `EnemyHealth.cs`, `TowerPlacementUI.cs`, `TowerHeadManager.cs`, `EnemySpawner.cs`, `MusicPlayer.cs`
 
-**Status:** Draft
-
 ## Overview
 
 The sound system handles the sound effects used throughout the game. It uses Unity AudioSources and AudioClips to provide audio feedback for UI interactions, enemy actions, tower construction, and combat.

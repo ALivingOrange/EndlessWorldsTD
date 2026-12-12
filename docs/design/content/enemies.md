@@ -3,8 +3,6 @@
 
 **Related:** [Enemy Spawning & Difficulty](../systems/enemy-spawning.md) · [Combat](../systems/combat.md) · [Worlds](worlds.md)
 
-## Outline
-
 - Design roles: standard, tank, fast, swimmer, boss
 - Catalogue (HP, speed, attack range / damage / cooldown, drop):
   - Basic Bandit: 15, 5, 5 / 1 / 1.5 s, 8 Wood

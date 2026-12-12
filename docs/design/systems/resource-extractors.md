@@ -2,7 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/resource-extractors.md)
 
 **Related:** [Economy](economy.md) · [Resources](../content/resources.md) · [Map Generation](map-generation.md)
-## Outline
 
 Nodes are created during world generation, with the number appearing within the map being reliant on the number entered into the setting within Unity.
 

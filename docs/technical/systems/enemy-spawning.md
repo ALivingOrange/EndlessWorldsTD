@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/Enemies/EnemySpawner.cs` · `Assets/Scripts/Enemies/SpawnIndicator.cs` · `Assets/Scripts/Enemies/GridMap.cs`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - `SpawnOption` (data, weight, unlockAt)
 - Formulas:
   - Interval = baseInterval / (1 + ramp·rampRate) / (1 + tier·ratePerTier), × bossSlowdown while boss lives

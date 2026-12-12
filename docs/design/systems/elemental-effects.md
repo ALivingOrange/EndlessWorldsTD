@@ -2,7 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/elemental-effects.md)
 
 **Related:** [Tower Cores](../content/tower-cores.md) · [Combat](combat.md) · [Enemies](../content/enemies.md)
-## Outline
 
 - Source of elements: cores (Flame → Fire, Ice → Ice, Shock → Lightning)
 - Burn: damage over time (duration, tick, damage per tick)

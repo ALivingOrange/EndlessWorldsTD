@@ -2,7 +2,6 @@
 [↑Index](../index.md) | [Technical](../technical/systems/audio.md)
 
 **Related:** [Art Direction](art-direction.md) · [Enemy Spawning & Difficulty](systems/enemy-spawning.md) · [UI/UX](ui-ux.md)
-## Outline
 
 ### Music
 - Three tracks (`heartfollowed`, `heartpursued`, `heartattacked`) mapped to Calm / Intense / Boss

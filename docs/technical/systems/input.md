@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Settings/InputSystem_Actions.inputactions` · `Assets/Settings/ZoomInput.cs`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - Input System package and Active Input Handling setting
 - Patterns in use: serialized `InputAction` fields (menus, placement cancel), generated wrapper (`ZoomInput`), direct `Mouse.current` polling (placement, nodes, camera)
 - Default bindings table with owning component

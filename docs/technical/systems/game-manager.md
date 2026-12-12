@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/GameManager.cs`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - Bootstrapping: created via `RuntimeInitializeOnLoadMethod`; requires `ResourceInventory` + `MusicPlayer`; `DontDestroyOnLoad`
 - `GameState` enum and transition diagram
 - Scene API: `StartGame`, `RestartGame`, `LoadMainMenu`
@@ -17,13 +13,8 @@
 - Score: `Kills` / `BossKills` via `EnemyHealth.OnEnemyKilled`; `ResetScore`
 - Owned services: `resInventory`, `Music`; inventory reset between runs
 - Test hooks: `TestEnterPlayState`, `GameManagerTester`
-- Draft fixes: header was missing; update diagram (score, music)
 
 ---
-
-## Existing draft
-
-> Written before this outline. Fold it into the sections above during the write-up pass, then delete this section.
 
 `GameManager` is the persistent coordinator for the game's global state. It is implemented using 
 `GameManager.cs` and is made available for other systems to use with `GameManager.Instance`.
@@ -43,7 +34,7 @@ The Game Manager:
 ## Creation and Persistence
 
 The game manager is automatically created before the first scene loads. 
-The `ResourceInventory` component is then added to the same GameObject.
+The `ResourceInventory` and `MusicPlayer` components are then added to the same GameObject (both are `RequireComponent`s), and the manager subscribes to `EnemyHealth.OnEnemyKilled` to count score.
 In the `Awake` method, it assigns the singleton instance, destroys duplicate managers, and calls
 `DontDestroyOnLoad` so that the same manager and inventory are available across scenes.
 
@@ -51,10 +42,11 @@ In the `Awake` method, it assigns the singleton instance, destroys duplicate man
 flowchart LR
     A[Before first scene] 
     A --> B[Create GameManager]
-    B --> C[Attach ResourceInventory]
+    B --> C[Attach ResourceInventory + MusicPlayer]
     C --> D[Set Instance]
     D --> E[DontDestroyOnLoad]
-    E --> F[Reuse across scenes]
+    E --> G[Subscribe to OnEnemyKilled for score]
+    G --> F[Reuse across scenes]
 ```
 
 ## Game States

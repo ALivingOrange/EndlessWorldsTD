@@ -2,7 +2,6 @@
 [↑Index](../../index.md) | [Technical: Projectiles](../../technical/systems/projectiles.md) | [Technical: Health & Damage](../../technical/systems/health-and-damage.md)
 
 **Related:** [Towers](../content/towers.md) · [Elemental Effects](elemental-effects.md) · [Enemies](../content/enemies.md)
-## Outline
 
 ### Tower targeting
 - Nearest enemy within range and FoV; stays locked until it dies; returns to default orientation when idle

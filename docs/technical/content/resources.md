@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/Inventory/Resource.cs` · `Assets/ResourceData/` · `Assets/Sprites/Resource/`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - `Resource` ScriptableObject (displayName, icon); create menu
 - Assets: Wood, Ore, Crystals
 - Referenced by: `EnemyData.itemDrop`, `ResourceCost`, `RescourceGeneration.type`, `ExtractorManager` costs

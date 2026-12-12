@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/Inventory/`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - `ResourceInventory`: add / get / spend / getAll / clear, `onInventoryChanged`; lives on GameManager
 - `Resource` ScriptableObject
 - `TowerPartInventory`: per-type dictionaries, `addPart` dispatch, spend / count / getAll, singleton, event

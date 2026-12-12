@@ -2,7 +2,6 @@
 [↑Index](../../index.md) | [Technical](../../technical/systems/crafting.md)
 
 **Related:** [Economy](economy.md) · [Towers](../content/towers.md) · [UI/UX](../ui-ux.md)
-## Outline
 
 - Purpose: turn resources into tower parts
 - What is craftable vs drop-only (Roulette Head has no cost: boss drop only)

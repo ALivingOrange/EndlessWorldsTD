@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Scripts/World Generation/` · `Assets/Worldgen Data/DefaultWorldgen.asset`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - Classes: `WorldGeneration`, `WorldGenerationSettings`, `WorldTiles` + `TerrainType`, `WorldBounds`, `WorldGenerationRunner`
 - Settings reference table with `DefaultWorldgen` values (160 × 100, tile 1, noise 0.07, thresholds 0.30 / 0.58 / 0.78, smoothing 2, minimums, `maxGen` 10, `resources` 10)
 - Pipeline: `CreateGrid` → `GenerateTerrain` (Perlin + random offset) → `TerrainSmoothing` (8-neighbor majority × N) → `CheckMap` (buildable / walkable / `findImpassableTiles` reachability) → retry → `ResourcePoints` → `Generated`
@@ -16,26 +12,21 @@
 - Coordinates: `GetTile`, `GetTileAt`, `Columns` / `Rows` / `TileSize`
 - Who triggers generation (`GridMap.Start` vs `WorldGenerationRunner`); which settings asset `Play` uses
 - Extending: adding a terrain type
-- Draft fixes: `MapGenerator` / `WorldGenSpecs` names are outdated
 
 ---
 
-## Existing draft
+In its initial pass, WorldGeneration is only concerned with placing three types of features: Impassable terrain, water, and difficulty. The first two are both boolean; that is, terrain is either impassable or not, and either water or not. Difficulty is a float; current values range from 1.0 (Normal) to 3.0 (Water, Cliff). This isn't a hard limit and in the future worlds may be able to make terrain with less than 1.0 difficulty or greater than 3.0. However, difficulty should **never** be negative.
 
-> Written before this outline. Fold it into the sections above during the write-up pass, then delete this section.
+Instances of the WorldGeneration class contain a WorldGenerationSettings ScriptableObject, which specifies shape, size, and frequency of the three features (plus intensity of difficulty features).
 
-In its initial pass, the MapGenerator is only concerned with placing three types of features: Impassable terrain, water, and difficulty. The first two are both boolean; that is, terrain is either impassable or not, and either water or not. Difficulty is a float, which should generally be within 1.0 to 5.0. This isn't a hard limit and in the future worlds may be able to make terrain with less than 1.0 difficulty or greater than 5.0. However, difficulty should **never** be negative.
-
-Instances of the MapGenerator class contain a WorldGenSpecs ScriptableObject, which specifies shape, size, and frequency of the three features (plus intensity of difficulty features).
-
-In addition, MapGenerator also has these parameters:
+WorldGenerationSettings also has these fields:
 ```csharp
-[SerializeField] private float width;
-[SerializeField] private float height;
+public float worldWidth;
+public float worldHeight;
 ```
 which specify its width and height in Unity units.
 
-MapGenerator should never deal in negative coordinates; the map spans from the origin to (width, height).
+WorldGeneration should never deal in negative coordinates; the map spans from the origin to (width, height).
 
 (Second pass: Call flow field to find reachable areas, if too much unreachable reject, place resource points in reachable areas)
 

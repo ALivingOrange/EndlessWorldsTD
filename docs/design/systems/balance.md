@@ -2,7 +2,6 @@
 [↑Index](../../index.md)
 
 **Related:** [Economy](economy.md) · [Enemy Spawning & Difficulty](enemy-spawning.md) · [Tower Heads](../content/tower-heads.md) · [Enemies](../content/enemies.md)
-## Outline
 
 ### Pacing targets (approved 2026-12-05)
 - First boss after ~180 s of ramp

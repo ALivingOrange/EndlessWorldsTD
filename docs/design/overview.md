@@ -2,7 +2,6 @@
 [↑Index](../index.md) | [Technical](../technical/architecture.md)
 
 **Related:** [Core Loop](core-loop.md) · [Setting & Tone](setting.md) · [Roadmap](../roadmap.md) · [Glossary](../glossary.md)
-## Outline
 
 ### Elevator pitch
 - Tower defense on procedurally generated worlds: assemble towers from Base + Core + Head and hold off an endless, escalating bandit assault

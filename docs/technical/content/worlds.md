@@ -5,10 +5,6 @@
 
 **Source:** `Assets/Worldgen Data/` · `Assets/Settings/DefaultWorldSettings.asset`
 
-> **Status:** Outline. Bullets list everything this doc will cover; the prose write-up is the next pass.
-
-## Outline
-
 - Current: one world per `Play` scene = WorldGeneration + settings asset + spawner config
 - Planned world definition asset (worldgen settings, enemy table, resources, part pool, palette)
 - Planned multi-world runtime: instantiation, focus, GameManager tracking ([Architecture](../architecture.md) draft)

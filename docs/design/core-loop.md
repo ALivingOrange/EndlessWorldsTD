@@ -2,7 +2,6 @@
 [↑Index](../index.md) | [Technical](../technical/architecture.md)
 
 **Related:** [Economy](systems/economy.md) · [Tower Construction](systems/tower-construction.md) · [Enemy Spawning & Difficulty](systems/enemy-spawning.md) · [Game Over & Scoring](systems/game-over-scoring.md)
-## Outline
 
 ### Run start
 - Main menu → Play → world generates → opening phase: place player base → receive starter parts (5 each of starter base/core/head)
